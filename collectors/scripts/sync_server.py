@@ -1571,7 +1571,8 @@ def main(argv):
                             bucket.extend([it for it in items if it[1] not in seen])
                     # 本轮已抓到该来源的链接 → 用新的；该来源在这个版本上一条都没抓到
                     # （api/v3 配额熔断、CDN 403）→ 保留上一轮的，别让版本凭空消失。
-                    if src in wanted and any(o.get("source") == src for o in target["offers"]):
+                    if any(o.get("source") == src and o.get('url') == offer.get('url')
+                           for o in target["offers"]):
                         continue
                     add_offer(target, src, offer.get("provider") or "",
                               offer.get("url") or "", kind=offer.get("kind") or "direct",

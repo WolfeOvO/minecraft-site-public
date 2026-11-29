@@ -45,6 +45,22 @@ class ServerMetadataOnlyTests(unittest.TestCase):
             result=self.module.sync_bungeecord()
         self.assertEqual(result['bungeecord']['2111']['offers'][0]['size'],None)
 
+    def test_partial_server_refresh_preserves_previous_build_targets(self):
+        import json,tempfile
+        module=self.module
+        before={'cores':{'paper':{'versions':[{'v':'26.3','offers':[{
+            'source':'papermc','provider':'PaperMC','url':'https://example.test/old.jar',
+            'variant':'build 259','kind':'direct'}]}]}}}
+        stores={};entry=module.add(stores,'paper','26.3')
+        module.add_offer(entry,'papermc','PaperMC','https://example.test/new.jar',variant='build 260')
+        with tempfile.TemporaryDirectory() as folder:
+            output=Path(folder)/'server.json';output.write_text(json.dumps(before))
+            with patch.object(module,'OUT',output),patch.object(module,'SYNCERS',{'papermc':lambda:stores}):
+                module.main(['--only','papermc'])
+            result=json.loads(output.read_text())
+        self.assertEqual({o['url'] for o in result['cores']['paper']['versions'][0]['offers']},
+                         {'https://example.test/old.jar','https://example.test/new.jar'})
+
     def test_getbukkit_consumes_declared_jar_manifest(self):
         payload={'spigot':[{'type':'spigot','version':'26.3','fileName':'spigot-26.3.jar',
             'downloadUrl':'/spigot/spigot-26.3.jar','size':123,'sha256':'a'*64}], 'craftbukkit':[]}
