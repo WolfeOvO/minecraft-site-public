@@ -27,8 +27,8 @@ def parse_detail(payload,version,platform):
   url=item.get('url','');u=urlsplit(url)
   if not isinstance(url,str) or url.strip()!=url or any(ord(c)<32 for c in url) or u.scheme not in ['http','https'] or not u.netloc:raise ValueError('Invalid BDS URL')
   if item.get('type')!='official':excluded+=1;continue
-  expected='/bedrockdedicatedserver/bin-'+OS[platform]+'/bedrock-server-'+version+'.zip'
-  if u.hostname not in ['www.minecraft.net','minecraft.net'] or u.path!=expected or u.query or u.fragment:raise ValueError('Wrong BDS platform/version URL')
+  expected={'/bedrockdedicatedserver/bin-'+OS[platform]+suffix+'/bedrock-server-'+version+'.zip' for suffix in ('','-preview')}
+  if u.hostname not in ['www.minecraft.net','minecraft.net'] or u.path not in expected or u.query or u.fragment:raise ValueError('Wrong BDS platform/version URL')
   downloads.append({'name':item.get('name','Minecraft 官方源'),'url':url,'type':'official'})
  return {'downloads':downloads,'excluded_expiring':excluded,'source':payload.get('__source',''),'request_url':API+'/mcdownload/download/bds/download_link?'+urlencode({'version':version,'os':OS[platform]})}
 
