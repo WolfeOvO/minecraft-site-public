@@ -646,22 +646,16 @@ def sync_fastmirror():
                 base, flavor = mcver, ""
             label = " · ".join(x for x in (flavor, core_ver) if x)
             url = f"https://download.fastmirror.net/download/{fm_name}/{mcver}/{core_ver}"
-            # CDN 对密集 HEAD 会回 403（不是文件不存在）。410/404 直接跳过，
-            # 403 冷却 20s 重试一次，仍失败才放弃——否则一轮跑下来会白白丢掉版本。
-            status, length, fname = curl_head(url)
-            if status == 403:
-                time.sleep(20)
-                status, length, fname = curl_head(url)
-            if status != 200:
-                log(f"fastmirror {fm_name}/{mcver}: HEAD {status}")
-                continue
-            time.sleep(FM_HEAD_PACE)
+            # The API build is the source evidence; package availability
+            # probing is retired. Unknown byte counts/checksums stay unknown.
+            length = build.get("size")
+            checksum = str(build.get("sha256") or "")
             entry = add(stores, core, base,
                         released=str(build.get("update_time") or "")[:10])
             add_offer(entry, "fastmirror", "FastMirror 无极镜像", url,
                       variant=label, size=length,
-                      sha256=str(build.get("sha1") or ""),
-                      note=f"{core_ver}{' · ' + fname if fname else ''}")
+                      sha256=checksum if re.fullmatch(r'[0-9a-fA-F]{64}', checksum) else "",
+                      note=core_ver)
             count += 1
     log(f"fastmirror: {sum(len(v) for v in stores.values())} 条版本 / {count} 个构建")
     return stores
@@ -706,6 +700,15 @@ def mc_of_neoforge(ver):
     return f"1.{a}" + (f".{b}" if b != "0" else "")
 
 
+def artifact_checksum(url, key):
+    """Read the repository's small checksum descriptor, not package bytes."""
+    try:
+        checksum = curl_text(url + '.sha1', key + '-sha1', TTL['forge_official']).strip().split()[0]
+    except (RuntimeError, IndexError):
+        return None
+    return checksum if re.fullmatch(r'[0-9a-fA-F]{40}', checksum) else None
+
+
 def sync_neoforge():
     stores, count = {}, 0
     groups = []
@@ -734,13 +737,11 @@ def sync_neoforge():
             mc_entry = None
             for ver in ordered[:NEOFORGE_MAX_BUILDS]:
                 url = f"{NEOFORGE_BASE}/{coord}/{ver}/{coord}-{ver}-installer.jar"
-                status, length, _ = curl_head(url)
-                if status != 200 or not length:
-                    log(f"neoforge {ver}: HEAD {status}/{length}")
+                if not artifact_checksum(url, 'neoforge/' + coord + '/' + ver):
                     continue
                 mc_entry = add(stores, "neoforge", mc)
                 add_offer(mc_entry, "neoforge", "NeoForge 官方 maven", url,
-                          variant=f"{ver} · 安装器", size=length,
+                          variant=f"{ver} · 安装器", size=None,
                           note=f"NeoForge {ver} 安装器（java -jar … -installServer）")
                 count += 1
             if mc_entry is not None:
@@ -831,12 +832,11 @@ def sync_forge_official():
             for suffix, label in FORGE_ARTIFACTS:
                 url = (f"https://maven.minecraftforge.net/net/minecraftforge/forge/"
                        f"{mc}-{fv}/forge-{mc}-{fv}{suffix}")
-                status, length, _ = curl_head(url)
-                if status != 200 or not length:
+                if not artifact_checksum(url, 'forge/' + mc + '-' + fv + suffix):
                     continue
                 mc_entry = add(stores, "forge", mc)
                 add_offer(mc_entry, "forge_official", "Forge 官方 maven", url,
-                          variant=f"{fv} · {label}", size=length,
+                          variant=f"{fv} · {label}", size=None,
                           note=f"Forge {mc}-{fv} {label}")
                 count += 1
                 chosen = suffix
@@ -899,9 +899,8 @@ def _sponge_url(artifact, ver):
     """Sponge 的成品是 `-universal.jar`（混合端），SpongeVanilla 可能只有普通 jar。"""
     base = f"{SPONGE_REPO}/{artifact}/{ver}/{artifact}-{ver}"
     for suffix in ("-universal.jar", ".jar"):
-        status, length, _ = curl_head(base + suffix)
-        if status == 200 and length:
-            return base + suffix, length
+        if artifact_checksum(base + suffix, 'sponge/' + artifact + '/' + ver + suffix):
+            return base + suffix, None
     return "", 0
 
 
@@ -961,12 +960,19 @@ def sync_bungeecord():
             break
         url = (f"https://hub.spigotmc.org/jenkins/job/BungeeCord/{build}"
                f"/artifact/bootstrap/target/BungeeCord.jar")
-        status, length, _ = curl_head(url)
-        if status != 200 or not length:
+        try:
+            metadata = http_json(
+                f"https://hub.spigotmc.org/jenkins/job/BungeeCord/{build}/api/json"
+                "?tree=artifacts[relativePath,fileName]", f"bungeecord/artifacts_{build}",
+                ttl=TTL['bungeecord'])
+        except RuntimeError:
+            continue
+        if not any(row.get('relativePath') == 'bootstrap/target/BungeeCord.jar'
+                   for row in metadata.get('artifacts') or []):
             continue
         entry = add(stores, "bungeecord", str(build))
         add_offer(entry, "bungeecord", "SpigotMC Jenkins", url,
-                  variant=f"构建 {build}", size=length,
+                  variant=f"构建 {build}", size=None,
                   note=f"BungeeCord build {build}")
         count += 1
     # 全部构建挂到「最新那个卡片」上：BungeeCord 的 2000+ 个构建没有版本语义，
@@ -1291,14 +1297,8 @@ def sync_mohist():
                   for b in builds if b.get("number") and b.get("url")]
         listed.sort(key=lambda x: int(x[0]) if x[0].isdigit() else 0, reverse=True)
         set_all_builds(entry, "mohist", listed)
-        # 2026-10-28 实测：mohistmc 的下载端点（含 originUrl 代理）回 200 但
-        # content-length: 0，等于死链；没有真实字节数就不挂按钮。
-        status, length, _ = curl_head(url)
-        if status != 200 or not length or length < 1_000_000:
-            log(f"mohist/{ver}: 上游返回 {status} / {length} 字节，跳过该构建")
-            continue
         add_offer(entry, "mohist", "Mohist 官方 API", url,
-                  variant=f"build {build.get('number')}", size=length,
+                  variant=f"build {build.get('number')}", size=build.get('fileSize'),
                   sha256=str(build.get("fileSha256") or ""),
                   note=f"build {build.get('number')} · Forge {build.get('forgeVersion') or ''}")
         count += 1
@@ -1333,14 +1333,10 @@ def sync_bds():
         m = re.search(r"bedrock-server-([\d.]+)\.zip", url)
         if not m:
             continue
-        status, length, _ = curl_head(url)
-        if status not in (200, 206):
-            log(f"bds {variant}/{m.group(1)}: HEAD {status}")
-            continue
         core = "bds_preview" if channel == "beta" else "bds"
         entry = add(stores, core, m.group(1), channel=channel)
         add_offer(entry, "bds", "Mojang 官方下载清单", url, variant=variant,
-                  size=length, note="官方最新" + ("测试" if channel == "beta" else "正式"))
+                  size=None, note="官方最新" + ("测试" if channel == "beta" else "正式"))
         count += 1
     log(f"bds: {count} 条官方直链")
     return stores
@@ -1421,13 +1417,10 @@ def sync_fabric():
     vers = [g.get("version") for g in (games or []) if g.get("version")]
     for ver in vers:
         url = (f"https://meta.fabricmc.net/v2/versions/loader/{ver}/{lver}/{iver}/server/jar")
-        status, length, fname = curl_head(url)
-        if status != 200:
-            continue
         entry = add(stores, "fabric", ver)
         add_offer(entry, "fabric", "Fabric 官方 meta", url,
-                  variant=f"loader {lver}", size=length,
-                  note=f"loader {lver} · installer {iver} · {fname}")
+                  variant=f"loader {lver}", size=None,
+                  note=f"loader {lver} · installer {iver}")
         count += 1
     log(f"fabric: {count}/{len(vers)} 个版本（loader {lver} / installer {iver}）")
     return stores
@@ -1440,33 +1433,24 @@ GB_MAX = 90
 def sync_getbukkit():
     stores, count = {}, 0
     try:
-        manifest = http_json("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json",
-                             "getbukkit/manifest", ttl=TTL["getbukkit"])
+        manifest = http_json("https://getbukkit.org/api/jars",
+                             "getbukkit/jars", ttl=TTL["getbukkit"])
     except Exception as exc:                           # noqa: BLE001
         log(f"getbukkit: 版本清单失败 {str(exc)[:90]}")
         return stores
-    releases = [v["id"] for v in (manifest.get("versions") or [])
-                if v.get("type") == "release" and vtuple(v["id"]) >= [1, 8, 8]]
-    jobs = [(core, ver) for core in ("spigot", "craftbukkit") for ver in releases[:GB_MAX]]
-    results = []
-
-    def probe(job):
-        core, ver = job
-        status, length, _ = curl_head(f"https://cdn.getbukkit.org/{core}/{core}-{ver}.jar")
-        return core, ver, status, length
-
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        for res in pool.map(probe, jobs):
-            results.append(res)
-    for core, ver, status, length in results:
-        if status != 200:
-            continue
-        entry = add(stores, core, ver)
-        add_offer(entry, "getbukkit", "getbukkit 镜像 CDN",
-                  f"https://cdn.getbukkit.org/{core}/{core}-{ver}.jar",
-                  variant="", size=length, note=f"{core}-{ver}.jar")
-        count += 1
-    log(f"getbukkit: {count} 个构建（{len(results)} 次探测）")
+    for core in ("spigot", "craftbukkit"):
+        for row in manifest.get(core) or []:
+            ver = row.get('version') or ''
+            name = f'{core}-{ver}.jar'
+            if (row.get('type') != core or not is_version(ver)
+                    or row.get('fileName') != name or row.get('downloadUrl') != f'/{core}/{name}'):
+                raise ValueError('GetBukkit metadata identity mismatch')
+            entry = add(stores, core, ver, released=str(row.get('builtAt') or '')[:10])
+            add_offer(entry, "getbukkit", "getbukkit 镜像 CDN",
+                      f"https://cdn.getbukkit.org/{core}/{name}", size=row.get('size'),
+                      sha256=row.get('sha256') or '', note=name)
+            count += 1
+    log(f"getbukkit: {count} 个清单声明构建（不探测安装包）")
     return stores
 
 
@@ -1587,7 +1571,8 @@ def main(argv):
                             bucket.extend([it for it in items if it[1] not in seen])
                     # 本轮已抓到该来源的链接 → 用新的；该来源在这个版本上一条都没抓到
                     # （api/v3 配额熔断、CDN 403）→ 保留上一轮的，别让版本凭空消失。
-                    if src in wanted and any(o.get("source") == src for o in target["offers"]):
+                    if any(o.get("source") == src and o.get('url') == offer.get('url')
+                           for o in target["offers"]):
                         continue
                     add_offer(target, src, offer.get("provider") or "",
                               offer.get("url") or "", kind=offer.get("kind") or "direct",

@@ -36,8 +36,10 @@ def alias_pages(platform,pages,document):
         if row['platform']!=platform:continue
         source=row['target'].removesuffix('/index.html')+'.md'
         target=row['route'].removesuffix('/index.html')+'.md'
-        if target in by_path:raise ValueError('Alias collides with another generated page')
         if source not in by_path:raise ValueError('Alias target is absent from this generation')
+        if target in by_path:
+            if by_path[target]!=by_path[source]:raise ValueError('Alias collides with another generated page')
+            continue
         result.append((target,by_path[source]));by_path[target]=by_path[source]
     return result
 
@@ -54,8 +56,10 @@ def compile_aliases(document,documents,payloads,*,in_place=False):
             raise ValueError('Alias needs exactly one current JSON owner')
         site='svdl'if platform=='stardew'else 'mc'
         source=site+'/'+target;location=site+'/'+route
-        if location in routes:raise ValueError('Alias control route already owned')
-        routes[location]=deepcopy(routes.get(source,[]))
+        expected=routes.get(source,[])
+        if location in routes and routes[location]!=expected:
+            raise ValueError('Alias control route already owned')
+        routes[location]=deepcopy(expected)
         own=owners[target]
         search[route]={'identity_id':own['version_id'],
                        'canonical_location':target.removesuffix('index.html'),

@@ -10,13 +10,14 @@ from functools import lru_cache
 
 from .compile import canonical,digest
 from .validate import validate_document
+from .file_identity import content_identity as _content_identity
 
 
 _validated_digests=set()
 
 
 @lru_cache(maxsize=4)
-def _manifest_document(path,device,inode,size,mtime_ns,ctime_ns):
+def _manifest_document(path,device,inode,size,mtime_ns,ctime_ns,content_identity):
     document=json.loads(Path(path).read_text())
     body=dict(document);revision=body.pop('revision',None)
     if (body.get('schema_version')!=1 or body.get('kind')!='canonical-catalog-snapshot'
@@ -26,7 +27,7 @@ def _manifest_document(path,device,inode,size,mtime_ns,ctime_ns):
 
 
 @lru_cache(maxsize=1)
-def _validated_platform(path,digest_,size,mtime_ns,ctime_ns):
+def _validated_platform(path,digest_,size,mtime_ns,ctime_ns,content_identity):
     body=Path(path).read_bytes()
     if len(body)!=size or hashlib.sha256(body).hexdigest()!=digest_:
         raise ValueError('Catalog file differs from sealed manifest')
@@ -77,7 +78,7 @@ class CatalogStore:
             raise ValueError('Catalog snapshot manifest missing or symlinked')
         stat=path.stat()
         self.manifest=deepcopy(_manifest_document(str(path),stat.st_dev,stat.st_ino,
-            stat.st_size,stat.st_mtime_ns,stat.st_ctime_ns))
+            stat.st_size,stat.st_mtime_ns,stat.st_ctime_ns,_content_identity(path)))
         self.revision=self.manifest['revision']
 
     def verify_files(self):
@@ -119,7 +120,7 @@ class CatalogStore:
         stat=path.stat()
         if stat.st_size!=entry['bytes']:
             raise ValueError('Catalog file differs from sealed manifest')
-        document=_validated_platform(str(path),entry['sha256'],entry['bytes'],stat.st_mtime_ns,stat.st_ctime_ns)
+        document=_validated_platform(str(path),entry['sha256'],entry['bytes'],stat.st_mtime_ns,stat.st_ctime_ns,_content_identity(path))
         if document['revision']!=entry['revision'] or document['device']!=name:
             raise ValueError('Catalog identity differs from snapshot')
         return deepcopy(document) if detached else document
@@ -136,7 +137,7 @@ class CatalogStore:
         stat=path.stat()
         if stat.st_size!=entry['bytes']:
             raise ValueError('Catalog payload differs from sealed manifest')
-        return deepcopy(_payload_document(str(path),entry['sha256'],entry['bytes'],stat.st_mtime_ns,stat.st_ctime_ns))
+        return deepcopy(_payload_document(str(path),entry['sha256'],entry['bytes'],stat.st_mtime_ns,stat.st_ctime_ns,_content_identity(path)))
 
     def file_facts(self,reference):
         if reference.get('payload')!='download_file_metadata.json':
@@ -148,7 +149,7 @@ class CatalogStore:
         stat=path.stat()
         if stat.st_size!=entry['bytes']:
             raise ValueError('File facts differ from sealed manifest')
-        document=_payload_document(str(path),entry['sha256'],entry['bytes'],stat.st_mtime_ns,stat.st_ctime_ns)
+        document=_payload_document(str(path),entry['sha256'],entry['bytes'],stat.st_mtime_ns,stat.st_ctime_ns,_content_identity(path))
         return deepcopy(document.get('entries',{}).get(reference.get('url')) or {})
 
     def compatibility(self,route):
@@ -159,23 +160,23 @@ class CatalogStore:
         stat=path.stat()
         if stat.st_size!=entry['bytes']:
             raise ValueError('Compatibility data differs from sealed manifest')
-        return deepcopy(_compatibility_route(str(path),entry['sha256'],entry['bytes'],stat.st_mtime_ns,stat.st_ctime_ns,route))
+        return deepcopy(_compatibility_route(str(path),entry['sha256'],entry['bytes'],stat.st_mtime_ns,stat.st_ctime_ns,_content_identity(path),route))
 
 
 @lru_cache(maxsize=2)
-def _compatibility_document(path,sha,size,mtime_ns,ctime_ns):
+def _compatibility_document(path,sha,size,mtime_ns,ctime_ns,content_identity):
     body=Path(path).read_bytes()
     if len(body)!=size or hashlib.sha256(body).hexdigest()!=sha:
         raise ValueError('Compatibility data differs from sealed manifest')
     return json.loads(body)['routes']
 
 
-def _compatibility_route(path,sha,size,mtime_ns,ctime_ns,route):
-    return _compatibility_document(path,sha,size,mtime_ns,ctime_ns).get(route)
+def _compatibility_route(path,sha,size,mtime_ns,ctime_ns,content_identity,route):
+    return _compatibility_document(path,sha,size,mtime_ns,ctime_ns,content_identity).get(route)
 
 
 @lru_cache(maxsize=4)
-def _payload_document(path,sha,size,mtime_ns,ctime_ns):
+def _payload_document(path,sha,size,mtime_ns,ctime_ns,content_identity):
     body=Path(path).read_bytes()
     if len(body)!=size or hashlib.sha256(body).hexdigest()!=sha:
         raise ValueError('Catalog payload differs from sealed manifest')

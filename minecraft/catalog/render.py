@@ -11,8 +11,9 @@ from .compile import digest
 
 
 def _file_stamp(path):
+    from .file_identity import content_identity
     stat=path.stat(follow_symlinks=False)
-    return (stat.st_dev,stat.st_ino,stat.st_mode,stat.st_size,stat.st_mtime_ns,stat.st_ctime_ns)
+    return (stat.st_dev,stat.st_ino,stat.st_mode,stat.st_size,stat.st_mtime_ns,stat.st_ctime_ns,content_identity(path))
 
 
 def _directory_table(objects):

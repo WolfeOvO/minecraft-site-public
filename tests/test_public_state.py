@@ -49,6 +49,14 @@ class PublicStateTests(unittest.TestCase):
         body = b'{"id": "official", "downloads": {}}\n'
         self.assertEqual(api.sanitize_bytes('cache/mojang-raw/a.json', body)[0], body)
 
+    def test_object_storage_signed_urls_are_not_public_inputs(self):
+        api = self.api()
+        url = 'https://objects.example.test/game.apk?X-Amz-Credential=synthetic&X-Amz-Signature=example'
+        clean, report = api.sanitize({'url': url})
+        self.assertTrue(clean['url'].startswith('redacted:signed-url:'))
+        self.assertGreater(report['redactions'], 0)
+        self.assertNotIn('synthetic', clean['url'])
+
     def test_invalid_upstream_json_remains_auditable_without_secrets(self):
         api = self.api()
         body = b'{"upstream": "syntax-error", }\n'

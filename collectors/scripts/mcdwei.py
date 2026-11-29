@@ -371,6 +371,11 @@ def apply_snapshot(doc, snapshot, device):
     exact = {v['v']: v for v in versions}
     aliases = {}
     for v in versions:
+        renamed = v.get('meta', {}).get('renamed_from')
+        if renamed:
+            if renamed in aliases and aliases[renamed] is not v and renamed not in exact:
+                raise ValueError('ambiguous existing alias: ' + renamed)
+            aliases[renamed] = v
         for field in ('aliases', 'merged_builds'):
             for name in v.get('meta', {}).get(field, []):
                 if name in aliases and aliases[name] is not v and name not in exact:

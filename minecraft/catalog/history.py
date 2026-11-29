@@ -103,8 +103,16 @@ def _source_observations(obj,platform,registry,seen):
                     or not isinstance(url,str) or not url
                     or not re.fullmatch(r'[0-9a-f]{16}',offer.get('count_key') or '')):
                 raise ValueError('Invalid offer or literal presentation evidence')
-            channels.append({'source':presentation['source_label'],'href':url,
-                'count_key':offer['count_key'],'ancestors':list(ancestors),'label':label})
+            channel_row={'source':presentation['source_label'],'href':url,
+                'count_key':offer['count_key'],'ancestors':list(ancestors),'label':label}
+            proof=offer.get('publication_evidence')
+            if proof is not None:
+                if (not isinstance(proof,dict) or proof.get('route')!=route
+                        or not re.fullmatch(r'[0-9a-f]{40}',proof.get('commit')or '')
+                        or not re.fullmatch(r'[0-9a-f]{64}',proof.get('sha256')or '')):
+                    raise ValueError('Unbound additional offer evidence')
+                channel_row['publication_evidence']=deepcopy(proof)
+            channels.append(channel_row)
         seen.add(route)
         result.append({'route':route,'sha256':version['publication_sha256'],
             'raw_version':raw,'channel':channel,'channels':channels})

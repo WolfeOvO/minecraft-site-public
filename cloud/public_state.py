@@ -14,7 +14,8 @@ from urllib.parse import parse_qs, parse_qsl, urlsplit
 SECRET_KEYS = {'access_token', 'refresh_token', 'authorization', 'cookie', 'stoken',
                'share_token', 'client_secret', 'api_key', 'secret'}
 SIGNED_QUERY = {'sign', 'signature', 'auth_key', 'access_token', 'token', 'expires',
-                'p1', 'p2', 'p3', 'p4', 'sig'}
+                'p1', 'p2', 'p3', 'p4', 'sig', 'x-amz-signature', 'x-amz-credential',
+                'x-amz-security-token', 'x-goog-signature', 'x-goog-credential'}
 URL = re.compile(r'(?:https?:)?//[^\s<>"\'\\]+')
 
 
