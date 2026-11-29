@@ -700,6 +700,15 @@ def mc_of_neoforge(ver):
     return f"1.{a}" + (f".{b}" if b != "0" else "")
 
 
+def artifact_checksum(url, key):
+    """Read the repository's small checksum descriptor, not package bytes."""
+    try:
+        checksum = curl_text(url + '.sha1', key + '-sha1', TTL['forge_official']).strip().split()[0]
+    except (RuntimeError, IndexError):
+        return None
+    return checksum if re.fullmatch(r'[0-9a-fA-F]{40}', checksum) else None
+
+
 def sync_neoforge():
     stores, count = {}, 0
     groups = []
@@ -728,13 +737,11 @@ def sync_neoforge():
             mc_entry = None
             for ver in ordered[:NEOFORGE_MAX_BUILDS]:
                 url = f"{NEOFORGE_BASE}/{coord}/{ver}/{coord}-{ver}-installer.jar"
-                status, length, _ = curl_head(url)
-                if status != 200 or not length:
-                    log(f"neoforge {ver}: HEAD {status}/{length}")
+                if not artifact_checksum(url, 'neoforge/' + coord + '/' + ver):
                     continue
                 mc_entry = add(stores, "neoforge", mc)
                 add_offer(mc_entry, "neoforge", "NeoForge 官方 maven", url,
-                          variant=f"{ver} · 安装器", size=length,
+                          variant=f"{ver} · 安装器", size=None,
                           note=f"NeoForge {ver} 安装器（java -jar … -installServer）")
                 count += 1
             if mc_entry is not None:
@@ -825,12 +832,11 @@ def sync_forge_official():
             for suffix, label in FORGE_ARTIFACTS:
                 url = (f"https://maven.minecraftforge.net/net/minecraftforge/forge/"
                        f"{mc}-{fv}/forge-{mc}-{fv}{suffix}")
-                status, length, _ = curl_head(url)
-                if status != 200 or not length:
+                if not artifact_checksum(url, 'forge/' + mc + '-' + fv + suffix):
                     continue
                 mc_entry = add(stores, "forge", mc)
                 add_offer(mc_entry, "forge_official", "Forge 官方 maven", url,
-                          variant=f"{fv} · {label}", size=length,
+                          variant=f"{fv} · {label}", size=None,
                           note=f"Forge {mc}-{fv} {label}")
                 count += 1
                 chosen = suffix
@@ -893,9 +899,8 @@ def _sponge_url(artifact, ver):
     """Sponge 的成品是 `-universal.jar`（混合端），SpongeVanilla 可能只有普通 jar。"""
     base = f"{SPONGE_REPO}/{artifact}/{ver}/{artifact}-{ver}"
     for suffix in ("-universal.jar", ".jar"):
-        status, length, _ = curl_head(base + suffix)
-        if status == 200 and length:
-            return base + suffix, length
+        if artifact_checksum(base + suffix, 'sponge/' + artifact + '/' + ver + suffix):
+            return base + suffix, None
     return "", 0
 
 
