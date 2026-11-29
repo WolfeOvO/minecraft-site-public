@@ -2911,10 +2911,38 @@ def build_device(dev, store, dirs_extra, stats):
     }
 
 
+def retain_fastmirror(java_store, previous):
+    """Retain known mirror metadata; never probe package URLs during refresh."""
+    retained = 0
+    for version in previous.get("versions", []):
+        target = java_store.get(version["v"])
+        if target is None:
+            continue
+        for old in version.get("offers", []):
+            if old.get("source") == "fastmirror":
+                add_offer(target, dict(old))
+                retained += 1
+    return retained
+
+
+def finish_source_sync(base, *, defer_repair=False):
+    if not defer_repair:
+        from source_refresh import refresh
+        refresh(base, base / "repairs/plan.json")
+
+
+def require_selected_source(stats, selected):
+    status = stats["source_status"].get(selected)
+    if selected != "all" and status is not None and not status.get("ok"):
+        raise RuntimeError("Source collection failed: " + selected + ": " + status.get("error", "unknown"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="all")
     ap.add_argument("--limit", type=int, default=0, help="limit MCAPKS versions (test)")
+    ap.add_argument("--defer-repair", action="store_true",
+                    help="Batch runner performs the mandatory complete repair after all sources")
     args = ap.parse_args()
     only = args.only
     if only == "ganquan":
@@ -3002,15 +3030,11 @@ def main():
 
     if only in ("all", "mojang"):
         run("mojang", sync_mojang, "java")
-        # 无极镜像依赖 manifest（要拿官方 server.sha1 做完整性比对），随 mojang 一起跑
+        # Mirror package availability probing is retired. Preserve existing
+        # literal offers without issuing HEAD requests against game packages.
         if stores["java"]:
-            try:
-                n = attach_fastmirror(stores["java"])
-                stats["source_status"]["fastmirror"] = {"ok": True, "items": n}
-            except Exception as e:  # noqa: BLE001
-                log(f"fastmirror: FAIL {e}")
-                traceback.print_exc()
-                stats["source_status"]["fastmirror"] = {"ok": False, "error": str(e)[:300]}
+            retained = retain_fastmirror(stores["java"], load_existing("java") or {})
+            log(f"fastmirror: retained {retained} known offers; package probes disabled")
     if only in ("all", "mcdl"):
         run("mcdl", sync_mcdl)
     if only in ("all", "mcdwei"):
@@ -3188,8 +3212,8 @@ def main():
     (DATA / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=1),
                                        encoding="utf-8")
     log(f"catalog: {json.dumps({k: v['count'] for k, v in catalog_devices.items()})}")
-    from source_refresh import refresh
-    refresh(BASE, BASE / "repairs/plan.json")
+    require_selected_source(stats, only)
+    finish_source_sync(BASE, defer_repair=args.defer_repair)
     log(f"done in {time.time() - t0:.1f}s")
 
 
