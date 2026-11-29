@@ -960,12 +960,19 @@ def sync_bungeecord():
             break
         url = (f"https://hub.spigotmc.org/jenkins/job/BungeeCord/{build}"
                f"/artifact/bootstrap/target/BungeeCord.jar")
-        status, length, _ = curl_head(url)
-        if status != 200 or not length:
+        try:
+            metadata = http_json(
+                f"https://hub.spigotmc.org/jenkins/job/BungeeCord/{build}/api/json"
+                "?tree=artifacts[relativePath,fileName]", f"bungeecord/artifacts_{build}",
+                ttl=TTL['bungeecord'])
+        except RuntimeError:
+            continue
+        if not any(row.get('relativePath') == 'bootstrap/target/BungeeCord.jar'
+                   for row in metadata.get('artifacts') or []):
             continue
         entry = add(stores, "bungeecord", str(build))
         add_offer(entry, "bungeecord", "SpigotMC Jenkins", url,
-                  variant=f"构建 {build}", size=length,
+                  variant=f"构建 {build}", size=None,
                   note=f"BungeeCord build {build}")
         count += 1
     # 全部构建挂到「最新那个卡片」上：BungeeCord 的 2000+ 个构建没有版本语义，
@@ -1426,33 +1433,24 @@ GB_MAX = 90
 def sync_getbukkit():
     stores, count = {}, 0
     try:
-        manifest = http_json("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json",
-                             "getbukkit/manifest", ttl=TTL["getbukkit"])
+        manifest = http_json("https://getbukkit.org/api/jars",
+                             "getbukkit/jars", ttl=TTL["getbukkit"])
     except Exception as exc:                           # noqa: BLE001
         log(f"getbukkit: 版本清单失败 {str(exc)[:90]}")
         return stores
-    releases = [v["id"] for v in (manifest.get("versions") or [])
-                if v.get("type") == "release" and vtuple(v["id"]) >= [1, 8, 8]]
-    jobs = [(core, ver) for core in ("spigot", "craftbukkit") for ver in releases[:GB_MAX]]
-    results = []
-
-    def probe(job):
-        core, ver = job
-        status, length, _ = curl_head(f"https://cdn.getbukkit.org/{core}/{core}-{ver}.jar")
-        return core, ver, status, length
-
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        for res in pool.map(probe, jobs):
-            results.append(res)
-    for core, ver, status, length in results:
-        if status != 200:
-            continue
-        entry = add(stores, core, ver)
-        add_offer(entry, "getbukkit", "getbukkit 镜像 CDN",
-                  f"https://cdn.getbukkit.org/{core}/{core}-{ver}.jar",
-                  variant="", size=length, note=f"{core}-{ver}.jar")
-        count += 1
-    log(f"getbukkit: {count} 个构建（{len(results)} 次探测）")
+    for core in ("spigot", "craftbukkit"):
+        for row in manifest.get(core) or []:
+            ver = row.get('version') or ''
+            name = f'{core}-{ver}.jar'
+            if (row.get('type') != core or not is_version(ver)
+                    or row.get('fileName') != name or row.get('downloadUrl') != f'/{core}/{name}'):
+                raise ValueError('GetBukkit metadata identity mismatch')
+            entry = add(stores, core, ver, released=str(row.get('builtAt') or '')[:10])
+            add_offer(entry, "getbukkit", "getbukkit 镜像 CDN",
+                      f"https://cdn.getbukkit.org/{core}/{name}", size=row.get('size'),
+                      sha256=row.get('sha256') or '', note=name)
+            count += 1
+    log(f"getbukkit: {count} 个清单声明构建（不探测安装包）")
     return stores
 
 

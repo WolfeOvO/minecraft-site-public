@@ -35,6 +35,27 @@ class ServerMetadataOnlyTests(unittest.TestCase):
         self.assertEqual(offer['url'], 'https://meta.fabricmc.net/v2/versions/loader/26.3/0.18.1/1.1.0/server/jar')
         self.assertIsNone(offer['size'])
 
+    def test_bungeecord_uses_declared_build_artifacts(self):
+        def response(url,*args,**kwargs):
+            if 'lastSuccessfulBuild' in url:return {'lastSuccessfulBuild':{'number':2111}}
+            if 'tree=builds' in url:return {'builds':[{'number':2111,'result':'SUCCESS'}]}
+            return {'artifacts':[{'fileName':'BungeeCord.jar','relativePath':'bootstrap/target/BungeeCord.jar'}]}
+        with patch.object(self.module,'http_json',response), \
+                patch.object(self.module,'curl_head',side_effect=AssertionError('Package probing is retired')):
+            result=self.module.sync_bungeecord()
+        self.assertEqual(result['bungeecord']['2111']['offers'][0]['size'],None)
+
+    def test_getbukkit_consumes_declared_jar_manifest(self):
+        payload={'spigot':[{'type':'spigot','version':'26.3','fileName':'spigot-26.3.jar',
+            'downloadUrl':'/spigot/spigot-26.3.jar','size':123,'sha256':'a'*64}], 'craftbukkit':[]}
+        with patch.object(self.module,'http_json',return_value=payload), \
+                patch.object(self.module,'curl_head',side_effect=AssertionError('Package probing is retired')):
+            result=self.module.sync_getbukkit()
+        offer=result['spigot']['26.3']['offers'][0]
+        self.assertEqual(offer['url'],'https://cdn.getbukkit.org/spigot/spigot-26.3.jar')
+        self.assertEqual(offer['size'],123)
+        self.assertEqual(offer['sha256'],'a'*64)
+
 
 if __name__ == '__main__':
     unittest.main()
