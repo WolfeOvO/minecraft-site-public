@@ -1,0 +1,890 @@
+{
+  "schema": 1,
+  "issue": "WOLFE-49",
+  "run_id": "20261129134049",
+  "target_host": "ser263687748747.local",
+  "checked_at_unix": 1795938602.9848676,
+  "repository": "WolfeOvO/minecraft-site-public",
+  "source_commit": "156707c77840da9d6077f1e3a432007c84d34ada",
+  "source_dirty": true,
+  "all_requested_updates_complete": false,
+  "phase": "partial-upstream-candidate-not-published",
+  "source_stages_attempted": 42,
+  "source_stages_succeeded": 34,
+  "source_stages_failed": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    23,
+    27,
+    30
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "script": "wiki_dev.py",
+      "args": [],
+      "returncode": 0,
+      "elapsed": 6.75,
+      "budget": 90,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 2,
+      "script": "wiki_release_builds.py",
+      "args": [],
+      "returncode": 0,
+      "elapsed": 16.085,
+      "budget": 90,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 3,
+      "attempt": 2,
+      "script": "sync.py",
+      "args": [
+        "--only",
+        "mojang",
+        "--defer-repair"
+      ],
+      "returncode": 0,
+      "elapsed": 294.978,
+      "budget": 600,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 4,
+      "attempt": 1,
+      "script": "sync.py",
+      "args": [
+        "--only",
+        "mcdl",
+        "--defer-repair"
+      ],
+      "returncode": 124,
+      "elapsed": 604.865,
+      "budget": 600,
+      "last_complete_retained": true
+    },
+    {
+      "stage": 5,
+      "attempt": 1,
+      "script": "sync.py",
+      "args": [
+        "--only",
+        "mcdwei",
+        "--defer-repair"
+      ],
+      "returncode": 124,
+      "elapsed": 365.043,
+      "budget": 360,
+      "last_complete_retained": true
+    },
+    {
+      "stage": 6,
+      "attempt": 2,
+      "script": "sync.py",
+      "args": [
+        "--only",
+        "mcapks",
+        "--defer-repair"
+      ],
+      "returncode": 1,
+      "elapsed": 153.539,
+      "budget": 360,
+      "last_complete_retained": true
+    },
+    {
+      "stage": 7,
+      "attempt": 1,
+      "script": "sync.py",
+      "args": [
+        "--only",
+        "mcappx",
+        "--defer-repair"
+      ],
+      "returncode": 1,
+      "elapsed": 26.765,
+      "budget": 75,
+      "last_complete_retained": true
+    },
+    {
+      "stage": 8,
+      "attempt": 1,
+      "script": "sync.py",
+      "args": [
+        "--only",
+        "mcappx_edu",
+        "--defer-repair"
+      ],
+      "returncode": 1,
+      "elapsed": 9.757,
+      "budget": 75,
+      "last_complete_retained": true
+    },
+    {
+      "stage": 9,
+      "script": "sync.py",
+      "args": [
+        "--only",
+        "spectro",
+        "--defer-repair"
+      ],
+      "returncode": 0,
+      "elapsed": 14.32,
+      "budget": 360,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 10,
+      "script": "sync.py",
+      "args": [
+        "--only",
+        "mcarc",
+        "--defer-repair"
+      ],
+      "returncode": 0,
+      "elapsed": 9.572,
+      "budget": 360,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 11,
+      "script": "sync.py",
+      "args": [
+        "--only",
+        "xiaobu",
+        "--defer-repair"
+      ],
+      "returncode": 0,
+      "elapsed": 7.413,
+      "budget": 110,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 12,
+      "script": "sync.py",
+      "args": [
+        "--only",
+        "iaarchive",
+        "--defer-repair"
+      ],
+      "returncode": 0,
+      "elapsed": 7.354,
+      "budget": 110,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 13,
+      "script": "sync.py",
+      "args": [
+        "--only",
+        "gdklinks",
+        "--defer-repair"
+      ],
+      "returncode": 0,
+      "elapsed": 6.824,
+      "budget": 110,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 14,
+      "script": "sync.py",
+      "args": [
+        "--only",
+        "ipaarchive",
+        "--defer-repair"
+      ],
+      "returncode": 0,
+      "elapsed": 7.881,
+      "budget": 110,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 15,
+      "script": "sync.py",
+      "args": [
+        "--only",
+        "ganquan",
+        "--defer-repair"
+      ],
+      "returncode": 0,
+      "elapsed": 21.415,
+      "budget": 110,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 16,
+      "attempt": 1,
+      "script": "sync.py",
+      "args": [
+        "--only",
+        "mcpelife",
+        "--defer-repair"
+      ],
+      "returncode": 0,
+      "elapsed": 231.421,
+      "budget": 360,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 17,
+      "script": "sync.py",
+      "args": [
+        "--only",
+        "nullatom",
+        "--defer-repair"
+      ],
+      "returncode": 0,
+      "elapsed": 17.855,
+      "budget": 80,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 18,
+      "script": "sync.py",
+      "args": [
+        "--only",
+        "mcarc_static",
+        "--defer-repair"
+      ],
+      "returncode": 0,
+      "elapsed": 50.434,
+      "budget": 80,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 19,
+      "attempt": 1,
+      "script": "sync.py",
+      "args": [
+        "--only",
+        "bmclresources",
+        "--defer-repair"
+      ],
+      "returncode": 0,
+      "elapsed": 97.953,
+      "budget": 360,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 20,
+      "script": "sync.py",
+      "args": [
+        "--only",
+        "stardew",
+        "--defer-repair"
+      ],
+      "returncode": 0,
+      "elapsed": 7.875,
+      "budget": 80,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 21,
+      "script": "mcappx_reconcile.py",
+      "args": [],
+      "returncode": 0,
+      "elapsed": 5.911,
+      "budget": 60,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 22,
+      "script": "data_cleanup.py",
+      "args": [],
+      "returncode": 0,
+      "elapsed": 4.948,
+      "budget": 60,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 23,
+      "script": "mcdwei_refresh.py",
+      "args": [],
+      "returncode": 124,
+      "elapsed": 64.183,
+      "budget": 60,
+      "last_complete_retained": true
+    },
+    {
+      "stage": 24,
+      "script": "catpan_sync.py",
+      "args": [],
+      "returncode": 0,
+      "elapsed": 9.324,
+      "budget": 60,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 25,
+      "script": "wiki_resolve.py",
+      "args": [],
+      "returncode": 0,
+      "elapsed": 9.031,
+      "budget": 60,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 26,
+      "script": "wiki_dates.py",
+      "args": [],
+      "returncode": 0,
+      "elapsed": 67.702,
+      "budget": 110,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 27,
+      "attempt": 1,
+      "script": "sync_server.py",
+      "args": [],
+      "returncode": 124,
+      "elapsed": 365.862,
+      "budget": 360,
+      "last_complete_retained": true
+    },
+    {
+      "stage": 28,
+      "script": "sync_atomlib.py",
+      "args": [],
+      "returncode": 0,
+      "elapsed": 27.86,
+      "budget": 110,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 29,
+      "script": "fetch_launchers.py",
+      "args": [],
+      "returncode": 0,
+      "elapsed": 4.581,
+      "budget": 60,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 30,
+      "script": "wiki_game_history.py",
+      "args": [],
+      "returncode": 1,
+      "elapsed": 5.195,
+      "budget": 60,
+      "last_complete_retained": true
+    },
+    {
+      "stage": 31,
+      "script": "wiki_update_names.py",
+      "args": [],
+      "returncode": 0,
+      "elapsed": 5.265,
+      "budget": 60,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 32,
+      "script": "wiki_update_links.py",
+      "args": [],
+      "returncode": 0,
+      "elapsed": 11.657,
+      "budget": 60,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 33,
+      "attempt": 1,
+      "script": "fetch_logos.py",
+      "args": [],
+      "returncode": 0,
+      "elapsed": 5.021,
+      "budget": 75,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 34,
+      "script": "wiki_content.py",
+      "args": [
+        "backfill",
+        "--missing-only",
+        "--limit",
+        "24",
+        "--workers",
+        "2",
+        "--retry-after",
+        "86400"
+      ],
+      "returncode": 0,
+      "elapsed": 9.353,
+      "budget": 170,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 35,
+      "attempt": 1,
+      "script": "wiki_version_images.py",
+      "args": [
+        "--limit",
+        "50"
+      ],
+      "returncode": 0,
+      "elapsed": 11.209,
+      "budget": 170,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 36,
+      "attempt": 1,
+      "script": "source_refresh.py",
+      "args": [
+        "--base",
+        "${RUN}/sources"
+      ],
+      "returncode": 0,
+      "elapsed": 250.204,
+      "budget": 360,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 37,
+      "script": "latest_refresh.py",
+      "args": [
+        "--data-dir",
+        "${RUN}/sources/data",
+        "--cache-dir",
+        "${RUN}/sources/cache/latest-refresh",
+        "--project-root",
+        "${RUN}/source"
+      ],
+      "returncode": 0,
+      "elapsed": 12.325,
+      "budget": 55,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 38,
+      "attempt": 1,
+      "script": "refresh_file_metadata.py",
+      "args": [
+        "--limit",
+        "40",
+        "--budget",
+        "120"
+      ],
+      "returncode": 0,
+      "elapsed": 73.664,
+      "budget": 170,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 39,
+      "attempt": 1,
+      "script": "public_state.py",
+      "args": [
+        "--root",
+        "${RUN}/sources"
+      ],
+      "returncode": 0,
+      "elapsed": 51.288,
+      "budget": 80,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 40,
+      "attempt": 1,
+      "script": "release_identity_refresh.py",
+      "args": [
+        "--data",
+        "${RUN}/sources/data",
+        "--entries",
+        "${RUN}/sources/data/release_identity_entries.json"
+      ],
+      "returncode": 0,
+      "elapsed": 7.818,
+      "budget": 80,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 41,
+      "attempt": 1,
+      "script": "refresh_file_metadata.py",
+      "args": [
+        "--cached-only"
+      ],
+      "returncode": 0,
+      "elapsed": 27.064,
+      "budget": 80,
+      "last_complete_retained": false
+    },
+    {
+      "stage": 42,
+      "attempt": 1,
+      "script": "refresh_source_contract.py",
+      "args": [
+        "--data",
+        "${RUN}/sources/data",
+        "--output",
+        "${RUN}/sources/data/source_contract.json"
+      ],
+      "returncode": 0,
+      "elapsed": 10.023,
+      "budget": 80,
+      "last_complete_retained": false
+    }
+  ],
+  "raw_changes": {
+    "java": {
+      "before_records": 1131,
+      "after_records": 1133,
+      "added_raw_versions": [
+        "26.4-pre-1",
+        "26.4-pre-2"
+      ],
+      "missing_raw_versions": [],
+      "sha256": "e40d90dfe34500e95b134fa978d9cc7065519fc5fd3605eb0b18f3b3343c70d6"
+    },
+    "android": {
+      "before_records": 1221,
+      "after_records": 1221,
+      "added_raw_versions": [],
+      "missing_raw_versions": [],
+      "sha256": "8e59398dac2a0f26c69c438c566e587e5a693f56d229e6241f1c25bf524464b6"
+    },
+    "ios": {
+      "before_records": 264,
+      "after_records": 264,
+      "added_raw_versions": [],
+      "missing_raw_versions": [],
+      "sha256": "59485744f946696f0fb6e277d32752ec09814291daa14005782a4dc5cb3cde3c"
+    },
+    "windows": {
+      "before_records": 1145,
+      "after_records": 1145,
+      "added_raw_versions": [],
+      "missing_raw_versions": [],
+      "sha256": "252e9507a396642c683260e07330751b918796e7213857e3e96582c91ca7b8fa"
+    },
+    "edu_uwp": {
+      "before_records": 67,
+      "after_records": 67,
+      "added_raw_versions": [],
+      "missing_raw_versions": [],
+      "sha256": "f508063fc68b96436e35ae40322706ae40d036711a7b5ed0af9ffdfe7667aab2"
+    },
+    "edu_win32": {
+      "before_records": 87,
+      "after_records": 87,
+      "added_raw_versions": [],
+      "missing_raw_versions": [],
+      "sha256": "c1635efba3fb6c39ba8ef7a8e0b8e550538298cee9c4c44c6a59aa3d80bc0bc4"
+    },
+    "stardew": {
+      "before_records": 98,
+      "after_records": 98,
+      "added_raw_versions": [],
+      "missing_raw_versions": [],
+      "sha256": "1f86da82c0b2325657520f1ff28e3585a469540953c5445db5eaa4c40b986052"
+    }
+  },
+  "public_data_files": {
+    "android.json": {
+      "sha256": "8e59398dac2a0f26c69c438c566e587e5a693f56d229e6241f1c25bf524464b6",
+      "bytes": 48610633
+    },
+    "atomlib.json": {
+      "sha256": "31f032f75e64b6276a298044358b1a525d6fd1e1a8ff6bb77b51e1b55314d76a",
+      "bytes": 21299
+    },
+    "catalog.json": {
+      "sha256": "54d743c1faac80f5e310ddfac73066646f588f745bb3383ee79e98b2cc2fd535",
+      "bytes": 31384
+    },
+    "catpan_stats.json": {
+      "sha256": "5dc7e761a2e8243de69115bfbb19f58b5c0390549b78bbba94b80d5cec823c4a",
+      "bytes": 4850
+    },
+    "download_file_metadata.coverage.json": {
+      "sha256": "1b11ba11f0ac67ce9d2cb92728ec29f86e5874aad7e69fe2f359931092072d2f",
+      "bytes": 4151
+    },
+    "download_file_metadata.json": {
+      "sha256": "d3b019cab58433e40f8e400164241fb0c0d2ac31c4b1ab2c1308d19ca45dd0e7",
+      "bytes": 46965113
+    },
+    "download_file_metadata.progress.json": {
+      "sha256": "ce121dfddff48e85bfd2f6f201d707f4fcc390534ed18028e6ba3f55aa1772bd",
+      "bytes": 2504
+    },
+    "download_file_metadata.status.json": {
+      "sha256": "d95e1ff3e4bfcf9db7d0f635c288fd2cf264f88523bb7fdc4d910d27ff1031ba",
+      "bytes": 2970
+    },
+    "edu_uwp.json": {
+      "sha256": "f508063fc68b96436e35ae40322706ae40d036711a7b5ed0af9ffdfe7667aab2",
+      "bytes": 583786
+    },
+    "edu_win32.json": {
+      "sha256": "c1635efba3fb6c39ba8ef7a8e0b8e550538298cee9c4c44c6a59aa3d80bc0bc4",
+      "bytes": 440151
+    },
+    "game_history.json": {
+      "sha256": "7506f76a51676293b33dfeb011b989eae97a16d87753f1452b2c97e2ab946f47",
+      "bytes": 105431
+    },
+    "ios.json": {
+      "sha256": "59485744f946696f0fb6e277d32752ec09814291daa14005782a4dc5cb3cde3c",
+      "bytes": 1619835
+    },
+    "java.json": {
+      "sha256": "e40d90dfe34500e95b134fa978d9cc7065519fc5fd3605eb0b18f3b3343c70d6",
+      "bytes": 3536655
+    },
+    "java_archive_groups.json": {
+      "sha256": "188f474b748f006f31d043f18b647540236037d11c6994e37f7c2a3b0c0752ca",
+      "bytes": 207279
+    },
+    "latest_releases.json": {
+      "sha256": "d0e9faef5840f6f0bc66ab226154d59b7eee9eb9b541247cbcdbd83750b95acf",
+      "bytes": 3865
+    },
+    "launchers.json": {
+      "sha256": "0ec8b350adc4469c1b0d7b5d48caaa668581bdb60fd02554d3a0d81fea358e3a",
+      "bytes": 11789
+    },
+    "launchers_extra.json": {
+      "sha256": "882c7f99b657c8c7d3f3fb47cc6ce2e4578de1ec0b5a65dbe12df7902c458683",
+      "bytes": 64707
+    },
+    "launchers_policy.json": {
+      "sha256": "50424ff71cb583f018f84176c685d0309c99d0d4e2dfe383be9b4554d353e359",
+      "bytes": 1379
+    },
+    "legacy_download_routes.json": {
+      "sha256": "73f944a516ae5726cc7e6a1b3b7a0be2f07da111989381ac4b35a7622c845edb",
+      "bytes": 1399
+    },
+    "logos.json": {
+      "sha256": "5436b091a5a4c10ce0b29f3ce5a5c1a20901f12d28ae2cc70ec3c1a6ac9fa12e",
+      "bytes": 4103
+    },
+    "mcappx_landing.json": {
+      "sha256": "d146c5778a3d915b721eacad1e0933e6fe602b2ca0d620468b60665b76b74ca5",
+      "bytes": 266888
+    },
+    "mcdl_file_identities.json": {
+      "sha256": "830b8e67c04387884f949967a3668c663e00a244afb897b415856e4caa282100",
+      "bytes": 589367
+    },
+    "mcdwei.json": {
+      "sha256": "4cfe767596b70366757aaf33eb7234cabc0586811931a8257b71d9b89767081c",
+      "bytes": 5026432
+    },
+    "release_identity_entries.json": {
+      "sha256": "146d9e79fe27582b8942f7bba14ad6a817d099dbb0430d028ae96185dd2d2303",
+      "bytes": 1234724
+    },
+    "release_relations.json": {
+      "sha256": "e66cdf88081fd264270a3212cc64282016252b9b5715e7060ca1457cba1dd4b5",
+      "bytes": 7903874
+    },
+    "repair-report.json": {
+      "sha256": "8079f32fc7e852e719182f676208c45c4206e08d8601a6e2e4d7c064ec14e79a",
+      "bytes": 35377538
+    },
+    "resources.json": {
+      "sha256": "3d9fc180d55f9291e566710fdd38a3e4d0029e8da0a27fb3699a31f6059328f0",
+      "bytes": 1285400
+    },
+    "server.json": {
+      "sha256": "d7d65384379096c34b0fe676a05408b0ce96f5fb146e4571c9724d195d8c06c0",
+      "bytes": 5206263
+    },
+    "source_contract.json": {
+      "sha256": "e4f4b4a54eb56083148af586a684f60e62f8c4a0c168ad95a8a65a7c6265fe34",
+      "bytes": 6434543
+    },
+    "spectro_platforms.json": {
+      "sha256": "bc21513779088cafea6074c57034687882b19ab2ea59c47ae61a19b3f1336cf7",
+      "bytes": 685
+    },
+    "stardew.json": {
+      "sha256": "1f86da82c0b2325657520f1ff28e3585a469540953c5445db5eaa4c40b986052",
+      "bytes": 186602
+    },
+    "update_names.json": {
+      "sha256": "bf916b74176c862f59107f328e298dff2148489ac7fa46200e44eee022771cc8",
+      "bytes": 1137
+    },
+    "wiki_article_bindings.json": {
+      "sha256": "97145c39c44b20fbd03b9bca290044a5b8fa90b70ba98cf57ffea3eefb16fef2",
+      "bytes": 10083
+    },
+    "wiki_artwork.json": {
+      "sha256": "21623f49aef7756020a16e8cb97ab064d844b6d87ff571e6d1f05b7c32b4b875",
+      "bytes": 788977
+    },
+    "wiki_changelog.json": {
+      "sha256": "838e069c263a312220ba6dde5524279e6bfa64472d858be6c6f76ae912a944b6",
+      "bytes": 1844252
+    },
+    "wiki_channels.json": {
+      "sha256": "e2b20d43ac2e857a5883f0c1c822c5db45b23eecf86500bf783b2bd9fe3ecece",
+      "bytes": 9233
+    },
+    "wiki_content.json": {
+      "sha256": "659f33e6e3cec3a6f50cfb03357ae4a02375e778875f07481243c97dcec8eced",
+      "bytes": 20763547
+    },
+    "wiki_content_retry.json": {
+      "sha256": "ec2548f89237ef278369d72fe72133fea638e891c81e5f428cf029622c9b7278",
+      "bytes": 8319
+    },
+    "wiki_dates.json": {
+      "sha256": "74dc1ac1de5dea4664c0b9246421a3065763259c52dfc9e3f40e1e3abcf2ab00",
+      "bytes": 96819
+    },
+    "wiki_dev.json": {
+      "sha256": "cd5e5eca84242d255c22d9ffa9d9b36397dc298013c4845c5088f9373f3e8f2a",
+      "bytes": 44617
+    },
+    "wiki_history.json": {
+      "sha256": "7a230185c67e433ca00e789cb884e7ff2e19351f2b6ae8378132c1f94556a005",
+      "bytes": 54376
+    },
+    "wiki_identity_bindings.json": {
+      "sha256": "acdfc090a89d52b117196c8c61e4e2cc4432bf9afec6e97840f0eded08c0c694",
+      "bytes": 830833
+    },
+    "wiki_identity_provenance.json": {
+      "sha256": "1ba5d02dbc8ab3a5c2bc3609d93c53301ab6242c1fcafd7f5edbb75deb7ea166",
+      "bytes": 2725
+    },
+    "wiki_pages.json": {
+      "sha256": "a9295f44b0ab62337be2c18082145bd64b01a60f20834cfb07a744724af5ce2b",
+      "bytes": 341566
+    },
+    "wiki_record_dates.json": {
+      "sha256": "94dae2b1fd64d5e3ddd14d838d34c5fead86fcf916aaebd55836554e15ec93ee",
+      "bytes": 20125
+    },
+    "wiki_release_builds.json": {
+      "sha256": "8ee87883a0bd486922b33f2ebfa513de013a6c4ee536574d87fa82032d4afe3a",
+      "bytes": 37587
+    },
+    "wiki_update_links.json": {
+      "sha256": "8f4d1d5e8bff087e770e9c442de6a894f3b14ded98757afc21cf47c416678439",
+      "bytes": 87476
+    },
+    "wiki_version_images.json": {
+      "sha256": "b4171298bc87998a0c55cf11d39ab13a68fb9a40d4187ef6d5a3ef969070dd07",
+      "bytes": 5418582
+    },
+    "windows.json": {
+      "sha256": "252e9507a396642c683260e07330751b918796e7213857e3e96582c91ca7b8fa",
+      "bytes": 16782519
+    },
+    "wolfe_mirrors.json": {
+      "sha256": "435510dc662f1bb68680148708a4fd1f921a596a2ad6e30ae67f821f72cae796",
+      "bytes": 1566879
+    }
+  },
+  "catalog_revision": "7cd555362f05a6689242462afe968b2a43c862693c86cd3b0985701a59cfac02",
+  "catalog_records": {
+    "java": 1133,
+    "android": 1388,
+    "ios": 267,
+    "windows": 1202,
+    "edu_uwp": 67,
+    "edu_win32": 87,
+    "stardew": 98
+  },
+  "artifacts": {
+    "source-state.tar.gz": {
+      "bytes": 248150136,
+      "sha256": "40944d666616604a1050b066fb6f6eaf156943875fc56990450809014a57a491"
+    },
+    "catalog-state.tar.gz": {
+      "bytes": 170301823,
+      "sha256": "be1b463c326a0f79a38da0b6fc1045a70dfc6d7dcbd99616acf9c61b20b84ff0"
+    }
+  },
+  "production": {
+    "changed": false,
+    "manifest_sha256": "49147cef2deb96ac857117205549b4839a1fb1e4ac6093eacd723ea79ae3d030",
+    "new_full_build": false,
+    "new_publication": false,
+    "actions_used": false,
+    "pages_used": false
+  },
+  "embedded": {
+    "spectrollay": {
+      "commit": "b253189fcffbbbed21157786a6b364558c24250b",
+      "data_commit": "301867321980863fd6595c1560f1d97d1a93f03c",
+      "data_repository": "Spectrollay/data",
+      "repository": "Spectrollay/minecraft_repository"
+    },
+    "bbk": {
+      "commit": "88d5caff205ae50eccf74ef5685f465afb0658a7",
+      "repository": "zihao-il/bbk-web"
+    }
+  },
+  "blockers": [
+    "MineBBS full redirect resolution exceeded 600s and retained prior state.",
+    "MCDownload complete detail collection exceeded 360s; incomplete candidates were rolled back.",
+    "MCAPKS rejected stale web evidence after an exact historical page read timed out.",
+    "MCAPPX and education direct-page transport hit WAF or missing fresh parsed evidence; a browser page is reachable but is not a complete capture.",
+    "Server aggregate hit FastMirror quota and exceeded its bounded attempt.",
+    "Non-Minecraft game history stage lacks four Stardew Wiki source cache files."
+  ],
+  "executed_source_patches": {
+    "cloud/runtime.py": "ac17e1fdbe741752c352ed40ea3378113ea119678b697bebdea696b58379b541",
+    "collectors/scripts/sync.py": "59aaca8216cbde8dd2721faa4ce7c5151aa3e1835ba7ac73c15a0308ef048de8",
+    "minecraft/catalog/route_aliases.py": "11bc5b95895dc238b22adb191b7c7880b7e6f9a29a0d63804ad25a5b7d37ee6b",
+    "scripts/wiki_version_images.py": "0b9db67a06fa65ab43363c03af06f3e53c993717002d7c4b57bc290fc60a7498"
+  },
+  "public_fix_commit": "50ed57000574fccc228d4c2a2f611acb7eb6aa75",
+  "source_identity_note": "MC38 source is the retained deployed commit plus the four exact patch hashes above; the legacy .git identity was not rewritten. Public fixes are based on the clean public repository.",
+  "source_stage_semantics": "A zero return code means the stage completed under the existing source/cache policy; this is not proof every object was fetched fresh. Nonzero stages retained their complete prior state.",
+  "embedded_upstream_checked": {
+    "Spectrollay/minecraft_repository": "b253189fcffbbbed21157786a6b364558c24250b",
+    "Spectrollay/data": "301867321980863fd6595c1560f1d97d1a93f03c",
+    "zihao-il/bbk-web": "88d5caff205ae50eccf74ef5685f465afb0658a7"
+  },
+  "embedded_upstream_changed": false,
+  "archive_sensitive_content_audit": {
+    "success": true,
+    "findings": [],
+    "archives": {
+      "source-state.tar.gz": {
+        "bytes": 248150136,
+        "sha256": "40944d666616604a1050b066fb6f6eaf156943875fc56990450809014a57a491",
+        "members": 19020,
+        "unpacked_bytes": 767737608
+      },
+      "catalog-state.tar.gz": {
+        "bytes": 170301823,
+        "sha256": "be1b463c326a0f79a38da0b6fc1045a70dfc6d7dcbd99616acf9c61b20b84ff0",
+        "members": 64,
+        "unpacked_bytes": 826259777
+      }
+    }
+  },
+  "tests": {
+    "python_bounded_suite": {
+      "run": 400,
+      "skipped": 2,
+      "failures": 0,
+      "errors": 0,
+      "excluded": [
+        "test_version_json_sources.VersionSourceTests.test_every_checked_in_version_shard_obeys_the_published_source_schema"
+      ],
+      "exclusion_reason": "All-shard jsonschema validation exceeded the foreground budget; not claimed complete."
+    },
+    "node_edge": {
+      "run": 7,
+      "failures": 0
+    },
+    "production_full_build": false
+  },
+  "public_artifact_role": "Incomplete upstream candidate for review and resumption, never production ready; tag prefix is deliberately not public-state-* and release is prerelease/non-latest."
+}

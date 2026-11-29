@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "partial-upstream-candidate",
+  "production_ready": false,
+  "repository": "WolfeOvO/minecraft-site-public",
+  "tag": "upstream-candidate-20261129-wolfe49",
+  "catalog_revision": "7cd555362f05a6689242462afe968b2a43c862693c86cd3b0985701a59cfac02",
+  "source_state": {
+    "url": "https://github.com/WolfeOvO/minecraft-site-public/releases/download/upstream-candidate-20261129-wolfe49/source-state.tar.gz",
+    "bytes": 248150136,
+    "sha256": "40944d666616604a1050b066fb6f6eaf156943875fc56990450809014a57a491"
+  },
+  "catalog_state": {
+    "url": "https://github.com/WolfeOvO/minecraft-site-public/releases/download/upstream-candidate-20261129-wolfe49/catalog-state.tar.gz",
+    "bytes": 170301823,
+    "sha256": "be1b463c326a0f79a38da0b6fc1045a70dfc6d7dcbd99616acf9c61b20b84ff0"
+  },
+  "report": "reports/upstream-20261129.json",
+  "selection_policy": "Never auto-select this partial candidate as a successful public-state or serving publication."
+}
