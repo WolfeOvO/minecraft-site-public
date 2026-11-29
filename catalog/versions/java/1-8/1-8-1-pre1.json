@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.8.1-pre1",
+      "channel": "snapshot",
+      "route": "download/java/1-8/1-8-1-pre1/index.html",
+      "publication_sha256": "f41423f2d7e1973ebf7534cedb1e8b942a4af5c9a8c489e258a2065b20bbd141",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://launcher.mojang.com/v1/objects/650ed5ac903ef19ca76f0f46d6b6486880488802/client.jar",
+          "count_key": "1800b5f8c65cb68c",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "1.8.1-pre1 · 7.4 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://launcher.mojang.com/v1/objects/dae8203bc40eb43e15e6e9ed454404f330c591f2/server.jar",
+          "count_key": "0975d8f426970677",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "1.8.1-pre1 · 8.41 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://launcher.mojang.com/v1/objects/35ba052e51559d8180ee84fb40e398653b8107cb/windows_server.exe",
+          "count_key": "6852ed03e625e2c7",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "旧版 Windows 服务端 EXE"
+            ],
+            "label": "1.8.1-pre1 · 8.79 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.8.1-pre1/client",
+          "count_key": "326db58080e3d44f",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "1.8.1-pre1 · 7.4 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.8.1-pre1/server",
+          "count_key": "e449dc6423520682",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "1.8.1-pre1 · 8.41 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

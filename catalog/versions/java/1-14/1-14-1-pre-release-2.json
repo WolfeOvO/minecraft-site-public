@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.14.1 Pre-Release 2",
+      "channel": "snapshot",
+      "route": "download/java/1-14/1-14-1-pre-release-2/index.html",
+      "publication_sha256": "bf8f2154cef2d137e3a6d70ba5d582dc04debaacaafa234b2c576cd0b75a5998",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/4074da2da9e8207c022e5e12355d4fe87063b86b/client.jar",
+          "count_key": "916f7c7a4d3e237b",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "1.14.1 Pre-Release 2 · 17.94 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/ea3a8bee27e1ca4185bf703fb4e414800f533fc9/server.jar",
+          "count_key": "697a2b1955b6f480",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "1.14.1 Pre-Release 2 · 34.26 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.14.1%20Pre-Release%202/client",
+          "count_key": "0df88676e20f9579",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "1.14.1 Pre-Release 2 · 17.94 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.14.1%20Pre-Release%202/server",
+          "count_key": "09ac4b675502c465",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "1.14.1 Pre-Release 2 · 34.26 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

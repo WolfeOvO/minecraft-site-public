@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.19.3-pre2",
+      "channel": "snapshot",
+      "route": "download/java/1-19/1-19-3-pre2/index.html",
+      "publication_sha256": "92e19d88a90b2aa5bb9f48aab3fff9b7d17cd14a31b3f2fcbcd2779b6db91f40",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/15308e6b590de13da126a7347eb8b5040503099e/client.jar",
+          "count_key": "d975a2feffa7b52e",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "1.19.3-pre2 · 21.65 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/f8a18aa1e7b658de909470f69553c53d8662dfbe/server.jar",
+          "count_key": "c085adf1e15b53d9",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "1.19.3-pre2 · 44.98 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.19.3-pre2/client",
+          "count_key": "ef364fee70d171e1",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "1.19.3-pre2 · 21.65 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.19.3-pre2/server",
+          "count_key": "83b3bf010107e818",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "1.19.3-pre2 · 44.98 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

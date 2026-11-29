@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.19.2-rc1",
+      "channel": "snapshot",
+      "route": "download/java/1-19/1-19-2-rc1/index.html",
+      "publication_sha256": "f0485632b50cbeee4a5b677136275de2f07d0345f0aa8e291ed5d3bfb285c4b0",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/015d4949d4a8b180ed0cf784b68fa5b2864a3b15/client.jar",
+          "count_key": "6b38236de487aebd",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "1.19.2-rc1 · 20.64 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/ba8a776dc31a6093a07d3f4fbad1a8d680f8faf3/server.jar",
+          "count_key": "8cadf376e1d96a30",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "1.19.2-rc1 · 43.5 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.19.2-rc1/client",
+          "count_key": "046343f9d9f67d99",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "1.19.2-rc1 · 20.64 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.19.2-rc1/server",
+          "count_key": "50325650e414130c",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "1.19.2-rc1 · 43.5 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

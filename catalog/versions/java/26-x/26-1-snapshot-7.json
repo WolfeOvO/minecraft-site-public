@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "26.1-snapshot-7",
+      "channel": "snapshot",
+      "route": "download/java/26-x/26-1-snapshot-7/index.html",
+      "publication_sha256": "94201159289c3b372056324071e8cae14c59675589e04611b712fc99ed7bd5b3",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/ada715d3943e7584f04aca8ec44f5d3cd767353a/client.jar",
+          "count_key": "2d8c7fa2721ede99",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "26.1-snapshot-7 · 36.09 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/d3b86d840aa59a7512b6a028d40762cf6e492eeb/server.jar",
+          "count_key": "88d8e7848b8a75ed",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "26.1-snapshot-7 · 57.53 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/26.1-snapshot-7/client",
+          "count_key": "4cea7b9763420374",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "26.1-snapshot-7 · 36.09 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/26.1-snapshot-7/server",
+          "count_key": "5b80924d6b4af3a6",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "26.1-snapshot-7 · 57.53 MB 0"
+          }
+        },
+        {
+          "source_id": "fastmirror",
+          "url": "https://download.fastmirror.net/download/Vanilla/26.1-snapshot-7/snapshot",
+          "count_key": "50b784d51c251594",
+          "presentation": {
+            "source_label": "FastMirror 无极镜像",
+            "ancestors": [
+              "FastMirror 无极镜像"
+            ],
+            "label": "26.1-snapshot-7 · 57.53 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

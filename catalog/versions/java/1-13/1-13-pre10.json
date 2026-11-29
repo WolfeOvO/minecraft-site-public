@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.13-pre10",
+      "channel": "snapshot",
+      "route": "download/java/1-13/1-13-pre10/index.html",
+      "publication_sha256": "2b1c8885708692b0091251eea5c1d047b62d409f964e1b6211c42721ff51d32c",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/72c4fbff2a1318a57bfb66e325055064a13378a8/client.jar",
+          "count_key": "b9b997306e8989ee",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "1.13-pre10 · 15.29 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/2ffcae7a9489d515b0f733430923ef974dffd56b/server.jar",
+          "count_key": "ca90914b7e6295da",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "1.13-pre10 · 31.13 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.13-pre10/client",
+          "count_key": "bf26e0feaf3e6d3f",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "1.13-pre10 · 15.29 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.13-pre10/server",
+          "count_key": "17d0f7c4e3f21f13",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "1.13-pre10 · 31.13 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

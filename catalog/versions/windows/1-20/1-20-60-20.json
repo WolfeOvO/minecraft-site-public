@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.20.60.20",
+      "channel": "preview",
+      "route": "download/windows/1-20/1-20-60-20/index.html",
+      "publication_sha256": "f4062a35f63d20843b5ff42bd386d475e40482ef168446f5eb8fd0aa3a610fe6",
+      "offers": [
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/s/dvVIa",
+          "count_key": "2e8f5f9d2e23459a",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "已收录渠道",
+              "x64"
+            ],
+            "label": "1.20.60.20 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/s/dvVIa",
+          "count_key": "2e8f5f9d2e23459a",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "已收录渠道",
+              "x86"
+            ],
+            "label": "1.20.60.20 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://mc.minebbs.com/#/resources/324",
+          "count_key": "d983844ca8898034",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "已收录渠道",
+              "通用",
+              "MineBBS 原帖"
+            ],
+            "label": "1.20.6020.0 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://www.123pan.com/s/N6mrVv-KRG23.html",
+          "count_key": "021d784e638b3b78",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "已收录渠道",
+              "通用",
+              "123 云盘"
+            ],
+            "label": "1.20.60.20 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/f/vNNsW/Microsoft.MinecraftWindowsBeta_1.20.6020.0_x64__8wekyb3d8bbwe.Appx",
+          "count_key": "1d4a8a91bba8ca90",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "猫盘"
+            ],
+            "label": "1.20.6020.0 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://1817430.share.123pan.cn/123pan/gZD9-oWCSv",
+          "count_key": "6ba81b763c14a202",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "x64",
+              "123 盘（appx）"
+            ],
+            "label": "1.20.60.20 · 880.82 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://yun.139.com/shareweb/#/w/i/2yA8yaNwCV455",
+          "count_key": "8451b3e979252f62",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "x64",
+              "移动云盘",
+              "分享页"
+            ],
+            "label": "1.20.60.20 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yA8yaNwCV455",
+          "count_key": "83c8ba0b4a09aadb",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "x64",
+              "移动云盘",
+              "本站解析页"
+            ],
+            "label": "1.20.60.20 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://1817430.share.123pan.cn/123pan/gZD9-MMBlv",
+          "count_key": "032cc7c892a1be18",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "x86",
+              "123 盘（appx）"
+            ],
+            "label": "1.20.60.20 · 868.18 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://yun.139.com/shareweb/#/w/i/2yA8Ggp703myv",
+          "count_key": "31dc4dd1c340a43e",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "x86",
+              "移动云盘",
+              "分享页"
+            ],
+            "label": "1.20.60.20 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yA8Ggp703myv",
+          "count_key": "0d82f1c5a22d63c3",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "x86",
+              "移动云盘",
+              "本站解析页"
+            ],
+            "label": "1.20.60.20 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://www.mcappx.com/bedrock/1.20/1.20.60.20/",
+          "count_key": "11f741f70f40b298",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "通用"
+            ],
+            "label": "1.20.60.20 0"
+          }
+        },
+        {
+          "source_id": "mcappx",
+          "url": "https://www.mcappx.com/bedrock/1.20/1.20.60.20/",
+          "count_key": "11f741f70f40b298",
+          "presentation": {
+            "source_label": "MCAPPX",
+            "ancestors": [
+              "MCAPPX"
+            ],
+            "label": "1.20.60.20 0"
+          }
+        },
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/beta?v=1.20.60.20",
+          "count_key": "c289f1ce40e6863e",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.20.60.20 0"
+          }
+        },
+        {
+          "source_id": "ganquan",
+          "url": "https://www.123912.com/s/ToF9-NC5w3",
+          "count_key": "afb60fd7f0c786c2",
+          "presentation": {
+            "source_label": "甘泉",
+            "ancestors": [
+              "甘泉"
+            ],
+            "label": "1.20.60.20 · 880.82 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

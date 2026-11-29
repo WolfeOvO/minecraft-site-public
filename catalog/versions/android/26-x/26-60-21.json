@@ -1,0 +1,742 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "android",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "26.60.21",
+      "channel": "beta",
+      "route": "download/android/26-x/26-60-21/index.html",
+      "publication_sha256": "1b643185d150703c164141df13751c4f89b658156ec21792fe745767923397d3",
+      "offers": [
+        {
+          "source_id": "mcdwei",
+          "url": "https://bbk.endyun.ltd/s/1-26-60-21v8",
+          "count_key": "5f9b78e2b345d32c",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "ARMv8",
+              "OneDrive"
+            ],
+            "label": "1.26.60.21（来源编号 26.60.21）· 731.62 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://1714674.share.123pan.cn/123pan/dhm9-At2ZA",
+          "count_key": "a98dd31c4972fbce",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "ARMv8",
+              "123 云盘"
+            ],
+            "label": "1.26.60.21（来源编号 26.60.21）· 731.62 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://pan.quark.cn/s/d3f6dfb63d32",
+          "count_key": "13206b8b2d94f36e",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "ARMv8",
+              "夸克网盘"
+            ],
+            "label": "1.26.60.21（来源编号 26.60.21）· 731.62 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://1714674.share.123pan.cn/123pan/dhm9-qrrZA",
+          "count_key": "3cfb4efcd9f5eb52",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "ARMv8",
+              "123 云盘（原 OneDrive_365）"
+            ],
+            "label": "下载 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://pan.quark.cn/s/cd9bd795fa93",
+          "count_key": "ac5f987d0bcff3a4",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "ARMv8",
+              "夸克网盘（原 OneDrive_365）"
+            ],
+            "label": "Minecraft PEB 1.26.60.21 v8a.apk 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://yun.139.com/shareweb/#/w/i/2ygb5eb85s3lv",
+          "count_key": "dbfaef5a6b67e2a7",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "ARMv8",
+              "移动云盘",
+              "分享页"
+            ],
+            "label": "26.60.21 · 731.62 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2ygb5eb85s3lv",
+          "count_key": "684fa237ab75d5cb",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "ARMv8",
+              "移动云盘",
+              "本站解析页"
+            ],
+            "label": "26.60.21 · 731.62 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://bbk.endyun.ltd/s/1-26-60-21v7",
+          "count_key": "e1587da6bd772d08",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "ARMv7",
+              "OneDrive"
+            ],
+            "label": "1.26.60.21（来源编号 26.60.21）· 722.08 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://1714674.share.123pan.cn/123pan/dhm9-UpscA",
+          "count_key": "6107b008d9b9cccc",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "ARMv7",
+              "123 云盘"
+            ],
+            "label": "1.26.60.21（来源编号 26.60.21）· 722.08 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://pan.quark.cn/s/a8187b958500",
+          "count_key": "00a8e02c538f87f1",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "ARMv7",
+              "夸克网盘"
+            ],
+            "label": "1.26.60.21（来源编号 26.60.21）· 722.08 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://1714674.share.123pan.cn/123pan/dhm9-Y4pZA",
+          "count_key": "d9de0bb586d7e8a3",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "ARMv7",
+              "123 云盘（原 OneDrive_365）"
+            ],
+            "label": "下载 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://pan.quark.cn/s/8d5cdc3a01da",
+          "count_key": "ce5ba0e4ced815c5",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "ARMv7",
+              "夸克网盘（原 OneDrive_365）"
+            ],
+            "label": "Minecraft PEB 1.26.60.21 v7a.apk 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://yun.139.com/shareweb/#/w/i/2ygb5obNL4dhk",
+          "count_key": "9e9e04c72d9d3eb6",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "ARMv7",
+              "移动云盘",
+              "分享页"
+            ],
+            "label": "26.60.21 · 722.08 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2ygb5obNL4dhk",
+          "count_key": "0b06217e7db6c8b5",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "ARMv7",
+              "移动云盘",
+              "本站解析页"
+            ],
+            "label": "26.60.21 · 722.08 MB 0"
+          }
+        },
+        {
+          "source_id": "mcapks",
+          "url": "https://pan.quark.cn/s/a4287087712c",
+          "count_key": "ee4fca8df7d260ea",
+          "presentation": {
+            "source_label": "MCAPKS",
+            "ancestors": [
+              "MCAPKS",
+              "ARMv8",
+              "夸克网盘"
+            ],
+            "label": "26.60.21 · 731.63 MB 0"
+          }
+        },
+        {
+          "source_id": "mcapks",
+          "url": "https://1753181.share.123pan.cn/123pan/9HM9-2ykzA",
+          "count_key": "4b3760d0dc366241",
+          "presentation": {
+            "source_label": "MCAPKS",
+            "ancestors": [
+              "MCAPKS",
+              "ARMv8",
+              "123 云盘"
+            ],
+            "label": "26.60.21 · 731.63 MB 0"
+          }
+        },
+        {
+          "source_id": "mcapks",
+          "url": "https://pan.xunlei.com/s/VP0aywlRveTD7_86kAQGVfuHA1?pwd=n762",
+          "count_key": "a768a44ab618ea53",
+          "presentation": {
+            "source_label": "MCAPKS",
+            "ancestors": [
+              "MCAPKS",
+              "ARMv8",
+              "迅雷网盘"
+            ],
+            "label": "26.60.21 0"
+          }
+        },
+        {
+          "source_id": "mcapks",
+          "url": "https://drive.uc.cn/s/6a9a6432f00d4?public=1",
+          "count_key": "8a5650ce2a3a48b3",
+          "presentation": {
+            "source_label": "MCAPKS",
+            "ancestors": [
+              "MCAPKS",
+              "ARMv8",
+              "UC 网盘"
+            ],
+            "label": "26.60.21 · 731.63 MB 0"
+          }
+        },
+        {
+          "source_id": "mcapks",
+          "url": "https://www.guangyapan.com/s/1942565846407028816_amm8NQysQTb5QEJt",
+          "count_key": "67c4c912e5b6e78f",
+          "presentation": {
+            "source_label": "MCAPKS",
+            "ancestors": [
+              "MCAPKS",
+              "ARMv8",
+              "光鸭网盘"
+            ],
+            "label": "26.60.21 · 731.63 MB 0"
+          }
+        },
+        {
+          "source_id": "mcapks",
+          "url": "https://pan.baidu.com/s/1tVsX2dYq3RTPp33TzCXsoQ?pwd=KLPZ",
+          "count_key": "48259bbe33c7ceb6",
+          "presentation": {
+            "source_label": "MCAPKS",
+            "ancestors": [
+              "MCAPKS",
+              "ARMv8",
+              "百度网盘"
+            ],
+            "label": "26.60.21 0"
+          }
+        },
+        {
+          "source_id": "mcapks",
+          "url": "https://yun.139.com/shareweb/#/w/i/2xop4HmpeHFlb",
+          "count_key": "82df59f20e9d2690",
+          "presentation": {
+            "source_label": "MCAPKS",
+            "ancestors": [
+              "MCAPKS",
+              "ARMv8",
+              "移动云盘"
+            ],
+            "label": "26.60.21 0"
+          }
+        },
+        {
+          "source_id": "mcapks",
+          "url": "https://pan.quark.cn/s/80cdc1697e23",
+          "count_key": "c8f368b3c14f607e",
+          "presentation": {
+            "source_label": "MCAPKS",
+            "ancestors": [
+              "MCAPKS",
+              "ARMv7",
+              "夸克网盘"
+            ],
+            "label": "26.60.21 · 722.09 MB 0"
+          }
+        },
+        {
+          "source_id": "mcapks",
+          "url": "https://1753181.share.123pan.cn/123pan/9HM9-Jvh5A",
+          "count_key": "5b1e47d91e890108",
+          "presentation": {
+            "source_label": "MCAPKS",
+            "ancestors": [
+              "MCAPKS",
+              "ARMv7",
+              "123 云盘"
+            ],
+            "label": "26.60.21 · 722.09 MB 0"
+          }
+        },
+        {
+          "source_id": "mcapks",
+          "url": "https://pan.xunlei.com/s/VP0awRVwUYN3JcEBwEuAuJyxA1?pwd=gy3f",
+          "count_key": "23da946b28af79aa",
+          "presentation": {
+            "source_label": "MCAPKS",
+            "ancestors": [
+              "MCAPKS",
+              "ARMv7",
+              "迅雷网盘"
+            ],
+            "label": "26.60.21 0"
+          }
+        },
+        {
+          "source_id": "mcapks",
+          "url": "https://drive.uc.cn/s/372c613e195f4?public=1",
+          "count_key": "09372c68a38ebaa5",
+          "presentation": {
+            "source_label": "MCAPKS",
+            "ancestors": [
+              "MCAPKS",
+              "ARMv7",
+              "UC 网盘"
+            ],
+            "label": "26.60.21 · 722.09 MB 0"
+          }
+        },
+        {
+          "source_id": "mcapks",
+          "url": "https://www.guangyapan.com/s/1942565886789783598_amm8NQysQTb5QEJt",
+          "count_key": "04bd580d553d15cd",
+          "presentation": {
+            "source_label": "MCAPKS",
+            "ancestors": [
+              "MCAPKS",
+              "ARMv7",
+              "光鸭网盘"
+            ],
+            "label": "26.60.21 · 722.09 MB 0"
+          }
+        },
+        {
+          "source_id": "mcapks",
+          "url": "https://pan.baidu.com/s/1GWzM69pYUILCXuhVUzBirg?pwd=KLPZ",
+          "count_key": "bb6e00701bc91522",
+          "presentation": {
+            "source_label": "MCAPKS",
+            "ancestors": [
+              "MCAPKS",
+              "ARMv7",
+              "百度网盘"
+            ],
+            "label": "26.60.21 0"
+          }
+        },
+        {
+          "source_id": "mcapks",
+          "url": "https://yun.139.com/shareweb/#/w/i/2xop4HmpeHFlb",
+          "count_key": "82df59f20e9d2690",
+          "presentation": {
+            "source_label": "MCAPKS",
+            "ancestors": [
+              "MCAPKS",
+              "ARMv7",
+              "移动云盘"
+            ],
+            "label": "26.60.21 0"
+          }
+        },
+        {
+          "source_id": "mcarc",
+          "url": "https://bbk.endyun.ltd/s/1-26-60-21v8",
+          "count_key": "5f9b78e2b345d32c",
+          "presentation": {
+            "source_label": "MCARC / zihao_il",
+            "ancestors": [
+              "MCARC / zihao_il",
+              "ARMv8",
+              "OneDrive"
+            ],
+            "label": "1.26.60.21 · 731.62 MB 0"
+          }
+        },
+        {
+          "source_id": "mcarc",
+          "url": "https://1714674.share.123pan.cn/123pan/dhm9-At2ZA",
+          "count_key": "a98dd31c4972fbce",
+          "presentation": {
+            "source_label": "MCARC / zihao_il",
+            "ancestors": [
+              "MCARC / zihao_il",
+              "ARMv8",
+              "123 云盘",
+              "默认"
+            ],
+            "label": "1.26.60.21 · 731.62 MB 0"
+          }
+        },
+        {
+          "source_id": "mcarc",
+          "url": "https://1714674.share.123pan.cn/123pan/dhm9-qrrZA",
+          "count_key": "3cfb4efcd9f5eb52",
+          "presentation": {
+            "source_label": "MCARC / zihao_il",
+            "ancestors": [
+              "MCARC / zihao_il",
+              "ARMv8",
+              "123 云盘",
+              "原 OneDrive_365"
+            ],
+            "label": "下载 0"
+          }
+        },
+        {
+          "source_id": "mcarc",
+          "url": "https://pan.quark.cn/s/d3f6dfb63d32",
+          "count_key": "13206b8b2d94f36e",
+          "presentation": {
+            "source_label": "MCARC / zihao_il",
+            "ancestors": [
+              "MCARC / zihao_il",
+              "ARMv8",
+              "夸克网盘",
+              "默认"
+            ],
+            "label": "1.26.60.21 · 731.62 MB 0"
+          }
+        },
+        {
+          "source_id": "mcarc",
+          "url": "https://pan.quark.cn/s/cd9bd795fa93",
+          "count_key": "ac5f987d0bcff3a4",
+          "presentation": {
+            "source_label": "MCARC / zihao_il",
+            "ancestors": [
+              "MCARC / zihao_il",
+              "ARMv8",
+              "夸克网盘",
+              "原 OneDrive_365"
+            ],
+            "label": "Minecraft PEB 1.26.60.21 v8a.apk 0"
+          }
+        },
+        {
+          "source_id": "mcarc",
+          "url": "https://bbk.endyun.ltd/s/1-26-60-21v7",
+          "count_key": "e1587da6bd772d08",
+          "presentation": {
+            "source_label": "MCARC / zihao_il",
+            "ancestors": [
+              "MCARC / zihao_il",
+              "ARMv7",
+              "OneDrive"
+            ],
+            "label": "1.26.60.21 · 722.08 MB 0"
+          }
+        },
+        {
+          "source_id": "mcarc",
+          "url": "https://1714674.share.123pan.cn/123pan/dhm9-UpscA",
+          "count_key": "6107b008d9b9cccc",
+          "presentation": {
+            "source_label": "MCARC / zihao_il",
+            "ancestors": [
+              "MCARC / zihao_il",
+              "ARMv7",
+              "123 云盘",
+              "默认"
+            ],
+            "label": "1.26.60.21 · 722.08 MB 0"
+          }
+        },
+        {
+          "source_id": "mcarc",
+          "url": "https://1714674.share.123pan.cn/123pan/dhm9-Y4pZA",
+          "count_key": "d9de0bb586d7e8a3",
+          "presentation": {
+            "source_label": "MCARC / zihao_il",
+            "ancestors": [
+              "MCARC / zihao_il",
+              "ARMv7",
+              "123 云盘",
+              "原 OneDrive_365"
+            ],
+            "label": "下载 0"
+          }
+        },
+        {
+          "source_id": "mcarc",
+          "url": "https://pan.quark.cn/s/a8187b958500",
+          "count_key": "00a8e02c538f87f1",
+          "presentation": {
+            "source_label": "MCARC / zihao_il",
+            "ancestors": [
+              "MCARC / zihao_il",
+              "ARMv7",
+              "夸克网盘",
+              "默认"
+            ],
+            "label": "1.26.60.21 · 722.08 MB 0"
+          }
+        },
+        {
+          "source_id": "mcarc",
+          "url": "https://pan.quark.cn/s/8d5cdc3a01da",
+          "count_key": "ce5ba0e4ced815c5",
+          "presentation": {
+            "source_label": "MCARC / zihao_il",
+            "ancestors": [
+              "MCARC / zihao_il",
+              "ARMv7",
+              "夸克网盘",
+              "原 OneDrive_365"
+            ],
+            "label": "Minecraft PEB 1.26.60.21 v7a.apk 0"
+          }
+        },
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/beta?v=1.26.60.21",
+          "count_key": "f8a8ef0ae6083c7f",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.26.60.21 0"
+          }
+        },
+        {
+          "source_id": "ganquan",
+          "url": "https://1765078.share.123pan.cn/123pan/ToF9-YM423",
+          "count_key": "0c082161841a4b02",
+          "presentation": {
+            "source_label": "甘泉",
+            "ancestors": [
+              "甘泉"
+            ],
+            "label": "26.60.21 · 731.62 MB 0"
+          }
+        },
+        {
+          "source_id": "mcpelife",
+          "url": "https://dl.mcpelife.com/minecraft-pe/1-26-60-21/minecraft-1.26.60.21-arm64-v8a-clone-compressed.apk",
+          "count_key": "b917ef869f5d6e9a",
+          "presentation": {
+            "source_label": "MCPELIFE",
+            "ancestors": [
+              "MCPELIFE",
+              "ARMv8"
+            ],
+            "label": "26.60.21 · 1008.33 MB 0"
+          }
+        },
+        {
+          "source_id": "mcpelife",
+          "url": "https://dl.mcpelife.com/minecraft-pe/1-26-60-21/minecraft-1.26.60.21-arm64-v8a-clone.apk",
+          "count_key": "b46793e209b0c622",
+          "presentation": {
+            "source_label": "MCPELIFE",
+            "ancestors": [
+              "MCPELIFE",
+              "ARMv8"
+            ],
+            "label": "26.60.21 · 1008.33 MB 0"
+          }
+        },
+        {
+          "source_id": "mcpelife",
+          "url": "https://dl.mcpelife.com/minecraft-pe/1-26-60-21/minecraft-1.26.60.21-arm64-v8a-compressed.apk",
+          "count_key": "e4f74a77426afd46",
+          "presentation": {
+            "source_label": "MCPELIFE",
+            "ancestors": [
+              "MCPELIFE",
+              "ARMv8"
+            ],
+            "label": "26.60.21 · 1008.33 MB 0"
+          }
+        },
+        {
+          "source_id": "mcpelife",
+          "url": "https://dl.mcpelife.com/minecraft-pe/1-26-60-21/minecraft-1.26.60.21-arm64-v8a.apk",
+          "count_key": "19ddb7e05af3e53e",
+          "presentation": {
+            "source_label": "MCPELIFE",
+            "ancestors": [
+              "MCPELIFE",
+              "ARMv8"
+            ],
+            "label": "26.60.21 · 1008.33 MB 0"
+          }
+        },
+        {
+          "source_id": "mcpelife",
+          "url": "https://dl.mcpelife.com/minecraft-pe/1-26-60-21/minecraft-1.26.60.21-armeabi-v7a-clone-compressed.apk",
+          "count_key": "3bd2243652da4a9f",
+          "presentation": {
+            "source_label": "MCPELIFE",
+            "ancestors": [
+              "MCPELIFE",
+              "ARMv7"
+            ],
+            "label": "26.60.21 · 679.43 MB 0"
+          }
+        },
+        {
+          "source_id": "mcpelife",
+          "url": "https://dl.mcpelife.com/minecraft-pe/1-26-60-21/minecraft-1.26.60.21-armeabi-v7a-clone.apk",
+          "count_key": "e373085c82ea34a6",
+          "presentation": {
+            "source_label": "MCPELIFE",
+            "ancestors": [
+              "MCPELIFE",
+              "ARMv7"
+            ],
+            "label": "26.60.21 · 679.43 MB 0"
+          }
+        },
+        {
+          "source_id": "mcpelife",
+          "url": "https://dl.mcpelife.com/minecraft-pe/1-26-60-21/minecraft-1.26.60.21-armeabi-v7a-compressed.apk",
+          "count_key": "b7ee8e7174074230",
+          "presentation": {
+            "source_label": "MCPELIFE",
+            "ancestors": [
+              "MCPELIFE",
+              "ARMv7"
+            ],
+            "label": "26.60.21 · 679.43 MB 0"
+          }
+        },
+        {
+          "source_id": "mcpelife",
+          "url": "https://dl.mcpelife.com/minecraft-pe/1-26-60-21/minecraft-1.26.60.21-armeabi-v7a.apk",
+          "count_key": "cd674a21183a5294",
+          "presentation": {
+            "source_label": "MCPELIFE",
+            "ancestors": [
+              "MCPELIFE",
+              "ARMv7"
+            ],
+            "label": "26.60.21 · 679.43 MB 0"
+          }
+        },
+        {
+          "source_id": "mcpelife",
+          "url": "https://dl.mcpelife.com/minecraft-pe/1-26-60-21/minecraft-1.26.60.21-x86_64.apk",
+          "count_key": "1e8523afadb9254e",
+          "presentation": {
+            "source_label": "MCPELIFE",
+            "ancestors": [
+              "MCPELIFE",
+              "x86"
+            ],
+            "label": "26.60.21 · 1008.33 MB 0"
+          }
+        },
+        {
+          "source_id": "mcpelife",
+          "url": "https://dl.mcpelife.com/minecraft-pe/1-26-60-21/minecraft_mod_menu_1.26.60.21-mcpelife.apk",
+          "count_key": "37484954f13c7539",
+          "presentation": {
+            "source_label": "MCPELIFE",
+            "ancestors": [
+              "MCPELIFE",
+              "通用"
+            ],
+            "label": "26.60.21 · 1008.33 MB 0"
+          }
+        },
+        {
+          "source_id": "wolfe",
+          "url": "https://pan.cdn.ad/f/vPqR2TO/Minecraft-Android-1.26.60.21-beta-ARMv8.apk",
+          "count_key": "a496c18789048bcc",
+          "presentation": {
+            "source_label": "Wolfe",
+            "ancestors": [
+              "Wolfe",
+              "香港节点",
+              "ARMv8"
+            ],
+            "label": "1.26.60.21 · 732 MB 0"
+          }
+        },
+        {
+          "source_id": "wolfe",
+          "url": "https://pan.cdn.ad/f/an10di1/Minecraft-Android-1.26.60.21-beta-ARMv7.apk",
+          "count_key": "678077206bb51c63",
+          "presentation": {
+            "source_label": "Wolfe",
+            "ancestors": [
+              "Wolfe",
+              "香港节点",
+              "ARMv7"
+            ],
+            "label": "1.26.60.21 · 722 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.19-pre4",
+      "channel": "snapshot",
+      "route": "download/java/1-19/1-19-pre4/index.html",
+      "publication_sha256": "96743f1d4e30275e64786aeb16d4558de6ad09c58dfb8f8131f1d570dbf9243b",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/77644b32a977d5f742431f88eb54b1597314d64e/client.jar",
+          "count_key": "899e8328741260df",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "1.19-pre4 · 20.47 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/a16331571233081eced58459a33254aa5a984a7d/server.jar",
+          "count_key": "339d67d3b104f923",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "1.19-pre4 · 43.43 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.19-pre4/client",
+          "count_key": "8ea67b6e21cc97f1",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "1.19-pre4 · 20.47 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.19-pre4/server",
+          "count_key": "ea44efb9eb4014cf",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "1.19-pre4 · 43.43 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

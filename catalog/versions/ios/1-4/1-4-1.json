@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "ios",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.4.1",
+      "channel": "release",
+      "route": "download/ios/1-4/1-4-1/index.html",
+      "publication_sha256": "b45def4eb29f36d8b4e35e2cf86c674f7af0f805859da97926e7d773ee195346",
+      "offers": [
+        {
+          "source_id": "mcdl",
+          "url": "https://mc.minebbs.com/#/resources/30",
+          "count_key": "058f6e3a6a8eddc7",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "已收录渠道",
+              "MineBBS 原帖"
+            ],
+            "label": "1.4.1 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://www.123pan.com/s/N6mrVv-rPg23",
+          "count_key": "61620ec93ce9ca0a",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "已收录渠道",
+              "123 云盘"
+            ],
+            "label": "1.4.1 · 138.05 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://mc.minebbs.com/#/resources/30",
+          "count_key": "5dcadfedc6ad1234",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "猫盘"
+            ],
+            "label": "1.4.1 0"
+          }
+        }
+      ]
+    }
+  ]
+}

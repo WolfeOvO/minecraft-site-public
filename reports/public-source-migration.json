@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "issue": "WOLFE-47",
+  "repository": "WolfeOvO/minecraft-site-public",
+  "upstream_deployed_source_commit": "156707c77840da9d6077f1e3a432007c84d34ada",
+  "exported_source_files": 8562,
+  "missing_source_files": [],
+  "changed_source_files": [
+    ".github/workflows/migrate-catalog.yml",
+    "README.md",
+    "cloud/server_build.py",
+    "deploy/server-hosted/minecraft-static-sync.service",
+    "deploy/server-hosted/sync_publication.py",
+    "inputs/public-baseline.json",
+    "reports/github-authority-acceptance.md",
+    "services/github_relay/server.py",
+    "tests/test_draft_release_readback.py",
+    "tests/test_embedded_publication_identity.py",
+    "tests/test_restore_latest.py"
+  ],
+  "catalog_editorial_embedded_preserved_byte_for_byte": true,
+  "history": "Clean current-tree import; old Git history, PRs, Actions logs and unselected releases excluded",
+  "sensitive_content_audit": {
+    "success": true,
+    "findings": [],
+    "scope": "Tracked source text and selected archives, including nested gzip metadata; binary assets checked by path and SHA. Known sanitizer matchers and synthetic fixture URLs are not live credentials."
+  },
+  "selected_archive_audit": {
+    "release-assets/current/source-state.tar.gz": {
+      "sha256": "287df971803a933f1c9d586b78517d43351e93194cc17b59705605e8ba6764a3",
+      "bytes": 241006939,
+      "members": 18193,
+      "unpacked_bytes": 732165743
+    },
+    "release-assets/shared/public-shared-assets.tar.gz": {
+      "sha256": "0a0a4782072a5590bf20d2dcec0e64a9acb37ff34d5cd896cf630167effa0b79",
+      "bytes": 280832799,
+      "members": 1067,
+      "unpacked_bytes": 435096045
+    },
+    "release-assets/mc38/catalog-state.tar.gz": {
+      "sha256": "6d22a9147d4ce17638529f6718c45baf870a78fbe53e027c72041b3b7ada0bf0",
+      "bytes": 169128692,
+      "members": 60,
+      "unpacked_bytes": 794835154
+    },
+    "release-assets/mc38/auxiliary.tar.gz": {
+      "sha256": "372a73f2dee268304b8706fdfb3ca583bd2001b57c813df40ce485f24556206c",
+      "bytes": 7493783,
+      "members": 405,
+      "unpacked_bytes": 41363216
+    },
+    "release-assets/mc38/live.tar.gz": {
+      "sha256": "f4322e9d691166af668e11291692d72077d2e923d65883c43bb44aa4f24bb4a5",
+      "bytes": 427907840,
+      "members": 5916,
+      "unpacked_bytes": 1009619995
+    },
+    "release-assets/migration/live.tar.gz": {
+      "sha256": "db781b264a2ce611b7255d1cf6e672d8e830cff911595f41eec8d77076a44fca",
+      "bytes": 405106145,
+      "members": 5908,
+      "unpacked_bytes": 992158212
+    },
+    "release-assets/baseline/auxiliary-public-baseline.tar.gz": {
+      "sha256": "a91ca9a38df596b7788ce4ed8c66f1941b4fa940da2a29f6e6b1874cfc9d9838",
+      "bytes": 6932515,
+      "members": 333,
+      "unpacked_bytes": 39487718
+    }
+  },
+  "tests": {
+    "python_targeted": {
+      "tests": 39,
+      "failures": 0,
+      "errors": 0
+    },
+    "node_edge": {
+      "tests": 7,
+      "failures": 0
+    },
+    "all_python_suite": "Not claimed: first discovery lacked project PYTHONPATH; later broad attempt exceeded timeout in embedded negative-case tests. The targeted 39-test suite completed."
+  },
+  "production": "Existing MC38 publication untouched. No full production rebuild, service restart, DNS change or scheduler activation performed by this repository migration.",
+  "license": "Existing third-party sources and license notices retained; no new blanket license imposed."
+}

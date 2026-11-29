@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "0.14.1",
+      "channel": "release",
+      "route": "download/windows/0-14/0-14-1/index.html",
+      "publication_sha256": "1583db6f304b741205cb83166619ee61e04a261e66df9f06500d2aa1bb837362",
+      "offers": [
+        {
+          "source_id": "mcdwei",
+          "url": "https://www.mcappx.com/bedrock/0.14/0.14.1/",
+          "count_key": "d7073aeb459b7268",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "MCAPPX 下载页"
+            ],
+            "label": "0.14.1 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://1817430.share.123pan.cn/123pan/gZD9-Ca3Sv",
+          "count_key": "da1ece4a21fe8ea1",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "123 盘（appx）"
+            ],
+            "label": "0.14.1 · 81.2 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://yun.139.com/shareweb/#/w/i/2yA8A6X1kxhby",
+          "count_key": "f3d80cfb4d8ca390",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "移动云盘",
+              "分享页"
+            ],
+            "label": "0.14.1 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yA8A6X1kxhby",
+          "count_key": "870bf3149b2ab87b",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "移动云盘",
+              "本站解析页"
+            ],
+            "label": "0.14.1 0"
+          }
+        },
+        {
+          "source_id": "mcappx",
+          "url": "https://www.mcappx.com/bedrock/0.14/0.14.1/",
+          "count_key": "d7073aeb459b7268",
+          "presentation": {
+            "source_label": "MCAPPX",
+            "ancestors": [
+              "MCAPPX"
+            ],
+            "label": "0.14.1 0"
+          }
+        },
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/stable?v=0.14.1",
+          "count_key": "5e592edcb35f3733",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "0.14.1 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://0hqk5-my.sharepoint.com/:u:/g/personal/minecraftarchive_0hqk5_onmicrosoft_com/EXvNExJc-oVHgrB2iAqvrsQBsSsdqkEAA3G3QrfbGN26jQ?download=1",
+          "count_key": "30486608c2279a5c",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "OneDrive（minecraftarchive）"
+            ],
+            "label": "0.14.1 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://remycn-my.sharepoint.cn/:u:/g/personal/admin_cn_remyyyz_com/ETgWMFqnm7dCl_mmy7tc4eABN0iVxe1eFUbFuMuU2_JeAQ?download=1",
+          "count_key": "36e4ff41edf9f068",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "OneDrive 世纪互联"
+            ],
+            "label": "0.14.1 0"
+          }
+        }
+      ]
+    }
+  ]
+}

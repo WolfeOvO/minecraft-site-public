@@ -1,0 +1,140 @@
+{
+  "adapters": [
+    {
+      "name": "mcapks",
+      "module": "../scripts/source_repair_mcapks.py",
+      "snapshot": "snapshots/mcapks.json",
+      "owns": {
+        "sources": [
+          "mcapks"
+        ],
+        "meta": []
+      }
+    },
+    {
+      "name": "static",
+      "module": "../scripts/source_repair_static.py",
+      "snapshot": "snapshots/static.json",
+      "owns": {
+        "sources": [
+          "mcarc_static"
+        ],
+        "meta": []
+      }
+    },
+    {
+      "name": "java",
+      "module": "../scripts/source_repair_java.py",
+      "snapshot": "snapshots/java/",
+      "owns": {
+        "sources": [
+          "mojang"
+        ],
+        "meta": []
+      },
+      "snapshot_loader": "load_snapshot"
+    },
+    {
+      "name": "windows",
+      "module": "../scripts/source_repair_windows.py",
+      "snapshot": "snapshots/windows.json",
+      "owns": {
+        "sources": [
+          "mcappx",
+          "mcappx_edu",
+          "gdklinks"
+        ],
+        "meta": [
+          "source_repair_windows",
+          "mcappx_lost",
+          "mcappx_unconfirmed"
+        ]
+      }
+    },
+    {
+      "name": "mobile",
+      "module": "../scripts/source_repair_mobile.py",
+      "snapshot": "snapshots/mobile.json",
+      "owns": {
+        "sources": [
+          "xiaobu",
+          "mcdl",
+          "mcpelife"
+        ],
+        "meta": []
+      }
+    },
+    {
+      "name": "archives",
+      "module": "../scripts/source_repair_archives.py",
+      "snapshot": "snapshots/archives.json",
+      "owns": {
+        "sources": [
+          "spectro",
+          "nullatom",
+          "iaarchive",
+          "ipaarchive"
+        ],
+        "meta": []
+      }
+    },
+    {
+      "name": "stardew",
+      "module": "../scripts/source_repair_stardew.py",
+      "snapshot": "snapshots/stardew.json",
+      "owns": {
+        "sources": [
+          "stardew"
+        ],
+        "meta": []
+      }
+    },
+    {
+      "name": "archive_supplement",
+      "module": "../scripts/source_repair_archive_supplement.py",
+      "snapshot": "snapshots/archive-supplement.json",
+      "owns": {
+        "sources": [
+          "iaarchive",
+          "floatingtrees",
+          "github_mcpe_archive",
+          "effently_archive"
+        ],
+        "meta": []
+      }
+    },
+    {
+      "name": "java_github_supplement",
+      "module": "../scripts/source_repair_java_github.py",
+      "snapshot": "snapshots/java-github-supplement.json",
+      "owns": {
+        "sources": [
+          "github_java_archive"
+        ],
+        "meta": []
+      }
+    },
+    {
+      "name": "ganquan",
+      "module": "../scripts/ganquan_source.py",
+      "snapshot": "../cache/ganquan/snapshot-v1.json",
+      "owns": {
+        "sources": [
+          "ganquan"
+        ],
+        "meta": []
+      }
+    },
+    {
+      "name": "wiki",
+      "module": "../scripts/source_repair_wiki.py",
+      "snapshot": "snapshots/wiki.json",
+      "owns": {
+        "sources": [],
+        "meta": [
+          "wiki_repair"
+        ]
+      }
+    }
+  ]
+}

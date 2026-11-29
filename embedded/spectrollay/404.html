@@ -1,0 +1,142 @@
+<!--
+ * @Author: Spectrollay
+ * @WebUI: OreUI V2
+ -->
+<!--
+  ~ Copyright © 2020. Spectrollay
+  ~
+  ~ Permission is hereby granted, free of charge, to any person obtaining a copy
+  ~ of this software and associated documentation files (the "Software"), to deal
+  ~ in the Software without restriction, including without limitation the rights
+  ~ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  ~ copies of the Software, and to permit persons to whom the Software is
+  ~ furnished to do so, subject to the following conditions:
+  ~
+  ~ The above copyright notice and this permission notice shall be included in
+  ~ all copies or substantial portions of the Software.
+  ~
+  ~ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  ~ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  ~ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  ~ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  ~ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  ~ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  ~ SOFTWARE.
+  -->
+
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible">
+    <meta content="webkit" name="renderer">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link as="image" href="/gamelib/minecraft/spectrollay/images/Loading_white.gif" rel="preload">
+    <link as="font" crossorigin="anonymous" href="/gamelib/minecraft/spectrollay/fonts/NotoSans-Bold.ttf" rel="preload" type="font/ttf">
+    <link as="font" crossorigin="anonymous" href="/gamelib/minecraft/spectrollay/fonts/Minecraft-Ten.otf" rel="preload" type="font/otf">
+    <link as="font" crossorigin="anonymous" href="/gamelib/minecraft/spectrollay/fonts/Minecraft-Seven.otf" rel="preload" type="font/otf">
+    <link href="/gamelib/minecraft/spectrollay/stylesheet/loading_mask.css" rel="stylesheet">
+    <link href="/gamelib/minecraft/spectrollay/stylesheet/public_style.css" rel="stylesheet">
+    <link href="/gamelib/minecraft/spectrollay/stylesheet/advanced.css" rel="stylesheet">
+    <link href="/gamelib/minecraft/spectrollay/stylesheet/custom_elements.css" rel="stylesheet">
+    <link href="/gamelib/minecraft/spectrollay/stylesheet/mcfc.css" rel="stylesheet">
+    <link href="/gamelib/minecraft/spectrollay/images/logo/Starmoon_icon.png" rel="icon">
+    <style>
+        main {
+            color: #FFFFFF;
+            flex: 1;
+        }
+    </style>
+    <script defer>
+        const audios = {};
+
+        function registerAudio(name, path) {
+            const audio = new Audio(path);
+            audio.preload = 'auto';
+            audio.load();
+            audios[name] = audio;
+        }
+
+        registerAudio('click', '/gamelib/minecraft/spectrollay/sounds/click.ogg');
+        registerAudio('button', '/gamelib/minecraft/spectrollay/sounds/button.ogg');
+    </script>
+    <title>404 - Minecraft Kit</title>
+</head>
+
+<div class="loading_mask" id="loading_mask">
+    <div>
+        <div class="spinner"><img alt="" id="spinner_img" src="/gamelib/minecraft/spectrollay/images/Loading_white.gif"/></div>
+        <div class="spinner">
+            <div class="spinner"><span class="spinner_text">生成世界中</span></div>
+        </div>
+        <noscript>
+            <style>
+                #spinner_img, .spinner_text {
+                    display: none;
+                }
+            </style>
+            <div class="spinner"><img alt="" id="spinner_img_error" src="/gamelib/minecraft/spectrollay/images/ErrorMessage.png"/></div>
+            <div class="spinner">
+                <div class="spinner"><span class="spinner_text_error">页面无法加载: 当前环境不支持或已禁用脚本.<br>请更换支持脚本的环境或在设置中允许脚本后访问本站.</span></div>
+            </div>
+        </noscript>
+    </div>
+</div>
+
+<body>
+<dispaly-area>
+    <header>
+        <div class="header_item header_item_left" id="back" onclick="clickedBack();">
+            <img alt="" class="header_left_icon" id="back_icon" src="/gamelib/minecraft/spectrollay/images/Back.png"/>
+        </div>
+        <div class="header_logo">
+            <div class="header_title">Minecraft Kit</div>
+        </div>
+        <div class="header_item header_item_right header_right_blank"></div>
+    </header>
+    <display-body>
+        <scroll-view class="main_scroll_view">
+            <scroll-container class="primary_scroll_container">
+                <main class="main_content_center scroll_container" id="main"><nav class="repository-parent-link" style="padding:12px 16px"><a href="/">← Minecraft 版本库</a></nav>
+                    <div class="display">
+                        <p class="area_404-img"><img alt="404 Image" class="notice_img" id="404_img" src="/gamelib/minecraft/spectrollay/images/NotFound.png"/></p>
+                        <p class="main_detail_center">404 - 页面未找到</p>
+                        <p class="main_detail_center" style="font-size: 16px">请检查链接是否正确</p>
+                        <p class="main_detail_center btn_group">
+                            <custom-button data="default|green|large||false||" js="mainPage();" text="首页"></custom-button>
+                        </p>
+                    </div>
+                </main>
+            </scroll-container>
+            <custom-scrollbar class="primary_custom_scrollbar">
+                <custom-scrollbar-track></custom-scrollbar-track>
+                <custom-scrollbar-thumb></custom-scrollbar-thumb>
+            </custom-scrollbar>
+        </scroll-view>
+    </display-body>
+</dispaly-area>
+
+<!-- 遮罩 -->
+<!-- 除了顶栏 -->
+<div class="overlay_main" id="overlay_main" onclick="clickedOverlay();"></div>
+
+<!-- Pop弹窗 -->
+<div class="pop_area" id="pop_area"></div>
+
+</body>
+
+<script src="/gamelib/minecraft/spectrollay/javascript/loading.js"></script>
+<script src="/gamelib/minecraft/spectrollay/library/lunar.js"></script>
+<script src="/gamelib/minecraft/spectrollay/library/accessibility.js"></script>
+<script src="/gamelib/minecraft/spectrollay/javascript/public_script.js?v=b253189f-nested-mc-v3-access"></script>
+<script src="/gamelib/minecraft/spectrollay/javascript/public_define.js?v=b253189f-nested-mc-v3-access"></script>
+<script src="/gamelib/minecraft/spectrollay/javascript/custom_elements.js?v=b253189f-nested-mc-v3-access"></script>
+<script src="/gamelib/minecraft/spectrollay/javascript/events.js"></script>
+<script src="/gamelib/minecraft/spectrollay/javascript/advanced.js?v=b253189f-nested-mc-v3-access"></script>
+<script src="/gamelib/minecraft/spectrollay/javascript/mcfc.js"></script>
+<!--<script>-->
+<!--    -->
+<!--</script>-->
+
+</html>

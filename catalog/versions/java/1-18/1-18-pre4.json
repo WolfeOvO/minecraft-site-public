@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.18-pre4",
+      "channel": "snapshot",
+      "route": "download/java/1-18/1-18-pre4/index.html",
+      "publication_sha256": "92df3c92bdb8cbf96f689ac9808a2c2c14fbb2e6eef4fccd95f7a6ffb77f80ce",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/9690cfe8e0d491173c17018f57671bb40745c33b/client.jar",
+          "count_key": "009d3c4a24c85f6c",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "1.18-pre4 · 19.1 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/d17d3501f7f9d68793d5a505978ea5b87a208b43/server.jar",
+          "count_key": "f54af0fa12f8ca08",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "1.18-pre4 · 44.17 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.18-pre4/client",
+          "count_key": "0b2dfc87b8a4a439",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "1.18-pre4 · 19.1 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.18-pre4/server",
+          "count_key": "0e119107be3f2ce0",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "1.18-pre4 · 44.17 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

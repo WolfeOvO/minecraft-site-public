@@ -1,0 +1,5 @@
+# Preserve verified upstream bytes; CRLF is part of the locked XML input.
+inputs/embedded/spectrollay/* -text whitespace=cr-at-eol
+# These are immutable Git blobs, not editable renderer sources.
+inputs/published-assets/blobs/*.txt -text -whitespace
+inputs/embedded/artwork/* -text

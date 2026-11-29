@@ -1,0 +1,26 @@
+[Unit]
+Description=MC verified MC38 local static publication
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hermes
+Group=hermes
+WorkingDirectory=/data/minecraft-server/frontend
+ExecStart=/usr/bin/python3 /data/minecraft-server/frontend/server.py
+Environment=MC_RELAY_PORT=8897
+Environment=MC_RELAY_LOCAL_ROOT=/data/minecraft-server/publication/current
+Environment=MC_RELAY_HOSTING=mc38-local-publication
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+MemoryMax=192M
+CPUQuota=50%
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

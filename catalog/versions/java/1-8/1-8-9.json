@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.8.9",
+      "channel": "release",
+      "route": "download/java/1-8/1-8-9/index.html",
+      "publication_sha256": "519080390b59b0024ab3222fd726eb71439f24092c00f32173f06141e226ada0",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://launcher.mojang.com/v1/objects/3870888a6c3d349d3771a3e9d16c9bf5e076b908/client.jar",
+          "count_key": "43367084b02b965e",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "1.8.9 · 8.07 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://launcher.mojang.com/v1/objects/b58b2ceb36e01bcd8dbf49c8fb66c55a9f0676cd/server.jar",
+          "count_key": "af9b4ca84c07b6c9",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "1.8.9 · 7.94 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://launcher.mojang.com/v1/objects/5143618265b8a2d1d28bcadf206b7327738c2670/windows_server.exe",
+          "count_key": "a8f1f2b622f7c860",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "旧版 Windows 服务端 EXE"
+            ],
+            "label": "1.8.9 · 8.31 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.8.9/client",
+          "count_key": "28f32c167ad0c3eb",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "1.8.9 · 8.07 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.8.9/server",
+          "count_key": "7099dbc450fff5e4",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "1.8.9 · 7.94 MB 0"
+          }
+        },
+        {
+          "source_id": "fastmirror",
+          "url": "https://download.fastmirror.net/download/Vanilla/1.8.9/release",
+          "count_key": "f1acc80c50be45ff",
+          "presentation": {
+            "source_label": "FastMirror 无极镜像",
+            "ancestors": [
+              "FastMirror 无极镜像"
+            ],
+            "label": "1.8.9 · 7.94 MB 0"
+          }
+        },
+        {
+          "source_id": "github_java_archive",
+          "url": "https://github.com/MagicDippyEgg/Minecraft-Version-Archive/releases/download/1.8.9/client.jar",
+          "count_key": "725c7c53db6d53a1",
+          "presentation": {
+            "source_label": "GitHub Java 保存镜像",
+            "ancestors": [
+              "GitHub Java 保存镜像",
+              "MagicDippyEgg · 客户端 JAR"
+            ],
+            "label": "1.8.9 · 8.07 MB 0"
+          }
+        },
+        {
+          "source_id": "github_java_archive",
+          "url": "https://github.com/MagicDippyEgg/Minecraft-Version-Archive/releases/download/1.8.9/server.jar",
+          "count_key": "ae9d0604497c09b0",
+          "presentation": {
+            "source_label": "GitHub Java 保存镜像",
+            "ancestors": [
+              "GitHub Java 保存镜像",
+              "MagicDippyEgg · 服务端 JAR"
+            ],
+            "label": "1.8.9 · 7.94 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

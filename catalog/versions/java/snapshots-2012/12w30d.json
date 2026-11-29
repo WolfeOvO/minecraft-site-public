@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "12w30d",
+      "channel": "snapshot",
+      "route": "download/java/snapshots-2012/12w30d/index.html",
+      "publication_sha256": "21ce7bbe2e2fddd2f71752315cacb0c2bc386da6d76c2515fb8fe04caa2d06c9",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-release/1.3/pre/12w30d.jar",
+          "count_key": "c20d70bed94a4783",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "12w30d · 4.37 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

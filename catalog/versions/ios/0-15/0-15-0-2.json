@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "ios",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "0.15.0.2",
+      "channel": "release",
+      "route": "download/ios/0-15/0-15-0-2/index.html",
+      "publication_sha256": "ee961f07c72a9e0e2822f0f835aef8636a61ded4cc2898baa736cf3bc13869be",
+      "offers": [
+        {
+          "source_id": "nullatom",
+          "url": "https://res.nullatom.com/Minecraft/iOS/0.15.0.2.ipa",
+          "count_key": "e093d11ccb201d5d",
+          "presentation": {
+            "source_label": "NullAtom",
+            "ancestors": [
+              "NullAtom"
+            ],
+            "label": "0.15.0.2 · 59.75 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

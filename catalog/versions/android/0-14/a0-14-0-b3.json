@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "android",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "0.14.0.b3",
+      "channel": "beta",
+      "route": "download/android/0-14/a0-14-0-b3/index.html",
+      "publication_sha256": "8f12c25dbf4b3fc1e5170040c5fdc2617ec8c5e7cc82576afcd934f160b39755",
+      "offers": [
+        {
+          "source_id": "mcdwei",
+          "url": "https://bbk.endyun.ltd/s/0-14-0-b3v7",
+          "count_key": "47c2dea1d6bc8e2f",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "ARMv7",
+              "OneDrive"
+            ],
+            "label": "0.14.0.b3 · 18.11 MB 1"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://www.123pan.com/s/dhm9-oHr0A.html",
+          "count_key": "146c71d0d95668f3",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "ARMv7",
+              "123 云盘"
+            ],
+            "label": "0.14.0.b3 · 18.11 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://pan.quark.cn/s/5a0d423cd1fa",
+          "count_key": "77bfce7e2e415452",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "ARMv7",
+              "夸克网盘"
+            ],
+            "label": "0.14.0.b3 · 18.11 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://yun.139.com/shareweb/#/w/i/2yA8vzB7dJKy8",
+          "count_key": "8efd2a11467f6506",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "ARMv7",
+              "移动云盘",
+              "分享页"
+            ],
+            "label": "0.14.0.b3 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yA8vzB7dJKy8",
+          "count_key": "318d7fbc2e3dd9c8",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "ARMv7",
+              "移动云盘",
+              "本站解析页"
+            ],
+            "label": "0.14.0.b3 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://yun.139.com/shareweb/#/w/i/2yA8GaoDrQqi9",
+          "count_key": "14f853f19aa61003",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "x86",
+              "分享页"
+            ],
+            "label": "0.14.0.b3 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://yun.139.com/shareweb/#/w/i/2yA8GaoDrQqi9",
+          "count_key": "14f853f19aa61003",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "x86",
+              "存档分享页"
+            ],
+            "label": "0.14.0.b3 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yA8GaoDrQqi9",
+          "count_key": "59ddaa65a3a05778",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "x86",
+              "解析页"
+            ],
+            "label": "0.14.0.b3 0"
+          }
+        },
+        {
+          "source_id": "mcarc",
+          "url": "https://bbk.endyun.ltd/s/0-14-0-b3v7",
+          "count_key": "47c2dea1d6bc8e2f",
+          "presentation": {
+            "source_label": "MCARC / zihao_il",
+            "ancestors": [
+              "MCARC / zihao_il",
+              "OneDrive"
+            ],
+            "label": "0.14.0.b3 · 18.11 MB 1"
+          }
+        },
+        {
+          "source_id": "mcarc",
+          "url": "https://www.123pan.com/s/dhm9-oHr0A.html",
+          "count_key": "146c71d0d95668f3",
+          "presentation": {
+            "source_label": "MCARC / zihao_il",
+            "ancestors": [
+              "MCARC / zihao_il",
+              "123 云盘"
+            ],
+            "label": "0.14.0.b3 · 18.11 MB 0"
+          }
+        },
+        {
+          "source_id": "mcarc",
+          "url": "https://pan.quark.cn/s/5a0d423cd1fa",
+          "count_key": "77bfce7e2e415452",
+          "presentation": {
+            "source_label": "MCARC / zihao_il",
+            "ancestors": [
+              "MCARC / zihao_il",
+              "夸克网盘"
+            ],
+            "label": "0.14.0.b3 · 18.11 MB 0"
+          }
+        },
+        {
+          "source_id": "iaarchive",
+          "url": "https://archive.org/download/mcpe-apk/Minecraft%20-%20Pocket%20Edition/Full/0.14.0.b3%20%287X0140003%29/Minecraft%20-%20Pocket%20Edition%200.14.0.b3%20%28720140003%29%20%28armv7-gb%29.apk",
+          "count_key": "6846f104bd404722",
+          "presentation": {
+            "source_label": "互联网档案馆",
+            "ancestors": [
+              "互联网档案馆",
+              "ARMv7",
+              "mcpe-apk · 720140003"
+            ],
+            "label": "a0.14.0-b3 · 18.1 MB 0"
+          }
+        },
+        {
+          "source_id": "iaarchive",
+          "url": "https://archive.org/download/mcpe-apk/Minecraft%20-%20Pocket%20Edition/Full/0.14.0.b3%20%287X0140003%29/Minecraft%20-%20Pocket%20Edition%200.14.0.b3%20%28740140003%29%20%28armv7-hc%29.apk",
+          "count_key": "02693a69dfda1986",
+          "presentation": {
+            "source_label": "互联网档案馆",
+            "ancestors": [
+              "互联网档案馆",
+              "ARMv7",
+              "mcpe-apk · 740140003"
+            ],
+            "label": "a0.14.0-b3 · 18.1 MB 0"
+          }
+        },
+        {
+          "source_id": "iaarchive",
+          "url": "https://archive.org/download/mcpe-apk/Minecraft%20-%20Pocket%20Edition/Full/0.14.0.b3%20%287X0140003%29/Minecraft%20-%20Pocket%20Edition%200.14.0.b3%20%28760140003%29%20%28armv7-jb%29.apk",
+          "count_key": "eb4b3046a605e8de",
+          "presentation": {
+            "source_label": "互联网档案馆",
+            "ancestors": [
+              "互联网档案馆",
+              "ARMv7",
+              "mcpe-apk · 760140003"
+            ],
+            "label": "a0.14.0-b3 · 18.11 MB 0"
+          }
+        },
+        {
+          "source_id": "iaarchive",
+          "url": "https://archive.org/download/mcpe-apk/Minecraft%20-%20Pocket%20Edition/Full/0.14.0.b3%20%287X0140003%29/Minecraft%20-%20Pocket%20Edition%200.14.0.b3%20%28780140003%29%20%28x86%29.apk",
+          "count_key": "03e83e7cf84ec9da",
+          "presentation": {
+            "source_label": "互联网档案馆",
+            "ancestors": [
+              "互联网档案馆",
+              "x86"
+            ],
+            "label": "a0.14.0-b3 · 18.86 MB 0"
+          }
+        },
+        {
+          "source_id": "floatingtrees",
+          "url": "https://download.floatingtrees.stary.pc.pl/minecraft/bedrock/bedrock/google_play/720140003/full.apk",
+          "count_key": "3181eda42e162f57",
+          "presentation": {
+            "source_label": "Floating Trees",
+            "ancestors": [
+              "Floating Trees",
+              "ARMv7",
+              "720140003"
+            ],
+            "label": "a0.14.0-b3 · 18.1 MB 0"
+          }
+        },
+        {
+          "source_id": "floatingtrees",
+          "url": "https://download.floatingtrees.stary.pc.pl/minecraft/bedrock/bedrock/google_play/740140003/full.apk",
+          "count_key": "e2a055b5a6d22f1c",
+          "presentation": {
+            "source_label": "Floating Trees",
+            "ancestors": [
+              "Floating Trees",
+              "ARMv7",
+              "740140003"
+            ],
+            "label": "a0.14.0-b3 · 18.1 MB 0"
+          }
+        },
+        {
+          "source_id": "floatingtrees",
+          "url": "https://download.floatingtrees.stary.pc.pl/minecraft/bedrock/bedrock/google_play/760140003/full.apk",
+          "count_key": "245a1e3b8fb645e4",
+          "presentation": {
+            "source_label": "Floating Trees",
+            "ancestors": [
+              "Floating Trees",
+              "ARMv7",
+              "760140003"
+            ],
+            "label": "a0.14.0-b3 · 18.11 MB 0"
+          }
+        },
+        {
+          "source_id": "floatingtrees",
+          "url": "https://download.floatingtrees.stary.pc.pl/minecraft/bedrock/bedrock/google_play/780140003/full.apk",
+          "count_key": "bd78f23865797826",
+          "presentation": {
+            "source_label": "Floating Trees",
+            "ancestors": [
+              "Floating Trees",
+              "x86"
+            ],
+            "label": "a0.14.0-b3 · 18.86 MB 0"
+          }
+        },
+        {
+          "source_id": "effently_archive",
+          "url": "https://pub-972799f299f348e882a2d0171f4478a9.r2.dev/versions/PE-a0.14.0-build3.apk",
+          "count_key": "53221f7c245b3f7f",
+          "presentation": {
+            "source_label": "Effently 保存镜像",
+            "ancestors": [
+              "Effently 保存镜像"
+            ],
+            "label": "a0.14.0-b3 · 18.11 MB 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://0hqk5-my.sharepoint.com/:u:/g/personal/minecraftarchive_0hqk5_onmicrosoft_com/EXdTUA_po6RGmc9tdL7vJHsBaA0Qzrg_GkfylLPdg_PcEg?download=1",
+          "count_key": "6779ec68dd3164b9",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "ARMv7",
+              "OneDrive（minecraftarchive）"
+            ],
+            "label": "a0.14.0-b3 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://0hqk5-my.sharepoint.com/:u:/g/personal/minecraftarchive_0hqk5_onmicrosoft_com/ERy3CbcfV3dCqxz3AcRAmwwBYWbFXR9on75K5OBeNNbJrg?download=1",
+          "count_key": "0cbb4b2bb15b1e44",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "ARMv7",
+              "OneDrive（minecraftarchive）"
+            ],
+            "label": "a0.14.0-b3 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://0hqk5-my.sharepoint.com/:u:/g/personal/minecraftarchive_0hqk5_onmicrosoft_com/EaVw4Y1rXshFrpz_0lQqNOMBbWXVYAASTKCcVellh6k_6A?download=1",
+          "count_key": "b535d2fbb0e378bb",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "ARMv7",
+              "OneDrive（minecraftarchive）"
+            ],
+            "label": "a0.14.0-b3 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://remycn-my.sharepoint.cn/:u:/g/personal/admin_cn_remyyyz_com/EYQCascbe7hPvxErOYsjTesBb8LzGqHFNcCx0-ou6ss31w?download=1",
+          "count_key": "ab828fd5722ce910",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "ARMv7",
+              "OneDrive 世纪互联"
+            ],
+            "label": "a0.14.0-b3 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://remycn-my.sharepoint.cn/:u:/g/personal/admin_cn_remyyyz_com/ETZVNKCEWF1IgBEUqxCRzsUBuhMSgtCMuT7D-nDGB60Vag?download=1",
+          "count_key": "e8d35143f9a5071f",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "ARMv7",
+              "OneDrive 世纪互联"
+            ],
+            "label": "a0.14.0-b3 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://remycn-my.sharepoint.cn/:u:/g/personal/admin_cn_remyyyz_com/ETLmCXP_Kt5KueUiSsLvw_oBPv3l50hjKKUFX-ytKhmXqw?download=1",
+          "count_key": "1a696119d239551c",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "ARMv7",
+              "OneDrive 世纪互联"
+            ],
+            "label": "a0.14.0-b3 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://0hqk5-my.sharepoint.com/:u:/g/personal/minecraftarchive_0hqk5_onmicrosoft_com/ESMkpUSVMFRAgBchOcQLLSUBW8jMDjaPDvJc8sSYntGDIA?download=1",
+          "count_key": "608e6a7b33ab98f2",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "x86",
+              "OneDrive（minecraftarchive）"
+            ],
+            "label": "a0.14.0-b3 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://remycn-my.sharepoint.cn/:u:/g/personal/admin_cn_remyyyz_com/ETyR4wuf8eVIvg7mLQzreMwBByQfjhBkirr3biaIs9R6sQ?download=1",
+          "count_key": "6237f82eff9b45f3",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "x86",
+              "OneDrive 世纪互联"
+            ],
+            "label": "a0.14.0-b3 0"
+          }
+        },
+        {
+          "source_id": "wolfe",
+          "url": "https://pan.cdn.ad/f/DbG73F3/Minecraft-Android-0.14.0.b3-beta-ARMv7.apk",
+          "count_key": "76fdef157db18799",
+          "presentation": {
+            "source_label": "Wolfe",
+            "ancestors": [
+              "Wolfe",
+              "香港节点",
+              "ARMv7"
+            ],
+            "label": "0.14.0.b3 · 18 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

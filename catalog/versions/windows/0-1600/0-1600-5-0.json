@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "0.1600.5.0",
+      "channel": "release",
+      "route": "download/windows/0-1600/0-1600-5-0/index.html",
+      "publication_sha256": "d6eb8a192b6687f68f3b7652f8cd04adfabddc6bc6683426f5d9a00016d252fa",
+      "offers": [
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/s/bRatW",
+          "count_key": "b2279debaa4eb155",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "猫盘"
+            ],
+            "label": "0.16.0 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://www.123pan.com/s/N6mrVv-WCg23",
+          "count_key": "ea6532abb4cb87cc",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "123 云盘"
+            ],
+            "label": "0.16.0 2"
+          }
+        },
+        {
+          "source_id": "nullatom",
+          "url": "https://res.nullatom.com/Minecraft/UWP/0.1600.5.0.Appx",
+          "count_key": "c1549809c829a87b",
+          "presentation": {
+            "source_label": "NullAtom",
+            "ancestors": [
+              "NullAtom"
+            ],
+            "label": "0.1600.5.0 · 108.26 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

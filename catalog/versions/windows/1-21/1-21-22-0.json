@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.21.22.0",
+      "channel": "beta",
+      "route": "download/windows/1-21/1-21-22-0/index.html",
+      "publication_sha256": "399042226d49ab0b2612ce2487c148488044da4b0ee95ba76fde11b4f7b7b74c",
+      "offers": [
+        {
+          "source_id": "mcdl",
+          "url": "https://mc.minebbs.com/#/resources/381",
+          "count_key": "1efeb500b2e24e45",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "已收录渠道",
+              "MineBBS 原帖"
+            ],
+            "label": "1.21.22.0 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/s/qZ0SR",
+          "count_key": "5e5ed03266583b29",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "已收录渠道",
+              "猫盘"
+            ],
+            "label": "1.21.0.22 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://www.123pan.com/s/N6mrVv-xCX23.html",
+          "count_key": "ecaaf865e65e3d02",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "已收录渠道",
+              "123 云盘"
+            ],
+            "label": "1.21.0.22 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/f/V7Jtq/Microsoft.MinecraftWindowsBeta_1.21.22.0_x64__8wekyb3d8bbwe.Appx",
+          "count_key": "90c76ade3fd59d5f",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "猫盘"
+            ],
+            "label": "1.21.22.0 0"
+          }
+        }
+      ]
+    }
+  ]
+}

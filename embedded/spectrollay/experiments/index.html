@@ -1,0 +1,327 @@
+<!--
+ * @Author: Spectrollay
+ * @WebUI: OreUI V1.3
+ -->
+<!--
+  ~ Copyright © 2020. Spectrollay
+  ~
+  ~ Permission is hereby granted, free of charge, to any person obtaining a copy
+  ~ of this software and associated documentation files (the "Software"), to deal
+  ~ in the Software without restriction, including without limitation the rights
+  ~ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  ~ copies of the Software, and to permit persons to whom the Software is
+  ~ furnished to do so, subject to the following conditions:
+  ~
+  ~ The above copyright notice and this permission notice shall be included in
+  ~ all copies or substantial portions of the Software.
+  ~
+  ~ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  ~ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  ~ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  ~ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  ~ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  ~ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  ~ SOFTWARE.
+  -->
+
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <base href="../"><!-- 项目根路径 -->
+    <meta charset="UTF-8">
+    <meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible">
+    <meta content="webkit" name="renderer">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link as="image" href="./images/Loading_white.gif" rel="preload">
+    <link href="./stylesheet/loading_mask.css" rel="stylesheet">
+    <link href="./stylesheet/public_style.css" rel="stylesheet">
+    <link href="./stylesheet/advanced.css" rel="stylesheet">
+    <link href="./stylesheet/custom_elements.css" rel="stylesheet">
+    <link href="./stylesheet/mcfc.css" rel="stylesheet">
+    <link href="./experiments/index.css" rel="stylesheet">
+    <link href="./images/Tool.png" rel="icon">
+    <!--<style>-->
+    <!--    -->
+    <!--</style>-->
+    <title>实验性内容 - 星月Minecraft版本库</title>
+</head>
+
+<div class="loading_mask" id="loading_mask">
+    <div>
+        <div class="spinner"><img alt="" id="spinner_img" src="./images/Loading_white.gif"/></div>
+        <div class="spinner">
+            <div class="spinner"><span class="spinner_text">生成世界中</span></div>
+        </div>
+        <noscript>
+            <style>
+                #spinner_img, .spinner_text {
+                    display: none;
+                }
+            </style>
+            <div class="spinner"><img alt="" id="spinner_img_error" src="./images/ErrorMessage.png"/></div>
+            <div class="spinner">
+                <div class="spinner"><span class="spinner_text_error">页面无法加载: 当前环境不支持或已禁用脚本.<br>请更换支持脚本的环境或在设置中允许脚本后访问本站.</span></div>
+            </div>
+        </noscript>
+    </div>
+</div>
+
+<body class="old">
+<header>
+    <div class="header_item header_item_left" id="back" onclick="clickedBack();">
+        <img alt="" class="header_left_icon" id="back_icon" src="./images/Back.png"/>
+    </div>
+    <div class="header_logo">
+        <img alt="" class="title_icon" src="./images/Tool.png"/>
+        <div class="header_title">Experiments</div>
+    </div>
+    <div class="header_item header_item_right" id="debug" onclick="playSoundType(this);debugPage();">
+        <img alt="" class="header_right_icon" src="./images/Debug.png"/>
+    </div>
+</header>
+<scroll-view>
+    <scroll-container class="old primary_scroll_container">
+        <main class="scroll_container" id="main"><nav class="repository-parent-link" style="padding:12px 16px"><a href="/">← Minecraft 版本库</a></nav>
+            <div class="main_title">
+                <div class="main_title_span">实验性内容</div>
+            </div>
+            <div class="banner_area">
+                <div class="banner important_banner" style="margin-bottom: 0">本页面的OreUI设计将在未来的版本中被拆分到OreUI仓库中进行测试</div>
+            </div>
+            <div class="banner_area">
+                <div class="banner information_banner" id="experiment_banner"></div>
+            </div>
+            <div class="main_block setting_block">
+                <div class="setting_block_content">
+                    <div>功能</div>
+                    <br>
+                    <div>
+                        <div class="setting_block_title flex">
+                            <div class="setting_title_content">设置页面</div>
+                            <custom-switch active="on" id="experimental_settings" status="disabled"></custom-switch>
+                        </div>
+                    </div>
+                    <divider></divider>
+                    <div>
+                        <div class="setting_block_title flex">
+                            <div class="setting_title_content">环境指南页面</div>
+                            <custom-switch active="off" id="experimental_envi_guide" status="enabled"></custom-switch>
+                        </div>
+                    </div>
+                    <divider></divider>
+                    <div>
+                        <div class="setting_block_title flex">
+                            <div class="setting_title_content">响应式设计</div>
+                            <custom-switch active="on" id="experimental_responsive_design" status="disabled"></custom-switch>
+                        </div>
+                    </div>
+                    <divider></divider>
+                    <div>
+                        <div class="setting_block_title flex">
+                            <div class="setting_title_content">服务响应优化</div>
+                            <custom-switch active="on" id="experimental_service_response_optimization" status="disabled"></custom-switch>
+                        </div>
+                    </div>
+                    <divider></divider>
+                    <div>
+                        <div class="setting_block_title flex">
+                            <div class="setting_title_content">返回重载优化</div>
+                            <custom-switch active="off" id="experimental_back_reload_optimization" status="disabled"></custom-switch>
+                        </div>
+                    </div>
+                    <divider></divider>
+                    <div>
+                        <div class="setting_block_title flex">
+                            <div class="setting_title_content">全新的动画设计</div>
+                            <custom-switch active="on" id="new_animation_design" status="disabled"></custom-switch>
+                        </div>
+                    </div>
+                    <br>
+                </div>
+            </div>
+            <div class="main_block setting_block">
+                <div class="setting_block_content">
+                    <div>Dropdown</div>
+                    <br>
+                    <div>Normal Dropdown</div>
+                    <div class="dropdown_container">
+                        <custom-dropdown data-option='["Option 1", "Option 2", "Option 3"]' data-selected="2" id="exp_dropdown_1" status="enabled" unselected-text=""></custom-dropdown>
+                    </div>
+                    <div>Customized Dropdown</div>
+                    <div class="dropdown_container">
+                        <custom-dropdown data-option='["Peaceful", "Easy", "Normal", "Hard"]' data-selected="1" id="exp_dropdown_2" status="enabled" unselected-text=""></custom-dropdown>
+                    </div>
+                    <div>Unselected Dropdown</div>
+                    <div class="dropdown_container">
+                        <custom-dropdown data-option='["Option 1", "Option 2", "Option 3", "Option 4", "Option 5"]' data-selected="0" id="exp_dropdown_3" status="enabled" unselected-text=""></custom-dropdown>
+                    </div>
+                    <div>Disabled Dropdown</div>
+                    <div class="dropdown_container">
+                        <custom-dropdown data-option='["Option 1", "Option 2", "Option 3"]' data-selected="0" id="exp_dropdown_4" status="disabled" unselected-text="Not Selectable"></custom-dropdown>
+                    </div>
+                </div>
+            </div>
+            <div class="main_block setting_block">
+                <div class="setting_block_content">
+                    <div>Expandable List</div>
+                    <div></div>
+                </div>
+            </div>
+            <div class="main_block setting_block">
+                <div class="setting_block_content">
+                    <div>Pop Dialog</div>
+                    <br>
+                    <div>Normal Pop Dialog</div>
+                    <div class="btn_group" style="justify-content: left;">
+                        <custom-button data="default|normal|||false||" js="showPop('This is a normal pop dialog.');" text="Click to Show"></custom-button>
+                    </div>
+                    <div>Long Pop Dialog</div>
+                    <div class="btn_group" style="justify-content: left;">
+                        <custom-button data="default|normal|||false||" js="showPop('This is a very very very very very very very very very very very very very very very very long pop dialog.');" text="Click to Show"></custom-button>
+                    </div>
+                    <div>Success Pop Dialog</div>
+                    <div class="btn_group" style="justify-content: left;">
+                        <custom-button data="default|normal|||false||" js="showPop('This is a success pop dialog.','' , 'success');" text="Click to Show"></custom-button>
+                    </div>
+                    <div>Long Time Pop Dialog</div>
+                    <div class="btn_group" style="justify-content: left;">
+                        <custom-button data="default|normal|||false||" js="showPop('This is a long time pop dialog.', '10000', 'process');" text="Click to Show"></custom-button>
+                    </div>
+                </div>
+            </div>
+            <div class="main_block setting_block">
+                <div class="setting_block_content">
+                    <div>Radio Group</div>
+                    <div></div>
+                </div>
+            </div>
+            <div class="main_block setting_block">
+                <div class="setting_block_content">
+                    <div>Slider</div>
+                    <br>
+                    <div>Range Slider with Initial Value</div>
+                    <custom-slider data-show-segments="false" data-slider='{"minValue":0,"maxValue":100,"segments":null,"initialValue":55.55}' id="range_slider_1" status="enabled" type="range"></custom-slider>
+                    <br>
+                    <div>Range Slider with Customized Interval</div>
+                    <custom-slider data-slider='{"minValue":20,"maxValue":60,"segments":null,"initialValue":null}' id="range_slider_2" status="enabled" type="range"></custom-slider>
+                    <br>
+                    <div>Disabled Range Slider</div>
+                    <custom-slider data-slider='{"minValue":0,"maxValue":100,"segments":null,"initialValue":80.00}' id="disabled_range_slider_1" status="disabled" type="range"></custom-slider>
+                    <br>
+                    <div>Set Slider with Initial Value</div>
+                    <custom-slider data-slider='{"minValue":40,"maxValue":60,"segments":5,"initialValue":48}' id="set_slider_1" status="enabled" type="set"></custom-slider>
+                    <br>
+                    <div>Set Slider with Customized Interval</div>
+                    <custom-slider data-custom-segments="true" data-segment-values='["A", "B", "C", "D", "E"]' data-show-segments="true" data-slider='{"minValue":0,"maxValue":100,"segments":4,"initialValue":25}' id="set_slider_2" status="enabled" type="set"></custom-slider>
+                    <br>
+                    <div>Disabled Set Slider</div>
+                    <custom-slider data-show-segments="true" data-slider='{"minValue":0,"maxValue":100,"segments":5,"initialValue":60}' id="disabled_set_slider_1" status="disabled" type="set"></custom-slider>
+                    <br>
+                </div>
+            </div>
+            <div class="main_block setting_block">
+                <div class="setting_block_content">
+                    <div>Switch</div>
+                    <br>
+                    <div>
+                        <div>
+                            <div>Normal Switch 1</div>
+                            <custom-switch active="off" id="exp_switch_1" status="enabled"></custom-switch>
+                        </div>
+                    </div>
+                    <div>
+                        <div>
+                            <div>Normal Switch 2</div>
+                            <custom-switch active="on" id="exp_switch_2" status="enabled"></custom-switch>
+                        </div>
+                    </div>
+                    <div>
+                        <div>
+                            <div>Disabled Switch 1</div>
+                            <custom-switch active="off" id="exp_switch_3" status="disabled"></custom-switch>
+                        </div>
+                    </div>
+                    <div>
+                        <div>
+                            <div>Disabled Switch 2</div>
+                            <custom-switch active="on" id="exp_switch_4" status="disabled"></custom-switch>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="main_block setting_block">
+                <div class="setting_block_content">
+                    <div>TextField</div>
+                    <br>
+                    <div>Normal TextField</div>
+                    <div class="text_field_container" id="exp_text_field_0">
+                        <text-field hint="input anything here.." single-line="false" status="enabled" type="all"></text-field>
+                    </div>
+                    <div>Normal TextField Single Line</div>
+                    <div class="text_field_container" id="exp_text_field_1">
+                        <text-field hint="input anything here.." single-line="true" status="enabled" type="all"></text-field>
+                    </div>
+                    <div>Disabled TextField</div>
+                    <div class="text_field_container" id="exp_text_field_2">
+                        <text-field hint="can't input here" single-line="false" status="disabled" type="all"></text-field>
+                    </div>
+                    <div>TextField with Button</div>
+                    <div class="text_field_container" id="exp_text_field_3">
+                        <text-field hint="input anything here.." single-line="false" status="enabled" type="all"></text-field>
+                        <custom-button data="input|normal|||false||" js="document.getElementById('exp_text_field_3').querySelector('text-field').resetValue();" text="reset"></custom-button>
+                    </div>
+                    <div>Number TextField</div>
+                    <div class="text_field_container" id="exp_text_field_4">
+                        <text-field hint="input numbers here.." single-line="false" status="enabled" type="number"></text-field>
+                        <custom-button data="input|normal|||false||" js="document.getElementById('exp_text_field_4').querySelector('text-field').resetValue();" text="reset"></custom-button>
+                    </div>
+                    <div>Letter TextField</div>
+                    <div class="text_field_container" id="exp_text_field_5">
+                        <text-field hint="input letters here.." single-line="false" status="enabled" type="letter"></text-field>
+                        <custom-button data="input|normal|||false||" js="document.getElementById('exp_text_field_5').querySelector('text-field').resetValue();" text="reset"></custom-button>
+                    </div>
+                    <div>Operator TextField</div>
+                    <div class="text_field_container" id="exp_text_field_6">
+                        <text-field hint="input operators here.." single-line="false" status="enabled" type="operator"></text-field>
+                        <custom-button data="input|normal|||false||" js="document.getElementById('exp_text_field_6').querySelector('text-field').resetValue();" text="reset"></custom-button>
+                    </div>
+                </div>
+            </div>
+            <div id="page_info">
+                <div class="data_loading_area">
+                    <img alt="" class="data_loading_img" src="./images/Loading_white.gif"/>
+                    <div class="data_loading_text">区块加载中</div>
+                </div>
+            </div>
+        </main>
+    </scroll-container>
+    <custom-scrollbar class="primary_custom_scrollbar">
+        <custom-scrollbar-track></custom-scrollbar-track>
+        <custom-scrollbar-thumb></custom-scrollbar-thumb>
+    </custom-scrollbar>
+</scroll-view>
+
+<!-- 遮罩 -->
+<!-- 除了顶栏 -->
+<div class="overlay_main" id="overlay_main" onclick="clickedOverlay();"></div>
+
+<!-- Pop弹窗 -->
+<div class="pop_area" id="pop_area"></div>
+
+</body>
+
+<script src="./javascript/loading.js"></script>
+<script src="./library/lunar.js"></script>
+<script src="./library/accessibility.js"></script>
+<script src="./javascript/public_script.js?v=b253189f-nested-mc-v3-access"></script>
+<script src="./javascript/public_define.js?v=b253189f-nested-mc-v3-access"></script>
+<script src="./javascript/custom_elements.js?v=b253189f-nested-mc-v3-access"></script>
+<script src="./javascript/events.js"></script>
+<script src="./javascript/advanced.js?v=b253189f-nested-mc-v3-access"></script>
+<script src="./javascript/mcfc.js"></script>
+<script src="./experiments/index.js"></script>
+<!--<script>-->
+<!--    -->
+<!--</script>-->
+
+</html>

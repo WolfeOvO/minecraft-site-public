@@ -1,0 +1,139 @@
+name: Migrate frozen download data without publishing
+on:
+  workflow_dispatch:
+  push:
+    branches: [refactor/json-catalog-authority]
+    paths:
+      - .github/workflows/migrate-catalog.yml
+      - minecraft/**
+      - catalog/**
+      - schemas/**
+      - content/**
+      - docs/**
+      - embedded/**
+      - scripts/**
+      - inputs/**
+      - cloud/full_build.py
+      - cloud/assemble_publication.py
+      - cloud/compile_catalog.py
+      - cloud/reproduce_catalog.py
+      - cloud/audit_catalog.py
+      - cloud/public_assets.py
+      - cloud/public_state.py
+      - cloud/build.py
+      - cloud/requirements.txt
+permissions:
+  contents: read
+concurrency:
+  group: json-catalog-migration
+  cancel-in-progress: false
+jobs:
+  migrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+      SITE_BASE: /gamelib
+      ORE_WORKERS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r cloud/requirements.txt
+      - name: Unit contracts
+        run: |
+          python -m unittest discover -s tests -q
+          node --test cloud/edge/worker.test.mjs tests/test_edge_anchor.test.mjs
+      - name: Download and verify exact public migration evidence
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess, json, hashlib
+          lock=json.loads(Path('catalog/migration-lock.json').read_text())
+          work=Path('build/migration-inputs');work.mkdir(parents=True)
+          for asset,key in [('source-state.tar.gz','source_state_sha256')]:
+              subprocess.run(['gh','release','download',lock['release'],'--repo','WolfeOvO/minecraft-site-public','--pattern',asset,'--dir',str(work)],check=True)
+              with (work/asset).open('rb') as stream:
+                  actual=hashlib.file_digest(stream,'sha256').hexdigest()
+              assert actual==lock[key],asset
+              print('MIGRATION_INPUT_VERIFIED',asset,actual)
+          from cloud.runtime import unpack
+          unpack(work/'source-state.tar.gz','build/migration-source')
+
+          PY
+      - name: Compile schema-bound data from reviewed JSON history
+        run: python cloud/compile_catalog.py --data build/migration-source/data --output build/catalog-migration/canonical
+      - name: Replay all 3718 sealed editorial pages including the five repairs
+        run: python cloud/replay_editorial.py --catalog build/catalog-migration/canonical --expected-pages 3718 --output build/editorial-replay.json
+      - name: Seal migration evidence
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json,tarfile,io,gzip
+          root=Path('build/catalog-migration')
+          rows={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
+          report=json.loads((root/'catalog-compile.json').read_text())
+          assert report['success']
+          Path('build/migration-files.json').write_text(json.dumps(rows,sort_keys=True,indent=2))
+          with Path('build/catalog-migration.tar.gz').open('wb') as raw, gzip.GzipFile(fileobj=raw,mode='wb',mtime=0,filename='') as compressed, tarfile.open(fileobj=compressed,mode='w|') as archive:
+              for name in sorted(rows):
+                  body=(root/name).read_bytes();info=tarfile.TarInfo(name);info.size=len(body);info.mode=0o644
+                  archive.addfile(info,io.BytesIO(body))
+          print('MIGRATION_SEALED_NOT_PUBLISHED',report['revision'])
+          PY
+      - name: Save sealed catalog before generation
+        uses: actions/upload-artifact@v4
+        with:
+          name: canonical-input-${{ github.run_id }}
+          path: |
+            build/catalog-migration.tar.gz
+            build/migration-files.json
+            build/catalog-migration/catalog-compile.json
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Delete migration HTML before source-only generation
+        run: |
+          python - <<'PY'
+          import shutil
+          shutil.rmtree('build/migration-inputs')
+          PY
+      - name: Two clean builds from the same sealed catalog
+        run: python cloud/reproduce_catalog.py --catalog build/catalog-migration/canonical
+      - name: Independently audit every namespace, content and compatibility identity
+        run: python cloud/audit_catalog.py --catalog build/catalog-migration/canonical
+      - name: Preserve the exact candidate for loss investigation
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import tarfile
+          root=Path('build/full/projected')
+          if root.is_dir():
+              with tarfile.open('build/generated-candidate.tar.gz','w:gz',compresslevel=1) as archive:
+                  for path in sorted(root.rglob('*')):
+                      if path.is_file():archive.add(path,arcname=path.relative_to(root).as_posix(),recursive=False)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: catalog-migration-${{ github.run_id }}
+          path: |
+            build/catalog-migration.tar.gz
+            build/migration-files.json
+            build/catalog-migration/catalog-compile.json
+            build/verification.json
+            build/full/ore-evidence/render-errors.json
+            build/platform-dom-audit.json
+            build/*audit.json
+            build/catalog-validation.json
+            build/editorial-replay.json
+            build/reproducibility.json
+            build/generated-candidate.tar.gz
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0

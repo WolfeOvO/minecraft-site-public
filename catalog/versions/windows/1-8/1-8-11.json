@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.8.11",
+      "channel": "beta",
+      "route": "download/windows/1-8/1-8-11/index.html",
+      "publication_sha256": "f0cb4ae193ac457e1b57943fd6ad3f7f81cdce4f9461e6f40ea71ca2a8a3690e",
+      "offers": [
+        {
+          "source_id": "nullatom",
+          "url": "https://res.nullatom.com/Minecraft/UWP/Beta/Beta_1.8.11.appx",
+          "count_key": "e45498a5f5ef0bab",
+          "presentation": {
+            "source_label": "NullAtom",
+            "ancestors": [
+              "NullAtom"
+            ],
+            "label": "1.8.11 · 172.37 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

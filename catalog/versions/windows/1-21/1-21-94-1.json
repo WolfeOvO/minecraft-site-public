@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.21.94.1",
+      "channel": "release",
+      "route": "download/windows/1-21/1-21-94-1/index.html",
+      "publication_sha256": "f924863e69c68c10a8039e5a8ffe9254d588dafec9ca9517e89de504d7dd68fd",
+      "offers": [
+        {
+          "source_id": "mcdl",
+          "url": "https://www.123912.com/s/N6mrVv-IUN23",
+          "count_key": "b5fb17974b2c0b35",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "123 云盘"
+            ],
+            "label": "1.21.94 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://www.123865.com/s/N6mrVv-IUN23",
+          "count_key": "d0b31136a8e726cf",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "www.123865.com"
+            ],
+            "label": "1.21.94 0"
+          }
+        },
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/stable?v=1.21.94.1",
+          "count_key": "78f81ed4bc5fe90e",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.21.94.1 0"
+          }
+        },
+        {
+          "source_id": "ganquan",
+          "url": "https://www.123912.com/s/ToF9-Rs5w3",
+          "count_key": "02120539c9502125",
+          "presentation": {
+            "source_label": "甘泉",
+            "ancestors": [
+              "甘泉"
+            ],
+            "label": "1.21.94.1 · 875.32 MB 0"
+          }
+        },
+        {
+          "source_id": "nullatom",
+          "url": "https://res.nullatom.com/Minecraft/UWP/1.21.9401.0.Appx",
+          "count_key": "ba96c8aa248411c1",
+          "presentation": {
+            "source_label": "NullAtom",
+            "ancestors": [
+              "NullAtom"
+            ],
+            "label": "1.21.9401.0 · 875.32 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

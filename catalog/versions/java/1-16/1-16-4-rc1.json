@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.16.4-rc1",
+      "channel": "snapshot",
+      "route": "download/java/1-16/1-16-4-rc1/index.html",
+      "publication_sha256": "7bd0ecc1892d871dbe0247312dacb742b64f516744386600000c7dbc6c5d24cd",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/1fcf6ddd5ee925d19eadc4b7ef7278365979c7fd/client.jar",
+          "count_key": "8de51abdcab6152a",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "1.16.4-rc1 · 16.73 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/daf2d997bd6b1725b6d59b48f533a6804d43db33/server.jar",
+          "count_key": "7c544d95fd4a6df2",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "1.16.4-rc1 · 36.2 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.16.4-rc1/client",
+          "count_key": "8fd8fe91fc5801d9",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "1.16.4-rc1 · 16.73 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.16.4-rc1/server",
+          "count_key": "167bb228fae14d63",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "1.16.4-rc1 · 36.2 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

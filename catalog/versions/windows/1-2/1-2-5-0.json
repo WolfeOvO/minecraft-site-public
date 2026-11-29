@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.2.5.0",
+      "channel": "beta",
+      "route": "download/windows/1-2/1-2-5-0/index.html",
+      "publication_sha256": "3f87d99e62c2c278a7364c1f667542623679cd3b052f70c0c0306aff44ac119f",
+      "offers": [
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/beta?v=1.2.5.0",
+          "count_key": "d7d5d9e4dff6237c",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.2.5.0 0"
+          }
+        }
+      ]
+    }
+  ]
+}

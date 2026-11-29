@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.0.0-rc2-1656",
+      "channel": "snapshot",
+      "route": "download/java/1-0/1-0-0-rc2-1656/index.html",
+      "publication_sha256": "a12ced93360c800dd3467e09564d12e2de9289989c7016ef791f2f9fe5b84844",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-release/1.0.0/pre/1.0.0-rc2-1656.jar",
+          "count_key": "440b9c72ac0ec6f5",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "1.0.0-rc2-1656 · 2.14 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

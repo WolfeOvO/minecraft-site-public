@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "android",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.18.45 [MCARC education]",
+      "channel": "release",
+      "route": "download/android/1-18/1-18-45-mcarc-education/index.html",
+      "publication_sha256": "bd2ba6ad7ba8685ceb3200211fda6fa1d51ed0517b14e6be06534398039c7fbf",
+      "offers": [
+        {
+          "source_id": "mcarc_static",
+          "url": "https://mcarc.projectxero.top/Minecraft-Education_1.18.45.0_armv8_971804500.apk",
+          "count_key": "161cf05a759adf43",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档"
+            ],
+            "label": "v1.18.45 · 281.23 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

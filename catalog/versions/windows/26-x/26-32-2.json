@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "26.32.2",
+      "channel": "release",
+      "route": "download/windows/26-x/26-32-2/index.html",
+      "publication_sha256": "799f550ec7e707afe24ffabe189fb38ab4e107d27bae6aca8558c3648344c180",
+      "offers": [
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/stable?v=1.26.32.2",
+          "count_key": "29ad462a4da41dc4",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.26.32.2 0"
+          }
+        }
+      ]
+    }
+  ]
+}

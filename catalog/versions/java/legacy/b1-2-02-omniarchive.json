@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "b1.2_02 [Omniarchive]",
+      "channel": "old",
+      "route": "download/java/legacy/b1-2-02-omniarchive/index.html",
+      "publication_sha256": "2c724aa0249ed007db39f754a492756dc1ba2c5962b49ab2cd8c133d7ae4c53f",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.2/b1.2_02.jar",
+          "count_key": "7acaff23aa139aa3",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "b1.2_02 · 1.13 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

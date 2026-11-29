@@ -1,0 +1,1721 @@
+{
+  "license": "CC BY-NC-SA 3.0 (Minecraft Wiki)",
+  "pages": {
+    "Java版1.11": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-99599 — 接收到CPacketEntityAction.Action.STOP_SLEEPING时，服务端不会检测玩家是否在睡觉。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-103550 — 格式错误的服务器ping数据包会导致客户端崩溃。"
+          }
+        ]
+      ],
+      "revid": 1535164,
+      "sha256": "79f833eff38d5900a49dd097691130490bf3b8ed051598909389d1535c7058ed",
+      "timestamp": "2026-11-11T08:14:34Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.11"
+    },
+    "Java版1.11.1": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-104724 — 可以利用床进入无敌模式。"
+          }
+        ]
+      ],
+      "revid": 1500558,
+      "sha256": "23f463344b19a118c4aea8a82d812ef909a301e4e7336e30623ef595a174e1e6",
+      "timestamp": "2026-10-05T05:43:29Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.11.1"
+    },
+    "Java版1.12": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-111859 — 运动验证有问题。minecraft-112-pre-release-3"
+          },
+          {
+            "kind": "li",
+            "text": "MC-116425 — 无效地图可以使服务器崩溃。"
+          }
+        ]
+      ],
+      "revid": 1535163,
+      "sha256": "d1852cade9f1fbe5cca2c3112f8139f12f5811bb24c332682a9111df8532c2bb",
+      "timestamp": "2026-11-11T08:14:16Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.12"
+    },
+    "Java版1.12-pre3": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-111859 — 运动验证有问题。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-116425 — 无效地图可以使服务器崩溃。"
+          }
+        ]
+      ],
+      "revid": 1500592,
+      "sha256": "725f76e842bd7344ae25a9be0cf7294afb6555d456c3828e5c74a52678e4499c",
+      "timestamp": "2026-10-05T05:53:16Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.12-pre3"
+    },
+    "Java版1.12.1": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-119011 — 与配方书有关的安全问题。"
+          }
+        ]
+      ],
+      "revid": 1500601,
+      "sha256": "30f523c33c18cd798c8ae2d658642b2305bb5268fcd5a0971d9388d3f5d80aef",
+      "timestamp": "2026-10-05T05:55:11Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.12.1"
+    },
+    "Java版1.12.2": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-120567 — 不公开的安全漏洞。"
+          }
+        ]
+      ],
+      "revid": 1500606,
+      "sha256": "0e64bab9e9bf1108f7277cfd6c4489b26a70a51da6dba671c1e03777ce8c7550",
+      "timestamp": "2026-10-05T05:56:52Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.12.2"
+    },
+    "Java版1.12.2-pre1": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-120567 — 不公开的安全漏洞。"
+          }
+        ]
+      ],
+      "revid": 1500607,
+      "sha256": "9037c188d357555e78015885dede6c187d9373eda7b41dd1efdb0a7f2be5771c",
+      "timestamp": "2026-10-05T05:57:11Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.12.2-pre1"
+    },
+    "Java版1.13": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-21073 — 非公开漏洞。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-59509 — 非公开漏洞。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-94675 — 涉及巨型蘑菇的非公开漏洞。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-100579 — 涉及活塞的非公开漏洞。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-111317 — 非公开安全漏洞。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-131152 — 非公开安全漏洞。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-131154 — 非公开安全漏洞。"
+          }
+        ]
+      ],
+      "revid": 1535162,
+      "sha256": "b2799d2a6a1ac12e8548327bcb18988e673029902593e7c1687a92db6f6e6714",
+      "timestamp": "2026-11-11T08:13:53Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.13"
+    },
+    "Java版1.13-pre2": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-131152 — 未公开的安全漏洞。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-131153 — 未公开的安全漏洞。"
+          }
+        ]
+      ],
+      "revid": 1497862,
+      "sha256": "161fdd3e4a6490ffb176569a36ccdaecee9be5326e34bb8b5dfccb21f45e27d7",
+      "timestamp": "2026-10-02T13:13:23Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.13-pre2"
+    },
+    "Java版1.13-pre3": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-131154 — 未公开的安全漏洞。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-131400 — 未公开的安全漏洞。"
+          }
+        ]
+      ],
+      "revid": 1444658,
+      "sha256": "115d19df533149d4e0519aa6450203bc1f9b7ad178846f7975b6edf2e51e6277",
+      "timestamp": "2026-08-08T10:11:30Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.13-pre3"
+    },
+    "Java版1.13-pre4": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-131849 — 物品复制漏洞。"
+          }
+        ]
+      ],
+      "revid": 1202635,
+      "sha256": "b839fb4c134fb9f88aa421b229a9384a3418fbb5dbdc289e14d47664b9fdb7b6",
+      "timestamp": "2025-11-21T13:11:01Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.13-pre4"
+    },
+    "Java版1.13.2": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-136759 — 未公开的安全漏洞。"
+          }
+        ]
+      ],
+      "revid": 983373,
+      "sha256": "533f5250fb0725ea944f91f700f33ccfcba893622ca109ae883b7d14653763ac",
+      "timestamp": "2024-10-17T20:16:57Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.13.2"
+    },
+    "Java版1.13.2-pre2": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-136759 — 未公开的安全漏洞。"
+          }
+        ]
+      ],
+      "revid": 1500443,
+      "sha256": "7a98e11254074db5cc407407bf14b2e77a79a239539296f2b717cef3e72cd1c1",
+      "timestamp": "2026-10-05T04:21:02Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.13.2-pre2"
+    },
+    "Java版1.14": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-137819 — 潜影盒无法被染色，导致其被复制。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-139506 — 活塞可用于复制灯笼。19w13b"
+          },
+          {
+            "kind": "li",
+            "text": "MC-146202 — 探测铁轨的复制漏洞。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-147681 — 使用门和台阶能够进行“X光”透视。minecraft-1-14-pre-release-1"
+          }
+        ]
+      ],
+      "revid": 1535161,
+      "sha256": "0c361b576ce76b80dd3ee6bffe0643e91f56c5a260bf18783a4b0f86394904fd",
+      "timestamp": "2026-11-11T08:13:24Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.14"
+    },
+    "Java版1.14-pre1": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-147681 — 使用门和台阶能够进行“X光”透视。"
+          }
+        ]
+      ],
+      "revid": 1261403,
+      "sha256": "aeb840fd841bfccaffa416519b7a508b6f58aafe5455c4be308ef1cec7a46667",
+      "timestamp": "2026-01-07T16:18:39Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.14-pre1"
+    },
+    "Java版1.14.3-pre3": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-154239 — 由刷怪蛋生成的画实体被保存时NPE服务器崩溃。"
+          }
+        ]
+      ],
+      "revid": 1475337,
+      "sha256": "820bcddf2027f4bab01c5f51a3ca12ef05b458b4908222d9147c201ce9eb2bcd",
+      "timestamp": "2026-09-12T11:24:24Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.14.3-pre3"
+    },
+    "Java版1.14.4": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-143755 — 玩家使用记分板、选择器和NBT函数时无需OP权限。minecraft-1-14-4-pre-release-1"
+          },
+          {
+            "kind": "li",
+            "text": "MC-152636 — 在僵尸转化为溺尸的瞬间将其击杀仍会掉落僵尸的战利品。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-153406 — 将记分JSON组件附加到物品上会使其崩溃。minecraft-1-14-4-pre-release-1"
+          },
+          {
+            "kind": "li",
+            "text": "MC-154214 — 由于玩家的加载标签读取错误，游戏会拒绝卸载非活动区块。minecraft-1-14-4-pre-release-1"
+          },
+          {
+            "kind": "li",
+            "text": "MC-155711 — 非OP玩家能够正常执行其本不能执行的命令（如`publish`、`debug`等）。"
+          }
+        ]
+      ],
+      "revid": 1207054,
+      "sha256": "d0c38b75e27dc672eb6a5971321c7d30c16bf2a217ed10c929f65312a10cb8c6",
+      "timestamp": "2025-11-25T05:48:12Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.14.4"
+    },
+    "Java版1.14.4-pre1": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-143755 — 玩家使用记分板、选择器和NBT函数时无需OP权限。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-152636 — 在僵尸转化为溺尸的瞬间将其击杀仍会掉落僵尸的战利品。"
+          }
+        ]
+      ],
+      "revid": 1202849,
+      "sha256": "2be06d460424ea90d68c668145cfd59d3402e8ab7e5cc0ab0c3341ec8232165c",
+      "timestamp": "2025-11-21T13:17:01Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.14.4-pre1"
+    },
+    "Java版1.14.4-pre2": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-154214 — 由于玩家的加载标签读取错误，游戏会拒绝卸载非活动区块。"
+          }
+        ]
+      ],
+      "revid": 1255069,
+      "sha256": "040ba18c83ed96745b51d8ffc7763885bb7c345f6367e641cd79f5d1f07dd889",
+      "timestamp": "2025-12-28T08:07:55Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.14.4-pre2"
+    },
+    "Java版1.14.4-pre4": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-153406 — 将记分JSON组件附加到物品上会使其崩溃。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-155711 — 非OP玩家能够正常执行其本不能执行的命令（如`publish`、`debug`等）。"
+          }
+        ]
+      ],
+      "revid": 1202852,
+      "sha256": "637302508620b044a3db1baa7d9673a1dcb721bb8430e79f135e898f43762742",
+      "timestamp": "2025-11-21T13:17:06Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.14.4-pre4"
+    },
+    "Java版1.15": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-11944 — 可使用手中或发射器中的铁桶替换末地传送门。19w35a"
+          },
+          {
+            "kind": "li",
+            "text": "MC-136984 — 游戏崩溃漏洞。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-140507 — 用数据重载区块会导致它回档。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-159190 — 可消耗物品的重复问题。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-159419 — 自定义的蜂箱物品可以被用来生成任何实体，包括命令方块。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-160387 — 含有异常命令的命令方块会使服务器崩溃。19w39a"
+          },
+          {
+            "kind": "li",
+            "text": "MC-160865 — 某些情况下从床上醒来会导致服务器崩溃。19w41a"
+          },
+          {
+            "kind": "li",
+            "text": "MC-160915 — 渲染含%字符的JSON文本会使游戏崩溃。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-164383 — 游戏崩溃漏洞。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-166950 — 可以刷火把。"
+          }
+        ]
+      ],
+      "revid": 1537452,
+      "sha256": "4d1b57f0cf260c232b6efe2d37ca9e0e879123460a359dcb5771ba7f185b39e3",
+      "timestamp": "2026-11-14T15:37:33Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.15"
+    },
+    "Java版1.15-pre5": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-166950 — 可以刷火把。"
+          }
+        ]
+      ],
+      "revid": 1257248,
+      "sha256": "f6c2ce99b845b9c82b4e6d4843a8971a1dda0805cf49b79a7b03baa054e7bbdb",
+      "timestamp": "2026-01-01T10:49:37Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.15-pre5"
+    },
+    "Java版1.15.2": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-114260 — 未公开的漏洞。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-167347 — 未公开的安全漏洞。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-168949 — 未公开的漏洞。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-169525 — 未公开的安全漏洞。"
+          }
+        ]
+      ],
+      "revid": 1400826,
+      "sha256": "801909a7010909e7b30052df8262733db0fb21cc5b85a0764d62572db5e96853",
+      "timestamp": "2026-07-06T08:23:35Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.15.2"
+    },
+    "Java版1.16-pre8": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-189973 — 生物骑乘飞行的蜜蜂在夜间穿过村庄会导致ClassCastException。"
+          }
+        ]
+      ],
+      "revid": 1147872,
+      "sha256": "24c5e39ac98e3cd4064a2e4e9ebb42f1e795d40e90668aee030efdb1109a152c",
+      "timestamp": "2025-09-02T08:30:41Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.16-pre8"
+    },
+    "Java版1.17": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-136551 — 服务器可以绕过EULA黑名单。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-189949 — 信标可以使物品栏失去同步。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-213869 — 经验复制漏洞。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-217407 — `setblock`命令无法替换打开的桶（允许在多人游戏中复制桶）。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-224580 — 海豚复制漏洞。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-225360 — 无法解析SRV记录：未知的主机名。"
+          },
+          {
+            "kind": "li",
+            "text": "修复了2个未公开漏洞。https://www.reddit.com/r/Minecraft/comments/nub794/a_new_challenger_arrives_minecraft_117_release/h0wlnsc?utm_source=share&utm_medium=web2x&context=3"
+          }
+        ]
+      ],
+      "revid": 1539024,
+      "sha256": "7f7b72afe48b4d5c5a7e3ad7f04f170dbf7bcec37b0b8533d3f81b85eaedd84c",
+      "timestamp": "2026-11-17T06:19:28Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.17"
+    },
+    "Java版1.17-pre1": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-213869 — 末影龙所处区块重载后，末影龙死亡动画会被重置。"
+          }
+        ]
+      ],
+      "revid": 1444661,
+      "sha256": "a4032c7527bd0d36e858eed66b3fbf7ca4050e98418b2af6e5b4d2824d70e5dc",
+      "timestamp": "2026-08-08T10:11:47Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.17-pre1"
+    },
+    "Java版1.17-pre2": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-224580 — 海豚复制漏洞。"
+          }
+        ]
+      ],
+      "revid": 1203204,
+      "sha256": "a5fd7d92b77d23dd8a14cde2ba5b44a605dd92b314b517db09bbc3b090e72aa5",
+      "timestamp": "2025-11-21T13:26:54Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.17-pre2"
+    },
+    "Java版1.21.1": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "基于方块实体替换，使得方块实体无法正常获取数据而产生类型转换异常或非法参数异常造成的更新抑制及服务端崩溃。"
+          },
+          {
+            "kind": "li",
+            "text": "权限不足的玩家能借助修改过的客户端，滥用目标选择器的命令建议，导致服务器栈溢出而崩溃。"
+          }
+        ]
+      ],
+      "revid": 1386305,
+      "sha256": "a98ad15ff9c24b01b16256b627205eb5f01c43e21e473609bb8a29fac6c5d495",
+      "timestamp": "2026-06-22T21:04:08Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.21.1"
+    },
+    "Java版1.21.1-rc1": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "基于方块实体替换，使得方块实体无法正常获取数据而产生类型转换异常或非法参数异常造成的更新抑制及服务端崩溃。"
+          },
+          {
+            "kind": "li",
+            "text": "权限不足的玩家能借助修改过的客户端，滥用目标选择器的命令建议，导致服务器栈溢出而崩溃。"
+          }
+        ]
+      ],
+      "revid": 1280833,
+      "sha256": "34a5705a6fd9788d2452584cebc57c783fdfeaccfc77b264e2ab48150a7cd082",
+      "timestamp": "2026-02-01T20:57:24Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.21.1-rc1"
+    },
+    "Java版1.21.11-rc2": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "修复了获取超过世界界限的方块和流体信息时游戏崩溃的漏洞。"
+          }
+        ]
+      ],
+      "revid": 1470886,
+      "sha256": "313b6432e51800bf9da51ae7120e3a93b9fc2c218f6358c77dab75497ee4d590",
+      "timestamp": "2026-09-05T17:03:46Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.21.11-rc2"
+    },
+    "Java版1.21.2": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-273555 — 使用附有快速装填0的弩会使游戏崩溃。https://web.archive.org/web/20240619090548/https://bugs.mojang.com/browse/MC-273555"
+          }
+        ]
+      ],
+      "revid": 1538340,
+      "sha256": "f66481eaba8750865c351a0c21a9835ea70dfda21818b4fc9bc7d58329c9ea63",
+      "timestamp": "2026-11-16T01:58:01Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.21.2"
+    },
+    "Java版1.21.2-pre3": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "关于区块保存的严重漏洞。"
+          }
+        ]
+      ],
+      "revid": 1217134,
+      "sha256": "6a0f52e95b9120ec5a8869eb264e4d43ecc9f9cbc52e3bf7ba9a5e40a7a791b4",
+      "timestamp": "2025-12-05T18:45:49Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.21.2-pre3"
+    },
+    "Java版1.21.5-pre2": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "其他导致崩溃的漏洞。"
+          }
+        ]
+      ],
+      "revid": 1470835,
+      "sha256": "64696c1d7181a4f7247c42717e604f7343a3238f04c4821ae5b08dcf47db0c11",
+      "timestamp": "2026-09-05T16:54:06Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.21.5-pre2"
+    },
+    "Java版1.8.4": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-77371 — Mac OS X原生全屏时，奇怪的键盘。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-78495 — 物品复制。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-79079 — 恶意客户端可以使服务端卡住。"
+          }
+        ]
+      ],
+      "revid": 1461756,
+      "sha256": "6b68592b7bb01e918e18549fd65bae7fd90b53fde13db3be37f50034797bc051",
+      "timestamp": "2026-08-25T21:28:18Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.8.4"
+    },
+    "Java版1.8.5": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-80478 — 对移动通信包更好的服务端验证。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-80479 — 不验证无效的信标效果。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-80480 — 特定属性值没有绑定。"
+          }
+        ]
+      ],
+      "revid": 1333541,
+      "sha256": "b44eb237d1e8564d5b4ccfd7dbf563541f15406b5fb800045339d0fb577899a9",
+      "timestamp": "2026-04-09T13:46:20Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.8.5"
+    },
+    "Java版1.8.6": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-75630 — 可以使用告示牌和命令方块发起攻击。"
+          }
+        ]
+      ],
+      "revid": 1202023,
+      "sha256": "54be0e54af2fcf05c3045aa99edb4f3b5561e93ef5b998bd19be1ff5fd9a876e",
+      "timestamp": "2025-11-21T12:54:13Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.8.6"
+    },
+    "Java版1.8.7": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-80749 — 资源包不会被清理。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-80750 — 资源包在断开连接有仍然会继续下载。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-80875 — 特定Unicode字符对会导致tr_TR语言的客户端崩溃。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-81001 — 告示牌可以导致游戏崩溃。"
+          }
+        ]
+      ],
+      "revid": 1461513,
+      "sha256": "9e9e2b259e4a62195383bed7ce03089807bd61488cb73e064d974da5fae8dc8a",
+      "timestamp": "2026-08-25T16:46:58Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.8.7"
+    },
+    "Java版1.8.8": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-75236 — 使用雪球击中身着荆棘盔甲的玩家导致游戏崩溃。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-81018 — 潜在的服务器崩溃攻击。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-81405 — 客户端崩溃攻击。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-82629 — 可以利用旗帜进行卡顿攻击。"
+          }
+        ]
+      ],
+      "revid": 1461515,
+      "sha256": "00e9665841e3ac23eb28b0e9aa7e62707bb0ca00ba43bfc45b634de12483f7a4",
+      "timestamp": "2026-08-25T16:47:47Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.8.8"
+    },
+    "Java版1.9-pre1": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-97251 — 铁轨复制漏洞。"
+          }
+        ]
+      ],
+      "revid": 1202092,
+      "sha256": "9b310a6ebc198f4f1ae8d6845a3f908d78110bc07027f0a5e6f60d7fc14e8f28",
+      "timestamp": "2025-11-21T12:56:11Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%881.9-pre1"
+    },
+    "Java版15w38b": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-88837 — 物品复制/损坏的玩家NBT。"
+          }
+        ]
+      ],
+      "revid": 1395552,
+      "sha256": "ee89e0f00fdcc03ec2cabd9724deaf080a03527eac975042a738f6bbe16eaf57",
+      "timestamp": "2026-07-01T05:52:46Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8815w38b"
+    },
+    "Java版16w02a": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-59196 — 玩家可以随意tick自己。"
+          }
+        ]
+      ],
+      "revid": 1461539,
+      "sha256": "1e5ba2c587afafa98d22262698dd755d0fff42b903529731b372e201134befdb",
+      "timestamp": "2026-08-25T17:04:16Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8816w02a"
+    },
+    "Java版16w36a": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-103550 — 格式错误的服务器ping数据包会导致客户端崩溃。"
+          }
+        ]
+      ],
+      "revid": 1500526,
+      "sha256": "47e7fbcd63e5d63d88160564a400dc093abfd00f84673144fa45099495340d20",
+      "timestamp": "2026-10-05T05:36:32Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8816w36a"
+    },
+    "Java版16w41a": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-99599 — 接收到CPacketEntityAction.Action.STOP_SLEEPING时，服务端不会检测玩家是否在睡觉。"
+          }
+        ]
+      ],
+      "revid": 1500553,
+      "sha256": "e61acbd9551d003b9b0d53344aeab8bcada805d807ffca5ab3dc98fe394eeb2d",
+      "timestamp": "2026-10-05T05:41:30Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8816w41a"
+    },
+    "Java版16w50a": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-104724 — 可以利用床进入无敌模式。"
+          }
+        ]
+      ],
+      "revid": 1500562,
+      "sha256": "a97f4cba9b5f918a0245462ca956273a65378c141bba3c1be896fca9e8fddbf9",
+      "timestamp": "2026-10-05T05:43:48Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8816w50a"
+    },
+    "Java版17w31a": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-119011 — 与配方书有关的安全问题。"
+          }
+        ]
+      ],
+      "revid": 1500602,
+      "sha256": "3e7523170622fee343ab4e5f7021ab177ea8f9d1967b7db7e3eb13019c5dea71",
+      "timestamp": "2026-10-05T05:55:30Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8817w31a"
+    },
+    "Java版17w47a": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-111317 — 未公开的安全漏洞。"
+          }
+        ]
+      ],
+      "revid": 1497168,
+      "sha256": "a6b75e911a89eb3af1693548a621c765a143c731199dc7808d865d47e59edb44",
+      "timestamp": "2026-10-01T17:20:22Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8817w47a"
+    },
+    "Java版17w49b": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-21073 — 未公开漏洞。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-59509 — 未公开漏洞。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-100579 — 由活塞不响应由在放置已被移动的方块的同时被伸出的活塞破坏的方块造成的方块更新导致的复制漏洞。"
+          }
+        ]
+      ],
+      "revid": 1240289,
+      "sha256": "bd52024ad49703acd9609d3476677dbdbd4b958a8a4e5b80a95a7811ae734d48",
+      "timestamp": "2025-12-16T15:21:05Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8817w49b"
+    },
+    "Java版17w50a": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-94675 — 与巨型蘑菇有关的未公开漏洞。"
+          }
+        ]
+      ],
+      "revid": 1407782,
+      "sha256": "3a68135d911dbda2f1ce926c097e542c645beb449f1d1c5cb5535dc311bb69fb",
+      "timestamp": "2026-07-10T13:06:41Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8817w50a"
+    },
+    "Java版18w01a": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-121804 — 可以用命令方块执行`publish`命令。"
+          }
+        ]
+      ],
+      "revid": 1240293,
+      "sha256": "2abeb3beb4107abdd89313cd36731e1aa6808061d839a39603cbae65456db9f2",
+      "timestamp": "2025-12-16T15:21:09Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8818w01a"
+    },
+    "Java版18w19a": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-122684 — 向局域网的开放的世界中，玩家可以将作为服务端主机的玩家踢出或封禁。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-127274 — 启用简化调试信息后F3+C复制玩家当前坐标的功能依然有效。"
+          }
+        ]
+      ],
+      "revid": 1497793,
+      "sha256": "532153ce1b8edc05e42485cfc5c5e6a3abdbf645d4d915a55ad6de5b0e0759d1",
+      "timestamp": "2026-10-02T12:41:34Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8818w19a"
+    },
+    "Java版18w22c": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-124833 — 在活塞推动把物品展示框破坏的同一刻内破坏它可以刷物品。"
+          }
+        ]
+      ],
+      "revid": 1395574,
+      "sha256": "8284d866d1d1dbc2e31d3c314c9e2b999a9809ec6d05590b86f5bf14e09a69e5",
+      "timestamp": "2026-07-01T05:57:02Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8818w22c"
+    },
+    "Java版18w31a": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-134716 — 多人游戏中非OP玩家可以执行`kick`命令。"
+          }
+        ]
+      ],
+      "revid": 1500434,
+      "sha256": "924bf0cbfe03410cc9b012b06a512c57fb09007cc480fd9909f1dee96fa41453",
+      "timestamp": "2026-10-05T04:17:10Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8818w31a"
+    },
+    "Java版18w33a": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-136031 — 未公开的漏洞。"
+          }
+        ]
+      ],
+      "revid": 1500424,
+      "sha256": "1f3eafa5a00c6dbb3bbda0a788435e6f84075068099b9500d20a12f1811b2e9d",
+      "timestamp": "2026-10-05T04:13:26Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8818w33a"
+    },
+    "Java版18w47a": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-137819 — 潜影盒无法被染色，导致其被复制。"
+          }
+        ]
+      ],
+      "revid": 1475244,
+      "sha256": "bd16036377f2f551fa5beb47195c841bacb1625d8bff371258db0200e1105c7d",
+      "timestamp": "2026-09-12T11:01:38Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8818w47a"
+    },
+    "Java版19w13b": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-139506 — 活塞可用于复制灯笼。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-146202 — 探测铁轨的复制漏洞。"
+          }
+        ]
+      ],
+      "revid": 1277046,
+      "sha256": "ef9e4c23ebc90638ede54cf1aa911b6a891c07b8e2927768c8031ae115fab4e4",
+      "timestamp": "2026-01-28T08:12:49Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8819w13b"
+    },
+    "Java版19w35a": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-11944 — 可使用手中或发射器中的铁桶替换末地传送门。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-159190 — 可消耗物品的重复问题。"
+          }
+        ]
+      ],
+      "revid": 1516136,
+      "sha256": "88094e1fd68a96b28b601026b2bd1d75fdd1dc33c259bf8a5f73cbb2b4640dc9",
+      "timestamp": "2026-10-17T16:27:25Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8819w35a"
+    },
+    "Java版19w36a": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-140507 — 用数据重载区块会导致它回档。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-159419 — 自定义的蜂箱物品可以被用来生成任何实体，包括命令方块。"
+          }
+        ]
+      ],
+      "revid": 1482084,
+      "sha256": "3f5a0cc0d017e7e844f9b8dfb12139d21e329edb98a584544c5dd7b3c3fc8623",
+      "timestamp": "2026-09-19T07:19:06Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8819w36a"
+    },
+    "Java版19w39a": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-160387 — 含有异常命令的命令方块会使服务器崩溃。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-160915 — 渲染含%字符的JSON文本会使游戏崩溃。"
+          }
+        ]
+      ],
+      "revid": 1475236,
+      "sha256": "556aaed592ab1d57f6ffcb01fdbe30f87a0faa095f6900be089fda8efbdc9194",
+      "timestamp": "2026-09-12T10:59:57Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8819w39a"
+    },
+    "Java版19w41a": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-160865 — 某些情况下从床上醒来会导致服务器崩溃。"
+          }
+        ]
+      ],
+      "revid": 1385254,
+      "sha256": "545e3ae3598326916d3bcd45f08ce5853efc96c628185866e0f6f4de6a8d0c73",
+      "timestamp": "2026-06-21T09:51:36Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8819w41a"
+    },
+    "Java版19w45a": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-136984 — 游戏崩溃漏洞。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-164383 — 游戏崩溃漏洞。"
+          }
+        ]
+      ],
+      "revid": 1475234,
+      "sha256": "e38fbe3f53cac465a1d055939eec0d6e7dabd51421f911fadb9ab5075918f42e",
+      "timestamp": "2026-09-12T10:59:27Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8819w45a"
+    },
+    "Java版20w12a": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-161754 — 可以利用装备箱子的驴、骡和羊驼复制物品。"
+          }
+        ]
+      ],
+      "revid": 1422797,
+      "sha256": "6fc0062b999ba8e5dca8ca5a33ea1bcd498b630673c3f6470193e855bbecd287",
+      "timestamp": "2026-07-23T09:56:35Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8820w12a"
+    },
+    "Java版21w13a": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-136551 — 服务器可以绕过EULA黑名单。"
+          }
+        ]
+      ],
+      "revid": 1397638,
+      "sha256": "78f501b754bfefb98507526584f96556120840a4a733413e2baa5b173ee7b8ec",
+      "timestamp": "2026-07-03T06:22:05Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8821w13a"
+    },
+    "Java版21w14a": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-189949 — 信标可以使物品栏失去同步。"
+          },
+          {
+            "kind": "li",
+            "text": "MC-217407 — `setblock`命令无法替换打开的桶（允许在多人游戏中复制桶）。"
+          }
+        ]
+      ],
+      "revid": 1395580,
+      "sha256": "73a500cf8fcd038e52a2da4550ca8380041d3d5b46eca0aa2c7743ad57837349",
+      "timestamp": "2026-07-01T05:58:02Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8821w14a"
+    },
+    "Java版21w20a": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-225360 — 无法解析SRV记录：未知的主机名。"
+          }
+        ]
+      ],
+      "revid": 1520911,
+      "sha256": "b5f97ab4737bb78e6c7a7430013336b4a142d113e5d73ae84c4da827d7d0572a",
+      "timestamp": "2026-10-25T06:55:46Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8821w20a"
+    },
+    "Java版23w43b": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "退出“配置Realm”屏幕导致游戏崩溃。"
+          }
+        ]
+      ],
+      "revid": 1395599,
+      "sha256": "b1eaa082fb639986fc22db79eabc57e344696fcd95397423744512e4fed918f5",
+      "timestamp": "2026-07-01T06:01:15Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8823w43b"
+    },
+    "Java版23w51b": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "看到正在睡觉、游泳或死亡的玩家的名称标签时游戏会崩溃。"
+          }
+        ]
+      ],
+      "revid": 1395594,
+      "sha256": "3cbaa9a4bb065e24c39cbb748ac9c6439d5ec443ab758d0ae1e080f89d26c91a",
+      "timestamp": "2026-07-01T06:00:25Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8823w51b"
+    },
+    "Java版24w33a": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-273555 — 使用附有快速装填0的弩会使游戏崩溃。https://web.archive.org/web/20240619090548/https://bugs.mojang.com/browse/MC-273555"
+          }
+        ]
+      ],
+      "revid": 1505454,
+      "sha256": "d36a62ba1999cc284ec50d44732168d254f89d6c2b8bc8c4d7f2ac9a9621c13a",
+      "timestamp": "2026-10-08T10:51:43Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8824w33a"
+    },
+    "Java版24w39a": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "容器lock可通过手持物品custom_name泄露，并可在铁砧中复制利用。"
+          }
+        ]
+      ],
+      "revid": 1470973,
+      "sha256": "ce63f4ab33e956d5fe1b2926dc13060a6b58a5190bbf098026506e37ba921b84",
+      "timestamp": "2026-09-05T17:17:48Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8824w39a"
+    },
+    "Java版25w34b": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "一些关于Realms的漏洞。"
+          }
+        ]
+      ],
+      "revid": 1492386,
+      "sha256": "f2bac9db44463a5a6c224d0ee477f00aecf4097ac5f7f9c86da48a7e87f22d03",
+      "timestamp": "2026-09-27T19:17:33Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8825w34b"
+    },
+    "Java版26.1": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-304683 — 流浪商人不在雪原的单一生物群系世界中生成。"
+          },
+          {
+            "kind": "li",
+            "text": "在特定情况下可以复制绊线钩。"
+          }
+        ]
+      ],
+      "revid": 1535143,
+      "sha256": "137f984d4a674c1571080f65e735010750c3b27c9a37e12d71a39d2aec77ae07",
+      "timestamp": "2026-11-11T08:05:50Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8826.1"
+    },
+    "Java版26.1-pre-2": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "在特定情况下可以复制绊线钩。"
+          }
+        ]
+      ],
+      "revid": 1492423,
+      "sha256": "a2eb6b160cd9d26fae77c9c678e5ede24a1caf828c6bf2a850a59563ed188fcc",
+      "timestamp": "2026-09-27T21:36:25Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8826.1-pre-2"
+    },
+    "Java版26.1-snapshot-11": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-304683 — 流浪商人不在雪原的单一生物群系世界中生成。"
+          }
+        ]
+      ],
+      "revid": 1500064,
+      "sha256": "6871a4c0a40a3e87be62432c18d4d853cfab337e39a5c55cd5a6116e0376ff35",
+      "timestamp": "2026-10-04T17:55:11Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8826.1-snapshot-11"
+    },
+    "Java版26.1.2": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "旁观模式的玩家可以攻击其他玩家。"
+          }
+        ]
+      ],
+      "revid": 1539955,
+      "sha256": "72a76b10eb7db619fc37c55184ef440899e157a51a5fba00a411cf1fb0ea27d9",
+      "timestamp": "2026-11-18T14:18:50Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8826.1.2"
+    },
+    "Java版26.1.2-rc-1": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "旁观模式的玩家可以攻击其他玩家。"
+          }
+        ]
+      ],
+      "revid": 1539954,
+      "sha256": "1823f2edc7c0c06cc3d5a3baae929b8a5603cab168a49140316a9339d2758c92",
+      "timestamp": "2026-11-18T14:17:56Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8826.1.2-rc-1"
+    },
+    "Java版26.2": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-307517 — 信标光束会渲染在下界雾的前方。"
+          },
+          {
+            "kind": "li",
+            "text": "在特定情况下可以复制红石比较器。"
+          },
+          {
+            "kind": "li",
+            "text": "当实体数量超过实体计数器上限时，新增实体的实体ID将会与现有实体冲突，造成更新抑制及服务端崩溃。"
+          },
+          {
+            "kind": "li",
+            "text": "客户端设置信标数据的网络包没有严格检查，信标实体亦不会检查状态设置是否合法，导致设置的效果可以与正常情况不符。"
+          }
+        ]
+      ],
+      "revid": 1535142,
+      "sha256": "5c7c469dcde81755c9faa93c972ebc7b6570f8089d9d8dc6cfcbd04d7b53b88c",
+      "timestamp": "2026-11-11T08:05:27Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8826.2"
+    },
+    "Java版26.2-pre-1": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "当实体数量超过实体计数器上限时，新增实体的实体ID将会与现有实体冲突，造成更新抑制及服务端崩溃。"
+          },
+          {
+            "kind": "li",
+            "text": "客户端设置信标数据的网络包没有严格检查，信标实体亦不会检查状态设置是否合法，导致设置的效果可以与正常情况不符。"
+          }
+        ]
+      ],
+      "revid": 1520580,
+      "sha256": "17727094f3e3ae67d24289354afbb4c90c9a39964e328bdbf7a1b258119910aa",
+      "timestamp": "2026-10-24T23:59:00Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8826.2-pre-1"
+    },
+    "Java版26.2-pre-5": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-306735 — 末影龙的栖息时间不会存储到NBT中；可通过在每次攻击后重新加载的方式在一次栖息中击败末影龙。"
+          }
+        ]
+      ],
+      "revid": 1492398,
+      "sha256": "e13d56fdf5b06498e4326288621d4706cca2e531ede087c3578a2e44d5b77462",
+      "timestamp": "2026-09-27T19:45:10Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8826.2-pre-5"
+    },
+    "Java版26.2-snapshot-2": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "在特定情况下可以复制红石比较器。"
+          }
+        ]
+      ],
+      "revid": 1492427,
+      "sha256": "376bc2ad3015ace11fbf94568ccbe3567b3160fee7f56068a3a2309490c832b2",
+      "timestamp": "2026-09-27T21:40:13Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8826.2-snapshot-2"
+    },
+    "Java版26.2-snapshot-6": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-307517 — 信标光束会渲染在下界雾的前方。"
+          }
+        ]
+      ],
+      "revid": 1492414,
+      "sha256": "64a459aafa1b2439a53544968c56d1a7af494b7a0bd73807e7a464f8a7febd03",
+      "timestamp": "2026-09-27T20:49:57Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8826.2-snapshot-6"
+    },
+    "Java版26.3-pre-1": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-311372 — 末影人现在可以传送到含水方块上。"
+          }
+        ]
+      ],
+      "revid": 1522912,
+      "sha256": "14e426ff190fae1b5b87c8d25547ff55fba589be40826060afa79331ae2f8ee0",
+      "timestamp": "2026-10-27T03:22:21Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8826.3-pre-1"
+    },
+    "Java版26.3-pre-2": {
+      "private_sections": [
+        [
+          {
+            "kind": "bold",
+            "text": "未公开漏洞"
+          },
+          {
+            "kind": "li",
+            "text": "MC-310756 — 在OpenGL渲染后端的全屏模式下，鼠标光标不可见。"
+          }
+        ]
+      ],
+      "revid": 1524398,
+      "sha256": "db1245e4c1bebd1c6ee28001403afdfd89ff512b3060230e5bb394f49acbe3aa",
+      "timestamp": "2026-10-29T05:21:36Z",
+      "url": "https://zh.minecraft.wiki/w/Java%E7%89%8826.3-pre-2"
+    }
+  },
+  "schema": 1,
+  "source": "zh.minecraft.wiki"
+}

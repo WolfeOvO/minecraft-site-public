@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "edu_uwp",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.4.0",
+      "channel": "release",
+      "route": "download/edu_uwp/1-4/1-4-0/index.html",
+      "publication_sha256": "d83919fb5c9217c57727ca4b703d1c17ed6d51a5a8b89bca821523eb309ec232",
+      "offers": [
+        {
+          "source_id": "mcappx_edu",
+          "url": "https://www.mcappx.com/education-uwp/1.4/1.4.0/",
+          "count_key": "3daf78b099f5f029",
+          "presentation": {
+            "source_label": "MCAPPX · 教育版",
+            "ancestors": [
+              "MCAPPX · 教育版"
+            ],
+            "label": "1.4.0 0"
+          }
+        }
+      ]
+    }
+  ]
+}

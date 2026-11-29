@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "a1.0.13_01-1444",
+      "channel": "old",
+      "route": "download/java/legacy/a1-0-13-01-1444/index.html",
+      "publication_sha256": "44a2273831ad842342890727f17e73119771595a3435a387f29241ebedc4cc4a",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.0.13_01-1444.jar",
+          "count_key": "353633c4a38ed907",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "a1.0.13_01-1444 · 823.65 KB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

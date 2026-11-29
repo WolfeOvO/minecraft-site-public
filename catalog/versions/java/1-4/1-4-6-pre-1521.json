@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.4.6-pre-1521",
+      "channel": "snapshot",
+      "route": "download/java/1-4/1-4-6-pre-1521/index.html",
+      "publication_sha256": "3eddb8181369d577764f906f3b8eaea8f32c2356d982b3459c252ae25cf46339",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-release/1.4/pre/1.4.6-pre-1521.jar",
+          "count_key": "d4d9f6b0785018ec",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "1.4.6-pre-1521 · 4.77 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

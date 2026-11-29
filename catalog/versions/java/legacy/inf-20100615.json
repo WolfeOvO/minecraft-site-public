@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "inf-20100615",
+      "channel": "old",
+      "route": "download/java/legacy/inf-20100615/index.html",
+      "publication_sha256": "20dd20833b08104b5ca9a98563db9ce2e57833374dc1f4c0a5f5f877ef15f5ff",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-infdev/inf-20100615.jar",
+          "count_key": "d5cdb29b2ae9877d",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "inf-20100615 · 559.26 KB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

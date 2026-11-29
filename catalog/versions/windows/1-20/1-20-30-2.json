@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.20.30.2",
+      "channel": "release",
+      "route": "download/windows/1-20/1-20-30-2/index.html",
+      "publication_sha256": "258f2cf60e7dff487664e0a0c40be4463eb1af58bf6d3658d8ddbfb3b6f709da",
+      "offers": [
+        {
+          "source_id": "mcdl",
+          "url": "https://www.123pan.com/s/N6mrVv-otY23.html",
+          "count_key": "5778c7db460e7852",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "123 云盘"
+            ],
+            "label": "1.20.30 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/s/mD6Hp",
+          "count_key": "86cd0fd1279f6ddb",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "猫盘"
+            ],
+            "label": "1.20.30 0"
+          }
+        },
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/stable?v=1.20.30.02",
+          "count_key": "dc9ee93d31e4378a",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.20.30.02 0"
+          }
+        }
+      ]
+    }
+  ]
+}

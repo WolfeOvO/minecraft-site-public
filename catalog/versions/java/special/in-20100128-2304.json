@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "in-20100128-2304",
+      "channel": "old",
+      "route": "download/java/special/in-20100128-2304/index.html",
+      "publication_sha256": "5b039d6a1e044dda7727eba77140f978487ec2d61e2d675aec30ecaa3eea8a2e",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-indev/in-20100128-2304.jar",
+          "count_key": "b915b1bea943ed25",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "in-20100128-2304 · 454.35 KB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

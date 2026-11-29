@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "b1.3-1713",
+      "channel": "old",
+      "route": "download/java/legacy/b1-3-1713/index.html",
+      "publication_sha256": "1edf97ac09d966d28d1236bd901657eb68e3cd71c63b253e7273adf8af84a248",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.3/b1.3-1713.jar",
+          "count_key": "b94d157c899c9948",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "b1.3-1713 · 1.19 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

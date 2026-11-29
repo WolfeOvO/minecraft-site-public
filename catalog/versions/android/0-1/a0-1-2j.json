@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "android",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "a0.1.2j",
+      "channel": "release",
+      "route": "download/android/0-1/a0-1-2j/index.html",
+      "publication_sha256": "90b2b340867bc05e35a0612c8f064164c94771df207f567d281e5b3a3a73c27d",
+      "offers": [
+        {
+          "source_id": "iaarchive",
+          "url": "https://archive.org/download/mcpe-apk/Minecraft%20-%20Pocket%20Edition/Full/0.1.2%20%28102X%29/Minecraft%20-%20Pocket%20Edition%200.1.2j%20%281023%29.apk",
+          "count_key": "b72a52723e48ee94",
+          "presentation": {
+            "source_label": "互联网档案馆",
+            "ancestors": [
+              "互联网档案馆"
+            ],
+            "label": "a0.1.2j · 1.98 MB 0"
+          }
+        },
+        {
+          "source_id": "floatingtrees",
+          "url": "https://download.floatingtrees.stary.pc.pl/minecraft/bedrock/bedrock/google_play/1023/full.apk",
+          "count_key": "4fdc38b4d5c8ed55",
+          "presentation": {
+            "source_label": "Floating Trees",
+            "ancestors": [
+              "Floating Trees"
+            ],
+            "label": "a0.1.2j · 1.98 MB 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://0hqk5-my.sharepoint.com/:u:/g/personal/minecraftarchive_0hqk5_onmicrosoft_com/EUxca7BsmoxNsPAu7ygd2LoB3Kw8vBSQoGZt4gTN6PZDRw?download=1",
+          "count_key": "9e69a844aea617cc",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "OneDrive（minecraftarchive）"
+            ],
+            "label": "a0.1.2j 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://remycn-my.sharepoint.cn/:u:/g/personal/admin_cn_remyyyz_com/EVruy_koRbRLtoSQq7GfcZABsQQehJzm-emDCi_M5E7b_A?download=1",
+          "count_key": "5051568e4cf0cb0a",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "OneDrive 世纪互联"
+            ],
+            "label": "a0.1.2j 0"
+          }
+        }
+      ]
+    }
+  ]
+}

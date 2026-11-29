@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.14.20.1",
+      "channel": "release",
+      "route": "download/windows/1-14/1-14-20-1/index.html",
+      "publication_sha256": "ec3bc22d19c28fb53fdb33941e6a3dae85c5ab20b588dea69e4b66fb151f9e14",
+      "offers": [
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/stable?v=1.14.20.1",
+          "count_key": "1a669d6b0b66ac7e",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.14.20.1 0"
+          }
+        },
+        {
+          "source_id": "nullatom",
+          "url": "https://res.nullatom.com/Minecraft/UWP/1.14.2001.0.Appx",
+          "count_key": "7ede3c550f7b1eb6",
+          "presentation": {
+            "source_label": "NullAtom",
+            "ancestors": [
+              "NullAtom",
+              "原站页面"
+            ],
+            "label": "1.14.2001.0 · 182.69 MB 0"
+          }
+        },
+        {
+          "source_id": "nullatom",
+          "url": "https://res.nullatom.com/Minecraft/UWP/Others/1.14.2001.0.cer",
+          "count_key": "64519291f0b564f9",
+          "presentation": {
+            "source_label": "NullAtom",
+            "ancestors": [
+              "NullAtom",
+              "侧载证书"
+            ],
+            "label": "1.14.2001.0 · 1.07 KB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

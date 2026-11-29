@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.15-pre7",
+      "channel": "snapshot",
+      "route": "download/java/1-15/1-15-pre7/index.html",
+      "publication_sha256": "69974c5cb8226e4290fc3e6765cd76c61b2ed1a7e17ce5b83f2f7500044544f7",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/3d58943d119fab2404cedc465f45da09d4925f8e/client.jar",
+          "count_key": "2fa30b87deee4997",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "1.15-pre7 · 14.8 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/c1f961491a8340a1809292b7189046896deaa338/server.jar",
+          "count_key": "fb746d1be3075756",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "1.15-pre7 · 34.49 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.15-pre7/client",
+          "count_key": "08cdf3bf9373b5b2",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "1.15-pre7 · 14.8 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.15-pre7/server",
+          "count_key": "d7ddd3ab9b995fdd",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "1.15-pre7 · 34.49 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+/* Independently implemented Wiki-style portal composition; dark only.
+ * Two scoped entry documents. No download-shell or source data changes. */
+body:has([data-mc-wiki]){background:#28292a}
+body:has([data-mc-wiki]) .ore-workspace{max-width:1480px;grid-template-columns:minmax(0,1fr) 188px;gap:20px;padding-top:18px}
+body:has([data-mc-wiki]) .ore-outline-panel{background:#303132;border-color:#1c1d1e}
+.md-typeset .mc-portal[data-mc-wiki]{--portal-ground:#28292a;--portal-panel:#343536;--portal-ink:#f5f5f6;--portal-muted:#c8c9cd;--portal-line:#55565a;--portal-link:#b5bbff;--portal-focus:#fff;min-width:0;color:var(--portal-ink);font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.md-typeset .mc-portal[data-mc-wiki] a{color:var(--portal-link)}
+.md-typeset .mc-portal[data-mc-wiki] a:hover{color:#e5e7ff;text-decoration:underline;text-underline-offset:3px}
+.mc-portal[data-mc-wiki] [hidden]{display:none!important}
+.mc-portal[data-mc-wiki] :is(a,button,summary,[tabindex]):focus-visible{outline:2px solid var(--portal-focus);outline-offset:3px;position:relative;z-index:1}
+.mc-wiki-nav,.mc-wiki-families{display:flex;gap:8px;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-padding:6px;padding:5px 4px 9px;margin:0 0 6px;scrollbar-width:thin;scrollbar-color:#909299 #272829}
+.md-typeset .mc-wiki-nav a,.md-typeset .mc-wiki-families a{display:flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:42px;padding:6px 15px;border:1px solid #18191a;border-bottom:4px solid #18191a;box-shadow:inset 1px 1px #ffffff29,inset -1px -1px #0005;background:#48494b;color:#f5f5f6;font-weight:600;text-decoration:none;line-height:1.4}
+.md-typeset .mc-wiki-nav a:hover,.md-typeset .mc-wiki-families a:hover{background:#55565a;text-decoration:none;color:#fff}
+.md-typeset .mc-wiki-families a{flex:1 0 130px;font-size:16px}
+.md-typeset .mc-wiki-families a[aria-selected=true]{background:#3c8527;color:#fff;border-bottom-color:#1d4d13;box-shadow:inset 1px 1px #ffffff30,inset -1px -1px #0004}
+.md-typeset .mc-wiki-families a:active,.md-typeset .mc-wiki-nav a:active{box-shadow:inset 1px 2px #0008;border-bottom-width:2px;padding-top:8px}
+.mc-wiki-switch{min-width:0;margin:0 0 14px}
+.mc-wiki-family-panel{display:flex;align-items:center;flex-wrap:wrap;gap:7px 16px;padding:6px 10px;border:1px solid #45464a;background:#303132;min-width:0}
+.md-typeset .mc-wiki-system{display:inline-flex;align-items:center;min-height:38px;font-weight:600;line-height:1.4}
+.mc-wiki-intro{margin:8px 0 14px;min-width:0}
+.md-typeset .mc-wiki-intro .mc-portal-heading{font-size:23px;line-height:1.4;text-align:left;letter-spacing:0;margin:0 0 5px;padding:0;color:var(--portal-ink)}
+.md-typeset .mc-wiki-intro .mc-portal-lead{font-size:13px;line-height:1.7;color:var(--portal-muted);margin:0;max-width:100%}
+.mc-portal-quick{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:0 0 12px;min-width:0}
+.md-typeset .mc-portal-quick>a,.mc-portal-search{display:inline-flex;align-items:center;min-height:38px;padding:4px 0;border:0;border-bottom:1px solid #66687b;background:none;box-shadow:none;color:var(--portal-link);font:inherit;cursor:pointer}
+.mc-wiki-front{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;align-items:start;min-width:0;margin:0 0 16px}
+.mc-portal-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0;margin:0}
+.md-typeset .mc-portal-feature{margin:0;padding:0;min-width:0;border:1px solid #1b1c1d;background:var(--portal-panel);box-shadow:inset 1px 1px #ffffff18;overflow:hidden}
+.mc-portal-picture{display:block;aspect-ratio:16 / 9;background:#202122;overflow:hidden}
+.md-typeset .mc-portal-art{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16 / 9;object-fit:contain;margin:0;border:0}
+.mc-portal-feature-caption{display:grid;gap:4px;padding:10px 12px}
+.md-typeset .mc-portal-feature-title{font-size:19px;font-weight:700;line-height:1.4}
+.mc-portal-feature-note{font-size:12px;line-height:1.6;color:var(--portal-muted)}
+.mc-wiki-latest{min-width:0;padding:12px;border:1px solid #1b1c1d;background:var(--portal-panel);box-shadow:inset 1px 1px #ffffff18}
+.md-typeset .mc-portal .mc-wiki-latest h2{margin:0 0 5px;padding:0;border:0;font-size:18px;line-height:1.4;text-align:left;color:var(--portal-ink)}
+.md-typeset .mc-wiki-latest>p{font-size:12px;line-height:1.6;margin:0 0 9px;color:var(--portal-muted)}
+.md-typeset .mc-wiki-release-group .mc-wiki-release-title{display:block;font-size:14px;margin:9px 0 4px;padding:0;color:var(--portal-ink)}
+.mc-wiki-release-row{border-top:1px solid #55565a;padding:7px 0;font-size:12px;min-width:0}
+.md-typeset .mc-wiki-release-row>a{font-size:13px;font-weight:650;display:inline-flex;align-items:center;min-height:28px}
+.md-typeset .mc-wiki-release-row p{margin:0;line-height:1.7}
+.mc-wiki-release-row [data-mc-channel]{color:#fff;font-weight:600}
+.mc-wiki-shortcuts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;min-width:0;margin:0 0 20px}
+.md-typeset .mc-wiki-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:7px;min-width:0;min-height:88px;padding:10px 4px;color:var(--portal-link);border-bottom:1px solid #5a5b65;background:#303132;text-decoration:none;line-height:1.5;font-size:13px}
+.md-typeset .mc-wiki-tile:hover{background:#3c3d41}
+.mc-wiki-tile svg{width:32px;height:32px;color:#d0d3ed;flex-shrink:0}
+.md-typeset .mc-portal[data-mc-wiki] h2{font-size:19px;line-height:1.5;text-align:left;color:var(--portal-ink);margin:18px 0 10px;padding:0;border:0}
+.md-typeset .mc-portal .mc-wiki-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin:0 0 18px;min-width:0}
+.mc-wiki-column{min-width:0;display:grid;gap:14px;align-content:start}
+.md-typeset .mc-wiki-column>.mc-portal-panel{min-width:0;margin:0;padding:12px 14px 14px;border:1px solid #1b1c1d;background:var(--portal-panel);box-shadow:inset 1px 1px #ffffff18}
+.md-typeset .mc-portal-panel>h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:0;font-size:16px;line-height:1.5;color:var(--portal-ink)}
+.mc-portal-section-icon{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;flex:0 0 24px;color:#cbd0ed}
+.mc-portal-section-icon svg{width:24px;height:24px}
+.md-typeset .mc-portal-panel>p{margin:0;display:grid;gap:0;min-width:0}
+.md-typeset .mc-portal-link{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;min-width:0;min-height:44px;padding:9px 20px 10px 0;margin:0;border:0;border-top:1px solid #55565a;background:none;box-shadow:none;text-align:left;line-height:1.6;text-decoration:none;overflow-wrap:anywhere}
+.md-typeset .mc-portal-link:hover{background:none;box-shadow:none}
+.mc-portal-link .ore-entry-name{font-size:14px;font-weight:600;line-height:1.5;color:var(--portal-link)}
+.mc-portal-link .ore-entry-description{font-size:12px;line-height:1.65;color:var(--portal-muted);font-weight:400}
+.mc-portal-link .ore-entry-arrow{position:absolute;right:0;top:12px;width:14px;height:14px}
+body[data-renderer="standalone-ore"] .md-typeset .mc-portal-enter{padding:12px 24px 14px 12px;margin:0;border:2px solid #1d4d13;background:#3c8527;color:#fff;--ore-face-bg:#3c8527;--ore-face-hover:#2a641c;--ore-face-down:#1d4d13;--ore-face-ink:#fff}
+body[data-renderer="standalone-ore"] .md-typeset .mc-portal-enter :is(.ore-entry-name,.ore-entry-description){color:#fff}
+body[data-renderer="standalone-ore"] .md-typeset .mc-portal-enter .ore-entry-arrow{right:8px;top:16px}
+.mc-portal-latest{min-width:0;width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;border:1px solid #1b1c1d;background:#303132;margin:0 0 18px;scrollbar-width:thin}
+.md-typeset .mc-portal-latest table{display:table;width:100%;min-width:600px;max-width:none;margin:0;border:0;font-size:13px}
+.md-typeset .mc-portal-latest :is(th,td){padding:9px 12px;border-color:#55565a;vertical-align:middle}
+.md-typeset .mc-portal-latest th{background:#292a2c;color:#fff;white-space:nowrap}
+.md-typeset .mc-portal [data-device-panel]{margin:18px 0;background:#303132;border-color:#55565a}
+.md-typeset .mc-portal-credits{margin:20px 0 0;padding:9px 0;border:0;border-top:1px solid #55565a;background:none;box-shadow:none;font-size:12px;color:var(--portal-muted);line-height:1.7}
+.md-typeset .mc-portal-credits summary{cursor:pointer;padding:5px 0;font-size:12px;color:var(--portal-muted);font-weight:400}
+.md-typeset .mc-portal-credits p{margin:8px 0;font-size:12px}
+@media(min-width:1200px){body:has([data-mc-wiki]) .ore-outline-trigger{display:none!important}}
+@media(max-width:1199px){body:has([data-mc-wiki]) .ore-workspace{grid-template-columns:minmax(0,1fr);max-width:1160px;gap:14px;padding-top:16px}}
+@media(max-width:850px){.mc-wiki-front{grid-template-columns:minmax(0,1fr)}.mc-wiki-latest{grid-row:1}.md-typeset .mc-portal .mc-wiki-columns{grid-template-columns:repeat(2,minmax(0,1fr))}.mc-wiki-column:last-child{grid-column:1 / -1;grid-template-columns:repeat(2,minmax(0,1fr))}.mc-wiki-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.mc-wiki-front{gap:12px}.mc-portal-features{gap:8px}.mc-portal-feature-caption{padding:9px}.md-typeset .mc-portal-feature-title{font-size:16px}.mc-portal-feature-note{font-size:11px}.md-typeset .mc-wiki-families a{flex-basis:110px;padding-left:10px;padding-right:10px}.md-typeset .mc-portal .mc-wiki-columns{grid-template-columns:minmax(0,1fr)}.mc-wiki-column:last-child{grid-column:auto;grid-template-columns:minmax(0,1fr)}.mc-wiki-shortcuts{gap:8px}.md-typeset .mc-wiki-tile{min-height:80px}.md-typeset .mc-wiki-intro .mc-portal-heading{font-size:21px}}
+@media(prefers-reduced-motion:no-preference){.mc-wiki-families a,.mc-wiki-nav a{transition:background-color 100ms ease-out}}
+
+/* A portal already frames the table; the inner scroller adds no second band. */
+.mc-portal-latest > .ore-table-wrap{margin:0;border:0;padding:0}
+.mc-portal-latest table{margin:0}
+.mc-portal-latest thead th{border-top:0}
+.mc-portal-latest tbody tr:last-child td{border-bottom:0}
+
+/* Source credits are a disclosure, not a second framed or divided panel. */
+.md-typeset .mc-portal [data-device-panel]{margin-bottom:0}
+.md-typeset .mc-portal-credits{margin:12px 0 0;padding:0;border:0;background:none;box-shadow:none}

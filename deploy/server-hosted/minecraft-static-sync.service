@@ -1,0 +1,19 @@
+[Unit]
+Description=Synchronize the sealed Minecraft static publication from GitHub
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=hermes
+Group=hermes
+WorkingDirectory=/data/minecraft-server/source
+Environment=MC_SERVER_PUBLICATION=/data/minecraft-server/publication
+Environment=MC_GITHUB_TOKEN_FILE=/home/hermes/.config/gh/hosts.yml
+ExecStart=/usr/bin/python3 /data/minecraft-server/source/deploy/server-hosted/sync_publication.py --repo WolfeOvO/minecraft-site-public --ref pages-release --publication-root /data/minecraft-server/publication --token-file /home/hermes/.config/gh/hosts.yml --receipt /data/minecraft-server/receipts/last-sync.json
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/data/minecraft-server
+UMask=0077

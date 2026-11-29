@@ -1,0 +1,25 @@
+[Unit]
+Description=Read-only GitHub transport for MC direct backup
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hermes
+Group=hermes
+WorkingDirectory=/data/minecraft-backend/github-relay
+ExecStart=/usr/bin/python3 /data/minecraft-backend/github-relay/server.py
+Environment=MC_RELAY_PORT=8899
+Environment=MC_RELAY_TOKEN_FILE=/home/hermes/.config/gh/hosts.yml
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+MemoryMax=192M
+CPUQuota=50%
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

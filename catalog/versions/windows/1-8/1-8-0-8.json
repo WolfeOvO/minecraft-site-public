@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.8.0.8",
+      "channel": "beta",
+      "route": "download/windows/1-8/1-8-0-8/index.html",
+      "publication_sha256": "b9133fcc1ad38ab477d3434a5178150a5e0fefd7f4eb9d31f3c58b469a353185",
+      "offers": [
+        {
+          "source_id": "mcdwei",
+          "url": "https://www.mcappx.com/bedrock/1.8/1.8.0.8/",
+          "count_key": "a2c5eb059dd9333a",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "MCAPPX 下载页"
+            ],
+            "label": "1.8.0.8 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://1817430.share.123pan.cn/123pan/gZD9-7nqUv",
+          "count_key": "a9980377e93d4c24",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "123 盘（appx）"
+            ],
+            "label": "1.8.0.8 · 171.33 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://yun.139.com/shareweb/#/w/i/2yA8GMrkN2fam",
+          "count_key": "1755f32a2cf2e829",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "移动云盘",
+              "分享页"
+            ],
+            "label": "1.8.0.8 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yA8GMrkN2fam",
+          "count_key": "7fc4c63ad123b0f1",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "移动云盘",
+              "本站解析页"
+            ],
+            "label": "1.8.0.8 0"
+          }
+        },
+        {
+          "source_id": "mcappx",
+          "url": "https://www.mcappx.com/bedrock/1.8/1.8.0.8/",
+          "count_key": "a2c5eb059dd9333a",
+          "presentation": {
+            "source_label": "MCAPPX",
+            "ancestors": [
+              "MCAPPX"
+            ],
+            "label": "1.8.0.8 0"
+          }
+        },
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/beta?v=1.8.0.8",
+          "count_key": "022b4b9b8bd84c04",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.8.0.8 0"
+          }
+        }
+      ]
+    }
+  ]
+}

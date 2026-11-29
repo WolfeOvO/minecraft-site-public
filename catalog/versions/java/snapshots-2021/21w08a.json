@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "21w08a",
+      "channel": "snapshot",
+      "route": "download/java/snapshots-2021/21w08a/index.html",
+      "publication_sha256": "267dd7247c0e3c0099b4bcbe9d84f0c944853603f5b58f5f94b67d2be5ee4b85",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/3a008c012bd6bba29054701c7797493523660c57/client.jar",
+          "count_key": "be5b03733a4f7d03",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "21w08a · 17.77 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/d5e31633d884e190e046b8645f802541bec2a5e9/server.jar",
+          "count_key": "d5486354be5f0a21",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "21w08a · 36.79 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/21w08a/client",
+          "count_key": "a1c3a481475500e2",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "21w08a · 17.77 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/21w08a/server",
+          "count_key": "fd214902139fe358",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "21w08a · 36.79 MB 0"
+          }
+        },
+        {
+          "source_id": "fastmirror",
+          "url": "https://download.fastmirror.net/download/Vanilla/21w08a/snapshot",
+          "count_key": "6a90d66f122b46af",
+          "presentation": {
+            "source_label": "FastMirror 无极镜像",
+            "ancestors": [
+              "FastMirror 无极镜像"
+            ],
+            "label": "21w08a · 36.79 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "android",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.2.3",
+      "channel": "release",
+      "route": "download/android/1-2/1-2-3-6/index.html",
+      "publication_sha256": "80b2db99f5965bfb49bb497a35db9b608b34275be93b9689300663bcca6b2901",
+      "offers": [
+        {
+          "source_id": "mcdwei",
+          "url": "https://bbk.endyun.ltd/s/1-2-3-6v7",
+          "count_key": "b27fbc62663cd1ee",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "1.2.3.6",
+              "OneDrive"
+            ],
+            "label": "1.2.3.6（来源编号 1.2.3）· 57.98 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://www.123pan.com/s/dhm9-xER0A.html",
+          "count_key": "bb7aee623e0946a7",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "1.2.3.6",
+              "123 云盘"
+            ],
+            "label": "1.2.3.6（来源编号 1.2.3）· 57.98 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://pan.quark.cn/s/c9e1b5d8702b",
+          "count_key": "4bb92f96162cd6a1",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "1.2.3.6",
+              "夸克网盘"
+            ],
+            "label": "1.2.3.6（来源编号 1.2.3）· 57.98 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://yun.139.com/shareweb/#/w/i/2yrhRsoSLMz19",
+          "count_key": "2efe3572208f6543",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "1.2.3.6",
+              "移动云盘",
+              "分享页"
+            ],
+            "label": "1.2.3 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRsoSLMz19",
+          "count_key": "a60ef90bb8b13007",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "1.2.3.6",
+              "移动云盘",
+              "本站解析页"
+            ],
+            "label": "1.2.3 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://bbk.endyun.ltd/s/1-2-3-6v7",
+          "count_key": "b27fbc62663cd1ee",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "1.2.3",
+              "OneDrive"
+            ],
+            "label": "1.2.3 · 57.98 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://www.123pan.com/s/dhm9-xER0A.html",
+          "count_key": "bb7aee623e0946a7",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "1.2.3",
+              "123 云盘"
+            ],
+            "label": "1.2.3 · 57.98 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://pan.quark.cn/s/c9e1b5d8702b",
+          "count_key": "4bb92f96162cd6a1",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "1.2.3",
+              "夸克网盘"
+            ],
+            "label": "1.2.3 · 57.98 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://yun.139.com/shareweb/#/w/i/2yrhRsoSLMz19",
+          "count_key": "2efe3572208f6543",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "1.2.3",
+              "移动云盘",
+              "分享页"
+            ],
+            "label": "1.2.3 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRsoSLMz19",
+          "count_key": "a60ef90bb8b13007",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "1.2.3",
+              "移动云盘",
+              "本站解析页"
+            ],
+            "label": "1.2.3 0"
+          }
+        },
+        {
+          "source_id": "mcarc",
+          "url": "https://bbk.endyun.ltd/s/1-2-3-6v7",
+          "count_key": "b27fbc62663cd1ee",
+          "presentation": {
+            "source_label": "MCARC / zihao_il",
+            "ancestors": [
+              "MCARC / zihao_il",
+              "OneDrive"
+            ],
+            "label": "1.2.3.6 · 57.98 MB 0"
+          }
+        },
+        {
+          "source_id": "mcarc",
+          "url": "https://www.123pan.com/s/dhm9-xER0A.html",
+          "count_key": "bb7aee623e0946a7",
+          "presentation": {
+            "source_label": "MCARC / zihao_il",
+            "ancestors": [
+              "MCARC / zihao_il",
+              "123 云盘"
+            ],
+            "label": "1.2.3.6 · 57.98 MB 0"
+          }
+        },
+        {
+          "source_id": "mcarc",
+          "url": "https://pan.quark.cn/s/c9e1b5d8702b",
+          "count_key": "4bb92f96162cd6a1",
+          "presentation": {
+            "source_label": "MCARC / zihao_il",
+            "ancestors": [
+              "MCARC / zihao_il",
+              "夸克网盘"
+            ],
+            "label": "1.2.3.6 · 57.98 MB 0"
+          }
+        },
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/stable?v=1.2.3.6",
+          "count_key": "35b6d1670d5b975c",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.2.3.6 0"
+          }
+        },
+        {
+          "source_id": "ganquan",
+          "url": "https://www.123912.com/s/ToF9-Pr5w3",
+          "count_key": "c2861cc12f5f2b28",
+          "presentation": {
+            "source_label": "甘泉",
+            "ancestors": [
+              "甘泉"
+            ],
+            "label": "1.2.3.6 · 57.98 MB 0"
+          }
+        },
+        {
+          "source_id": "mcpelife",
+          "url": "https://dl.mcpelife.com/minecraft-pe/1-2-3/minecraft-pe-1-2-3.apk",
+          "count_key": "4de4bc8c77450048",
+          "presentation": {
+            "source_label": "MCPELIFE",
+            "ancestors": [
+              "MCPELIFE"
+            ],
+            "label": "1.2.3.6 · 57.95 MB 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://0hqk5-my.sharepoint.com/:u:/g/personal/minecraftarchive_0hqk5_onmicrosoft_com/ESSPGanmmItFn7WKxluHW9sBe8l_K0WoUUZYXgVeRNGWhA?download=1",
+          "count_key": "16ac3eee718234ed",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "ARMv7",
+              "OneDrive（minecraftarchive）"
+            ],
+            "label": "1.2.3.6 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://0hqk5-my.sharepoint.com/:u:/g/personal/minecraftarchive_0hqk5_onmicrosoft_com/EdBiHds-6wFKsuFqpg4pGT4Br9x-Bivhu5pEKuN8Q8CO2A?download=1",
+          "count_key": "020a5fa743749a13",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "ARMv7",
+              "OneDrive（minecraftarchive）"
+            ],
+            "label": "1.2.3.6 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://remycn-my.sharepoint.cn/:u:/g/personal/admin_cn_remyyyz_com/EXdblDZDSQpPjv6l5opMZmYBDatIAmfT39RYRDW1IEL_Jw?download=1",
+          "count_key": "31d8ad0b2d579422",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "ARMv7",
+              "OneDrive 世纪互联"
+            ],
+            "label": "1.2.3.6 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://remycn-my.sharepoint.cn/:u:/g/personal/admin_cn_remyyyz_com/ERcCIAig0rBOtY5smDqQR2oBgaQ5IDvwTl6VFrBt1lcLPg?download=1",
+          "count_key": "69923a8c8ae9a48f",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "ARMv7",
+              "OneDrive 世纪互联"
+            ],
+            "label": "1.2.3.6 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://0hqk5-my.sharepoint.com/:u:/g/personal/minecraftarchive_0hqk5_onmicrosoft_com/EbhvT9ucmMFBjH0OpzDr8sAB5JPr_jQt3AzJdsrMLOaxOQ?download=1",
+          "count_key": "e6c5f2c885400b7f",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "x86",
+              "OneDrive（minecraftarchive）"
+            ],
+            "label": "1.2.3.6 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://0hqk5-my.sharepoint.com/:u:/g/personal/minecraftarchive_0hqk5_onmicrosoft_com/EfWKb_lKhZRMk4S47QVGaSMBEXmy8_z2N9yvpX7OdviH2g?download=1",
+          "count_key": "82a0c8a6ae933205",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "x86",
+              "OneDrive（minecraftarchive）"
+            ],
+            "label": "1.2.3.6 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://remycn-my.sharepoint.cn/:u:/g/personal/admin_cn_remyyyz_com/ERILwlKb4XlPrnRpdfH662sBWPluByIEAUxmDYsZnI1AmA?download=1",
+          "count_key": "212ddf3bbe3a9ec8",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "x86",
+              "OneDrive 世纪互联"
+            ],
+            "label": "1.2.3.6 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://remycn-my.sharepoint.cn/:u:/g/personal/admin_cn_remyyyz_com/ESnIqN1mzXxDldIx9Fmy87gBcNDLsFqaRprZ99NFpJxAQw?download=1",
+          "count_key": "32818e3921488d5c",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "x86",
+              "OneDrive 世纪互联"
+            ],
+            "label": "1.2.3.6 0"
+          }
+        },
+        {
+          "source_id": "spectro",
+          "url": "https://stellarnetwork-my.sharepoint.com/:f:/g/personal/spectrollay_e5_ilogic_studio/EhJQYJhMAuJCux9uaR_oAOwBdDQJ0mCkUmVEUYOneO4EXA?e=zCf0Mj",
+          "count_key": "deb715d08fae9c9b",
+          "presentation": {
+            "source_label": "星月",
+            "ancestors": [
+              "星月",
+              "OneDrive"
+            ],
+            "label": "下载 0"
+          }
+        },
+        {
+          "source_id": "spectro",
+          "url": "https://pan.baidu.com/s/1-GOEg88x80sGXC54IxEYGw?pwd=iqe9",
+          "count_key": "55561908fa4499e7",
+          "presentation": {
+            "source_label": "星月",
+            "ancestors": [
+              "星月",
+              "百度网盘"
+            ],
+            "label": "下载 0"
+          }
+        },
+        {
+          "source_id": "spectro",
+          "url": "https://pan.quark.cn/s/979eab0021e3",
+          "count_key": "7e796f4568e8e565",
+          "presentation": {
+            "source_label": "星月",
+            "ancestors": [
+              "星月",
+              "夸克网盘"
+            ],
+            "label": "1.2.3 0"
+          }
+        },
+        {
+          "source_id": "spectro",
+          "url": "https://www.123684.com/s/qILA-IvVN3",
+          "count_key": "679fde7e63d26a4d",
+          "presentation": {
+            "source_label": "星月",
+            "ancestors": [
+              "星月",
+              "123 云盘"
+            ],
+            "label": "1.2.3 0"
+          }
+        },
+        {
+          "source_id": "wolfe",
+          "url": "https://pan.cdn.ad/f/jZL81ub/Minecraft-Android-1.2.3.6-stable-ARMv7.apk",
+          "count_key": "f5ad5e65ba203fd8",
+          "presentation": {
+            "source_label": "Wolfe",
+            "ancestors": [
+              "Wolfe",
+              "香港节点",
+              "ARMv7"
+            ],
+            "label": "1.2.3.6 · 58 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

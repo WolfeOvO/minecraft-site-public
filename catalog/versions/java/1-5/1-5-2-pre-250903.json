@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.5.2-pre-250903",
+      "channel": "snapshot",
+      "route": "download/java/1-5/1-5-2-pre-250903/index.html",
+      "publication_sha256": "12dff77085a0a9b5dc69d69a2b0f1fe477e84f2c7ea21e601da7124d407b20eb",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/1.5.2-pre-250903.jar",
+          "count_key": "6530fa81b6ae8e88",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "1.5.2-pre-250903 · 5.31 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

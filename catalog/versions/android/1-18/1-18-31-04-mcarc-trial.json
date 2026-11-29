@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "android",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.18.31.04 [MCARC trial]",
+      "channel": "release",
+      "route": "download/android/1-18/1-18-31-04-mcarc-trial/index.html",
+      "publication_sha256": "150f23c13e873aec5084157bef6e6aae474b548fb40ecfa6dfa1a4073c4b67f3",
+      "offers": [
+        {
+          "source_id": "mcarc_static",
+          "url": "https://0hqk5-my.sharepoint.com/:u:/g/personal/minecraftarchive_0hqk5_onmicrosoft_com/EW1z6IKm_mpPpaNG2wlsZvsBa3xLHmAmprwp_3aLB_mXhw?download=1",
+          "count_key": "8f3a4124b5b8009d",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "ARMv8"
+            ],
+            "label": "1.18.31.04 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://0hqk5-my.sharepoint.com/:u:/g/personal/minecraftarchive_0hqk5_onmicrosoft_com/ESfkJzbaSqxJrYaJielv0S0B-Mivmqh40YVHxhEFcb5jUQ?download=1",
+          "count_key": "fe0848f68c832d32",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "ARMv7"
+            ],
+            "label": "1.18.31.04 0"
+          }
+        }
+      ]
+    }
+  ]
+}

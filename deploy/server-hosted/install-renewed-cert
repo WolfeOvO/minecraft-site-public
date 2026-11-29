@@ -1,0 +1,18 @@
+#!/bin/bash
+set -euo pipefail
+[ "$(hostname)" = ser263687748747 ]
+kind=${1:?main or backup required}
+case "$kind" in main|backup) ;; *) exit 2 ;; esac
+base=/data/minecraft-server/nginx/ssl
+stage=$(mktemp -d /data/minecraft-server/tmp/tls.XXXXXXXX)
+trap 'rm -rf -- "$stage"' EXIT HUP INT TERM
+chmod 700 "$stage"
+tar -C "$stage" -xf -
+openssl x509 -in "$stage/fullchain.pem" -noout -checkend 86400 >/dev/null
+cert_pub=$(openssl x509 -in "$stage/fullchain.pem" -pubkey -noout | openssl pkey -pubin -outform DER | sha256sum)
+key_pub=$(openssl pkey -in "$stage/privkey.pem" -pubout -outform DER | sha256sum)
+[ "$cert_pub" = "$key_pub" ]
+install -m 644 "$stage/fullchain.pem" "$base/$kind/fullchain.pem"
+install -m 600 "$stage/privkey.pem" "$base/$kind/privkey.pem"
+nginx -t
+systemctl reload nginx

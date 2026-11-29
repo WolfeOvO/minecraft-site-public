@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "17w46a",
+      "channel": "snapshot",
+      "route": "download/java/snapshots-2017/17w46a/index.html",
+      "publication_sha256": "680dc2f83a99d8e5ab0b8c2cc5c22dad8390a1b3f78a207fe49dadcec6ee38f8",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/fd90b150fb461573b121a7e6b6de657ba382f14d/client.jar",
+          "count_key": "a482b0f1073c7507",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "17w46a · 10.03 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/9127416e2341eb8fb7b63636c3ae39efefb2843b/server.jar",
+          "count_key": "848c097e5ee2ac64",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "17w46a · 29.01 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/17w46a/client",
+          "count_key": "1b262bf57dd54202",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "17w46a · 10.03 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/17w46a/server",
+          "count_key": "fb6f40dd005d2972",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "17w46a · 29.01 MB 0"
+          }
+        },
+        {
+          "source_id": "fastmirror",
+          "url": "https://download.fastmirror.net/download/Vanilla/17w46a/snapshot",
+          "count_key": "c720b7dbd8202f3b",
+          "presentation": {
+            "source_label": "FastMirror 无极镜像",
+            "ancestors": [
+              "FastMirror 无极镜像"
+            ],
+            "label": "17w46a · 29.01 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

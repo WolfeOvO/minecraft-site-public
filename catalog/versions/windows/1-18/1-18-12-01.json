@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.18.12.01",
+      "channel": "release",
+      "route": "download/windows/1-18/1-18-12-01/index.html",
+      "publication_sha256": "049a15d7dcd751b3d78a1a5f7bb85ca0e5e4b4f1e4fff83f9b6dcea92c5b3392",
+      "offers": [
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/s/j59cJ",
+          "count_key": "b16b7ceecb4d677b",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "x64"
+            ],
+            "label": "1.18.12 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/s/j59cJ",
+          "count_key": "b16b7ceecb4d677b",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "x86"
+            ],
+            "label": "1.18.12 0"
+          }
+        },
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/stable?v=1.18.12.01",
+          "count_key": "16ec6fcd7b190872",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.18.12.01 0"
+          }
+        },
+        {
+          "source_id": "ganquan",
+          "url": "https://www.123912.com/s/ToF9-oO5w3",
+          "count_key": "806a2d80fb9e9d16",
+          "presentation": {
+            "source_label": "甘泉",
+            "ancestors": [
+              "甘泉"
+            ],
+            "label": "1.18.12.01 · 688.46 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

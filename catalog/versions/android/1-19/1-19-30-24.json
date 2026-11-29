@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "android",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.19.30.24",
+      "channel": "preview",
+      "route": "download/android/1-19/1-19-30-24/index.html",
+      "publication_sha256": "21147feb756919d1cf1f5beb25c85a18b1d61bc6e718a83dc8a9a6ef6e7e4162",
+      "offers": [
+        {
+          "source_id": "mcpelife",
+          "url": "https://dl.mcpelife.com/minecraft-pe/1-19-30-23/minecraft-1-19-30-23-xbox-servers-compressed.apk",
+          "count_key": "b9c1f518f1924cee",
+          "presentation": {
+            "source_label": "MCPELIFE",
+            "ancestors": [
+              "MCPELIFE"
+            ],
+            "label": "1.19.30.24 0"
+          }
+        },
+        {
+          "source_id": "mcpelife",
+          "url": "https://dl.mcpelife.com/minecraft-pe/1-19-30-23/minecraft-1-19-30-23-xbox-servers-skins.apk",
+          "count_key": "7c1ca3632a116157",
+          "presentation": {
+            "source_label": "MCPELIFE",
+            "ancestors": [
+              "MCPELIFE"
+            ],
+            "label": "1.19.30.24 0"
+          }
+        },
+        {
+          "source_id": "mcpelife",
+          "url": "https://dl.mcpelife.com/minecraft-pe/1-19-30-23/minecraft-1-19-30-23-xbox-servers.apk",
+          "count_key": "7e01331d8bada16d",
+          "presentation": {
+            "source_label": "MCPELIFE",
+            "ancestors": [
+              "MCPELIFE"
+            ],
+            "label": "1.19.30.24 0"
+          }
+        }
+      ]
+    }
+  ]
+}

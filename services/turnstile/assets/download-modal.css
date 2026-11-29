@@ -1,0 +1,40 @@
+html.ts-download-modal-open,html.ts-download-modal-open body{overflow:hidden!important;overscroll-behavior:none!important}
+html.ts-download-modal-open{scrollbar-gutter:stable}
+#wolfe-download-dialog{color-scheme:light;--ts-dl-bg:#fff;--ts-dl-ink:#172b45;--ts-dl-muted:#53677f;--ts-dl-line:#dbe4ef;--ts-dl-accent:#2d5de0;--ts-dl-on-accent:#fff;box-sizing:border-box;width:min(400px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 40px);overflow:auto;margin:auto;padding:0;border:1px solid var(--ts-dl-line);border-radius:18px;background:var(--ts-dl-bg);color:var(--ts-dl-ink);font:14px/1.7 "Alibaba Sans","Alibaba Sans TC","Alibaba Sans HK","Alibaba PuHuiTi 3",system-ui,sans-serif;box-shadow:0 24px 80px #0b1f4240;overscroll-behavior:contain}
+#wolfe-download-dialog *{box-sizing:border-box}
+#wolfe-download-dialog::backdrop{background:#0b172a80;animation:tsDlBackdropEnter .18s ease-out both}
+#wolfe-download-dialog[open][data-phase="enter"]{animation:tsDlEnter .18s ease-out both}
+#wolfe-download-dialog[open][data-phase="closing"]{animation:tsDlExit .16s ease-in both;pointer-events:none}
+#wolfe-download-dialog[data-phase="closing"]::backdrop{animation:tsDlBackdropExit .16s ease-in both}
+.ts-dl-body{padding:22px}
+.ts-dl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.ts-dl-brand{font-size:13px;font-weight:650;color:var(--ts-dl-muted)}
+#wolfe-download-dialog .ts-dl-close{display:grid;place-items:center;width:32px;height:32px;flex:none;padding:0;border:1px solid var(--ts-dl-line);border-radius:8px;color:var(--ts-dl-ink);background:transparent;font-family:inherit;font-size:22px;line-height:1;cursor:pointer}
+#wolfe-download-dialog h2{font-family:inherit;font-size:22px;font-weight:700;line-height:1.35;margin:0 0 9px;letter-spacing:-.03em}
+.ts-dl-description{margin:0;color:var(--ts-dl-muted);font-size:14px}
+.ts-dl-file{margin:15px 0 16px;padding:9px 11px;border:1px solid var(--ts-dl-line);border-radius:9px;font-size:12px;color:var(--ts-dl-muted);overflow-wrap:anywhere;max-height:80px;overflow:auto}
+.ts-dl-widget{min-width:0;min-height:65px;width:100%;margin:0 0 14px}
+#wolfe-download-dialog .ts-dl-fallback{display:block;width:100%;min-height:52px;padding:12px 16px;border:1px solid var(--ts-dl-line);border-radius:10px;background:var(--ts-dl-bg);color:var(--ts-dl-ink);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.ts-dl-status{display:flex;align-items:flex-start;gap:9px;min-height:44px;font-size:13px}
+.ts-dl-ring{width:16px;height:16px;border:2px solid var(--ts-dl-line);border-top-color:var(--ts-dl-accent);border-radius:50%;flex:none;margin-top:3px;animation:tsDlSpin .9s linear infinite}
+#wolfe-download-dialog[data-state="error"] .ts-dl-ring{animation:none;border-color:#ac3d37}
+#wolfe-download-dialog[data-state="success"] .ts-dl-ring{animation:none;border-color:#167047}
+.ts-dl-actions{display:flex;flex-wrap:wrap;gap:10px}
+.ts-dl-actions:has(.ts-dl-action:not([hidden])){margin-top:10px}
+#wolfe-download-dialog .ts-dl-action{min-height:36px;padding:7px 13px;border:1px solid var(--ts-dl-line);border-radius:9px;background:var(--ts-dl-bg);color:var(--ts-dl-ink);font-family:inherit;font-size:14px;font-weight:600;line-height:1.5;cursor:pointer}
+#wolfe-download-dialog .ts-dl-primary{background:var(--ts-dl-accent);border-color:var(--ts-dl-accent);color:var(--ts-dl-on-accent)}
+#wolfe-download-dialog [hidden]{display:none!important}
+#wolfe-download-dialog :focus-visible{outline:3px solid var(--ts-dl-accent);outline-offset:3px}
+.ts-dl-note{margin:16px 0 0;padding-top:13px;border-top:1px solid var(--ts-dl-line);font-size:12px;color:var(--ts-dl-muted)}
+@keyframes tsDlSpin{to{transform:rotate(360deg)}}
+@keyframes tsDlEnter{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes tsDlExit{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(6px) scale(.985)}}
+@keyframes tsDlBackdropEnter{from{opacity:0}to{opacity:1}}
+@keyframes tsDlBackdropExit{from{opacity:1}to{opacity:0}}
+/* OS preference is a fallback only; explicit site themes always win. */
+@media(prefers-color-scheme:dark){html:not([data-ore-theme]):not([data-md-color-scheme]):not([data-theme]) body:not([data-md-color-scheme]):not([data-theme]) #wolfe-download-dialog{color-scheme:dark;--ts-dl-bg:#17222f;--ts-dl-ink:#ecf2fa;--ts-dl-muted:#b0bfd1;--ts-dl-line:#304152;--ts-dl-accent:#94b4ff;--ts-dl-on-accent:#14223c}}
+html[data-ore-theme="dark"] #wolfe-download-dialog,html[data-md-color-scheme="slate"] #wolfe-download-dialog,body[data-md-color-scheme="slate"] #wolfe-download-dialog,html[data-theme="dark"] #wolfe-download-dialog,body[data-theme="dark"] #wolfe-download-dialog{color-scheme:dark;--ts-dl-bg:#17222f;--ts-dl-ink:#ecf2fa;--ts-dl-muted:#b0bfd1;--ts-dl-line:#304152;--ts-dl-accent:#94b4ff;--ts-dl-on-accent:#14223c}
+@media(pointer:coarse){#wolfe-download-dialog .ts-dl-close{width:44px;height:44px}#wolfe-download-dialog .ts-dl-action{min-height:44px}}
+@media(max-width:420px){.ts-dl-body{padding:20px 18px}#wolfe-download-dialog{width:calc(100vw - 20px);border-radius:16px}#wolfe-download-dialog h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){#wolfe-download-dialog[open],#wolfe-download-dialog::backdrop,.ts-dl-ring{animation:none!important}}
+#wolfe-download-dialog[data-state="interactive"] .ts-dl-ring{animation:none}

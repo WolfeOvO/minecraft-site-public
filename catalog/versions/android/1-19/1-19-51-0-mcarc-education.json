@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "android",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.19.51.0 [MCARC education]",
+      "channel": "beta",
+      "route": "download/android/1-19/1-19-51-0-mcarc-education/index.html",
+      "publication_sha256": "de759c9ac393461728929d830a110018fea8a8309c1b4038011d1bf66d936025",
+      "offers": [
+        {
+          "source_id": "mcarc_static",
+          "url": "https://0hqk5-my.sharepoint.com/:u:/g/personal/minecraftarchive_0hqk5_onmicrosoft_com/EeBZCJaDh5hKs4V_nsiURqIBoxR473KJttCVY6aYJo6HAg?download=1",
+          "count_key": "5e8633038b6b8e7d",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "ARMv8",
+              "OneDrive（minecraftarchive）"
+            ],
+            "label": "1.19.51.0 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://mcarc.projectxero.top/Minecraft-Education_1.19.51.0_armv8_971905100.apk",
+          "count_key": "c17e51018291c452",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "ARMv8",
+              "ProjectXero 阿里源"
+            ],
+            "label": "beta 1.19.51.0 · 307.25 MB 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://0hqk5-my.sharepoint.com/:u:/g/personal/minecraftarchive_0hqk5_onmicrosoft_com/EXXFRPk2MjtCphDuz_zY6S8BaSco7OoTCnb0sSfuO7fhwQ?download=1",
+          "count_key": "ebab9d993aec75e1",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "ARMv7"
+            ],
+            "label": "1.19.51.0 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://0hqk5-my.sharepoint.com/:u:/g/personal/minecraftarchive_0hqk5_onmicrosoft_com/ESMpJMTfRSVCvuSnYQehl9oBm0e9Zuajz15-BrV2x37mxA?download=1",
+          "count_key": "479728377ab82273",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "x86"
+            ],
+            "label": "1.19.51.0 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://0hqk5-my.sharepoint.com/:u:/g/personal/minecraftarchive_0hqk5_onmicrosoft_com/EbHYHG8xSqtFpVdNe9M-dh0Bjs6FG38pLqclFRQt749KgQ?download=1",
+          "count_key": "182bcb0945f18aee",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "x86_64"
+            ],
+            "label": "1.19.51.0 0"
+          }
+        }
+      ]
+    }
+  ]
+}

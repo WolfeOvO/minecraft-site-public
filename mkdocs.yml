@@ -1,0 +1,140 @@
+site_name: 游戏版本库
+site_url: https://docs.wolfeovo.top/gamelib/
+site_description: Minecraft（Java/基岩）与星露谷物语全版本下载索引：按平台、大版本与版本号汇集多个公开下载源。
+site_author: 游戏版本库
+# 页脚署名（2026-10-30 用户要求）：原来是「本站只索引公开下载源…」+ Made with Material for MkDocs
+copyright: 致游戏爱好者。<br>维护：<a href="https://wolfeovo.top" target="_blank" rel="noopener">Wolfe</a>
+
+# 去掉页脚 "Made with Material for MkDocs"（2026-10-30 与署名一起改）
+extra:
+  generator: false
+
+# 只保留 nav 注入这一个 hook（核心列表来自 data/server.json，必须构建期改 config.nav）。
+# 脚本注入与资源哈希仍在 scripts/postbuild.py（Zensical 也不支持 hooks）。
+hooks:
+  - hooks/server_nav.py
+  # 平台页 → 大版本子页面（用户要求侧边栏能逐级展开，见该文件头注释）。
+  - hooks/download_nav.py
+
+theme:
+  name: material
+  # Zensical 用 classic 变体保持 Material 外观；MkDocs 会把它当未知主题选项忽略。
+  variant: classic
+  language: zh
+  # 不加载 Google Fonts：中文字形由舰队字体（fleet-font.inc 注入的思源黑体）负责，
+  # 这个第三方 CSS 在国内经常连不上，且是渲染阻塞资源（用户 2026-10-28 反馈加载慢）。
+  font: false
+  logo: img/favicon.svg
+  favicon: img/favicon.svg
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: 切换到深色模式
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: 切换到浅色模式
+  features:
+    - navigation.tabs
+    - navigation.top
+    - navigation.tracking
+    # 平台页作为栏目索引（栏目标题即平台页链接），下面是大版本子页面
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+  - tags
+
+# CF 按文件名缓存未哈希的资源（CSS 7 天 / JS 4 小时），改样式或脚本时必须换文件名再改这里。
+extra_css:
+  - stylesheets/theme.v3.css
+  - stylesheets/wiki-artwork.css
+
+# 自定义脚本注入与资源哈希已移出 hooks（Zensical 不支持 hooks）：
+# 现在由 scripts/postbuild.py 在构建之后对 site/ 做后处理，mkdocs / zensical 通用。
+# 2026-10-28 做过等价验收：同页产物与旧 hook 版本逐字节一致。
+
+nav:
+  - 首页: index.md
+  # 用前必读是下载前的硬性前提，放在首页之后的第一位（原挂在「关于」下面，藏在最底部）。
+  - 用前必读: preread.md
+  - Minecraft:
+      - 专题: minecraft/index.md
+      - 服务端核心: server/index.md
+      - Java 版:
+          - minecraft/java/index.md
+      - 基岩版 · Android:
+          - minecraft/android/index.md
+      - 基岩版 · iOS:
+          - minecraft/ios/index.md
+      - 基岩版 · Windows:
+          - minecraft/windows/index.md
+      - 教育版 · UWP:
+          - minecraft/edu-uwp/index.md
+      - 教育版 · Win32:
+          - minecraft/edu-win32/index.md
+      - 下载与启动器大全: minecraft/launchers/index.md
+      - FCL 历史版本下载: minecraft/launchers/fcl/index.md
+      - 模组加载器:
+          - 总览: resources/index.md
+          - Fabric: resources/fabric/index.md
+          - Quilt: resources/quilt/index.md
+          - Forge: resources/forge/index.md
+          - NeoForge: resources/neoforge/index.md
+          - OptiFine: resources/optifine.md
+          - LiteLoader: resources/liteloader.md
+          - Iris: resources/iris.md
+      # 上游各下载源自己的帮助/文档（按来源分页，见 docs/minecraft/help/index.md）
+      - 星月 Minecraft 版本库 · 自部署: /gamelib/minecraft/spectrollay/
+      - zihao_il 版本库 · 自部署: /gamelib/minecraft/bbk/
+      - 使用帮助:
+          - 总览: minecraft/help/index.md
+          - MCDownload · 元数据与工具: minecraft/help/mcdownload.md
+          - MCAPPX · 帮助中心: minecraft/help/mcappx.md
+          - MCARC / zihao_il · 文档站: minecraft/help/mcarc.md
+          - MCARC 旧版归档 · 使用说明: minecraft/help/mcarc-archive.md
+  - 星露谷物语:
+      - 专题: stardew/index.md
+      - Android:
+          - stardew/android/index.md
+      - 版本记录: stardew/history/index.md
+  - 泰拉瑞亚:
+      - 下载: terraria/index.md
+      - 版本记录: terraria/history/index.md
+  - 铁锈战争:
+      - 下载: rustedwarfare/index.md
+      - 版本记录: rustedwarfare/history/index.md
+  - 关于:
+      - 关于本站: about.md
+      - 更新日志: changelog.md
+
+not_in_nav: |
+  /minecraft/launchers/fcl/*.md
+  /download/**
+  /resources/forge/*.md
+  /resources/neoforge/*.md

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "release": "public-state-45377765425",
+  "source_state": {
+    "asset": "source-state.tar.gz",
+    "sha256": "287df971803a933f1c9d586b78517d43351e93194cc17b59705605e8ba6764a3",
+    "bytes": 241006939
+  },
+  "published_compatibility": {
+    "asset": "live.tar.gz",
+    "sha256": "db781b264a2ce611b7255d1cf6e672d8e830cff911595f41eec8d77076a44fca",
+    "bytes": 405106145,
+    "purpose": "Historical identity/route preservation; not a server dependency or substitute for generation."
+  },
+  "redaction_policy": "cloud/public_state.py",
+  "scope": "Public metadata only; no game binaries, production databases, account/session credentials or private logs. The public repository uses the same audited input as catalog/migration-lock.json instead of importing the older private release history."
+}

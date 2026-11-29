@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.0",
+      "channel": "release",
+      "route": "download/java/1-0/1-0/index.html",
+      "publication_sha256": "66b609e554e3b972d60e1efb9f2cf0730012253039c75e43e436ffd90c816071",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://launcher.mojang.com/v1/objects/b679fea27f2284836202e9365e13a82552092e5d/client.jar",
+          "count_key": "a98c40794f2cccc2",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方"
+            ],
+            "label": "1.0 · 2.25 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.0/client",
+          "count_key": "2959873f71db4a26",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像"
+            ],
+            "label": "1.0 · 2.25 MB 0"
+          }
+        },
+        {
+          "source_id": "github_java_archive",
+          "url": "https://github.com/MagicDippyEgg/Minecraft-Version-Archive/releases/download/1.0/client.jar",
+          "count_key": "8979116d1c988719",
+          "presentation": {
+            "source_label": "GitHub Java 保存镜像",
+            "ancestors": [
+              "GitHub Java 保存镜像"
+            ],
+            "label": "1.0 · 2.25 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

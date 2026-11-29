@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "11w47a",
+      "channel": "snapshot",
+      "route": "download/java/snapshots-2011/11w47a/index.html",
+      "publication_sha256": "aa9f17da44930f26cb1304813218863fb6d2b4201a1bd6131613003ac8fca2b6",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-release/1.1/pre/11w47a.jar",
+          "count_key": "07c63d977157168b",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "11w47a · 2.14 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

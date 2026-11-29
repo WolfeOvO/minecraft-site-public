@@ -1,0 +1,104 @@
+name: Revalidate exact catalog candidate without regeneration
+on:
+  push:
+    branches: [verify/json-candidate-*]
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: Exact completed source-only migration run
+        required: true
+        default: '45355549973'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: json-catalog-verification
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_RUN: ${{ inputs.source_run || '45355549973' }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r cloud/requirements.txt
+      - name: Refreshed and restored producer identities remain distinct
+        run: python -m unittest discover -s tests -p test_embedded_publication_identity.py -v
+      - name: Verify immutable producer tree and input identity
+        run: |
+          python - <<'PY'
+          import json,os,re,subprocess
+          from pathlib import Path
+          from cloud.producer_inputs import describe,verify_generation_reuse
+          rid=os.environ['SOURCE_RUN'];repo=os.environ['GITHUB_REPOSITORY']
+          if not rid.isdigit():raise ValueError('Exact run ID required')
+          producer=json.loads(subprocess.check_output(['gh','api','repos/'+repo+'/actions/runs/'+rid],text=True))
+          if (producer['status']!='completed' or producer['path']!='.github/workflows/migrate-catalog.yml'
+              or producer['head_repository']['full_name']!=repo):raise ValueError('Untrusted producer')
+          commit=producer['head_sha']
+          lock=json.loads(subprocess.check_output(['git','show',commit+':catalog/migration-lock.json'],text=True))
+          receipt=describe(Path.cwd(),commit,source_state_sha256=lock['source_state_sha256'])
+          proof=verify_generation_reuse(Path.cwd(),commit,os.environ['GITHUB_SHA'],receipt)
+          Path('input-reuse.json').write_text(json.dumps(proof,sort_keys=True,indent=2))
+          Path('producer-inputs.json').write_text(json.dumps(receipt,sort_keys=True,indent=2))
+          Path('producer.json').write_text(json.dumps(producer,sort_keys=True,indent=2))
+          print('EXACT_GENERATION_INPUT_EQUIVALENCE',proof['generation_input_identity_sha256'])
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.SOURCE_RUN }}
+          name: catalog-migration-${{ env.SOURCE_RUN }}
+          path: previous-artifact
+      - name: Restore only the exact unpublished source-only candidate
+        run: |
+          python - <<'PY'
+          import json,shutil,hashlib
+          from pathlib import Path
+          from cloud.runtime import unpack
+          from cloud.seal_catalog import file_map
+          from minecraft.catalog.compile import digest
+          from minecraft.catalog.store import CatalogStore
+          artifact=Path('previous-artifact');build=Path('build');build.mkdir()
+          unpack(artifact/'catalog-migration.tar.gz',build/'catalog-migration')
+          expected=json.loads((artifact/'migration-files.json').read_text())
+          if file_map(build/'catalog-migration')!=expected:raise ValueError('Catalog archive digest map differs')
+          unpack(artifact/'generated-candidate.tar.gz',build/'full/projected')
+          revision=CatalogStore(build/'catalog-migration/canonical').revision
+          compiled=json.loads((artifact/'catalog-migration/catalog-compile.json').read_text())
+          repro=json.loads((artifact/'reproducibility.json').read_text())
+          maps={s:file_map(build/'full/projected'/s)for s in ('mc','game','svdl')}
+          if (compiled.get('success')is not True or compiled['revision']!=revision
+              or repro.get('success')is not True or repro['revision']!=revision
+              or repro['sites_sha256']!=digest(maps)):raise ValueError('Exact clean double-build proof required')
+          shutil.copyfile(artifact/'reproducibility.json',build/'reproducibility.json')
+          for name in ('input-reuse.json','producer-inputs.json','producer.json'):shutil.copyfile(name,build/name)
+          print('IMMUTABLE_CANDIDATE_RESTORED',revision,digest(maps))
+          PY
+      - name: Stronger read-only source, ancestry, content and compatibility checks
+        run: python cloud/audit_catalog.py --catalog build/catalog-migration/canonical
+      - name: Replay all 3718 sealed editorial pages including the five repairs
+        run: python cloud/replay_editorial.py --catalog build/catalog-migration/canonical --expected-pages 3718 --output build/editorial-replay.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-candidate-revalidation-${{ github.run_id }}
+          path: |
+            build/*audit.json
+            build/catalog-validation.json
+            build/editorial-replay.json
+            build/reproducibility.json
+            build/input-reuse.json
+            build/producer-inputs.json
+            build/producer.json
+          if-no-files-found: warn
+          retention-days: 7

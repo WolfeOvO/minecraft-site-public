@@ -1,0 +1,1274 @@
+{
+  "schema_version": 1,
+  "kind": "tracked-embedded-inputs",
+  "provenance": "Code is the existing tracked component source/distribution. Upstream and local patch identity comes from the prior component receipts; no first-party publication HTML is a build input.",
+  "components": {
+    "spectrollay": {
+      "repository": "Spectrollay/minecraft_repository",
+      "commit": "b253189fcffbbbed21157786a6b364558c24250b",
+      "patch_sha256": "70707a8c8e6e553ca2de441db5df8e91b28da3fb90bcc6cbd8dcc54589eb45d4",
+      "files": {
+        ".deployed_patch_sha256": {
+          "bytes": 65,
+          "sha256": "57f6d2f8c9bf120266987f4b1e250c700ac0b63c0462e8bd82c2f9f9611fc5aa"
+        },
+        ".deployed_rev": {
+          "bytes": 41,
+          "sha256": "97e3380fabc000e6290fdf2107d6ca4587d6b13dcc2f5f720cf66aa5a851e622"
+        },
+        ".github/ISSUE_TEMPLATE/bug_report.yaml": {
+          "bytes": 444,
+          "sha256": "ea743ca15a7c7b0bf78e33db5b28a587943e7e87c48e4ccc46d687481aba5619"
+        },
+        ".github/ISSUE_TEMPLATE/config.yml": {
+          "bytes": 959,
+          "sha256": "af7b1a5b5ee2857c1cc98f7da4835c271f00cfa592dceffa0e25e12b79e584f4"
+        },
+        ".github/ISSUE_TEMPLATE/feature_request.yaml": {
+          "bytes": 2113,
+          "sha256": "7d4b7bae148d7e8d163384a00ca2a589bb47d95f2112bd294a217b7d3a2acf72"
+        },
+        ".github/ISSUE_TEMPLATE/suggestion_form.yaml": {
+          "bytes": 427,
+          "sha256": "0b2ef8e5e31187e24b95dc600d19f8848ed05d404c72d731170105743181227d"
+        },
+        ".gitignore": {
+          "bytes": 68,
+          "sha256": "2a1c814eeae4271a6149912171b4d9c088b4d8d4beefc0ab1105d5622b6ff8c4"
+        },
+        "404.html": {
+          "bytes": 6840,
+          "sha256": "c0adc33eee69963ea857afa2b5b6597f159e0b72419b2361fa8b4764ea4bfa7a"
+        },
+        "Feed/main.xml": {
+          "bytes": 1028,
+          "sha256": "d9cddeea8643e82e0f65ecfa59737f7764bf93cf71d826ef48a4e54d1ad80f1c"
+        },
+        "Feed/update.xml": {
+          "bytes": 6958,
+          "sha256": "4ee220891346e55ebe755e18ae899b46ab93c4649e5175269efdb1adf7cf48b8"
+        },
+        "LICENSE": {
+          "bytes": 1068,
+          "sha256": "89ede5b5c6645fc36ed348679b9e2807fc55f7d1a7d1cb4a4d21603053ba632e"
+        },
+        "README-en_US.md": {
+          "bytes": 4555,
+          "sha256": "49c3e6b265dd30501fbdc2404cb211be43d4a76dae35360cbee4b2ca5b4388ed"
+        },
+        "README.md": {
+          "bytes": 3674,
+          "sha256": "666b95310122c839a00a808d5ead980d568df52c442fec8052fa99cc1c573b68"
+        },
+        "Template/index.html": {
+          "bytes": 4639,
+          "sha256": "160c53a279f8f2b2737fb868fbe24ddf1ed0ececa20b03c406785aa9e0d3a894"
+        },
+        "Verification/.pl/fuck_csdn.txt": {
+          "bytes": 9,
+          "sha256": "92a054e84d6e2e13d14cfb9b7ac898f70bea1637bc3aaeb075cd7344b3ecd0d4"
+        },
+        "Verification/file-hashes.json": {
+          "bytes": 19005,
+          "sha256": "aec9d6aa94a01d12d311badd602858eee9f1835c5dbce34d2be16d1659146cb6"
+        },
+        "Verification/generate-hashes.js": {
+          "bytes": 3513,
+          "sha256": "81b203fcdab323d5c21901b332e8a513206278a260ce760fedbada73ed48530f"
+        },
+        "Verification/project-hash.json": {
+          "bytes": 55,
+          "sha256": "17b027ceb5acd5d47ad0020c82a63a73d081dafdf74c3b9a14e5306f2d1a7865"
+        },
+        "about/contact.html": {
+          "bytes": 11947,
+          "sha256": "6015547e86486c477130b5a0cabb76f979401b88ee206294a63520086592b2cd"
+        },
+        "about/donate.html": {
+          "bytes": 20835,
+          "sha256": "56f59961d1b73aba5421fd4c62d7631a6feff290dd98d56226ae38d09eaec5dc"
+        },
+        "about/support.html": {
+          "bytes": 8905,
+          "sha256": "5239c31cfb5d90cf3764ee58dc33a9d2bf03661428bec475305b36d92511a56b"
+        },
+        "advanced/debug.html": {
+          "bytes": 10201,
+          "sha256": "70ef8c1576fc8ed0e17756f5a6218f17bcf106e663e90e8fd2062e3e88b508ef"
+        },
+        "advanced/settings.html": {
+          "bytes": 28078,
+          "sha256": "7e6014adb7790820738c12f24bc5e1c201a05101164056b147304ed479aa5581"
+        },
+        "advanced/status.html": {
+          "bytes": 4651,
+          "sha256": "604f978a89d37aa5929db4eb6f839a790622624afb369e0b3b518ec5caadc5e2"
+        },
+        "default/coming_soon.html": {
+          "bytes": 5917,
+          "sha256": "35729b0afca109e918d1f390de93e706cac75467929a68039318e16092b86d7c"
+        },
+        "default/error_default.html": {
+          "bytes": 5371,
+          "sha256": "e4eb5c15e024c37528611073507365caa5cdb55dd93a1d5baa7dd0b2886c0c8a"
+        },
+        "default/error_no-access.html": {
+          "bytes": 5677,
+          "sha256": "f56189bc31e60d349fa2beda6b8a96fa9f2758b2781fd20989c13d8a0cf1b609"
+        },
+        "default/error_not-found.html": {
+          "bytes": 5897,
+          "sha256": "9926dd413907d6d23f432da7a799a38abe2d65a1c2e3f05060521597b9b400af"
+        },
+        "default/under_maintenance.html": {
+          "bytes": 6108,
+          "sha256": "39c6f405297402b65875f3e47fb9b1581b248a3245370409b2f8735edf8869c3"
+        },
+        "download/bedrock/index.html": {
+          "bytes": 12280,
+          "sha256": "c9832cade9b3d05758f4cbd17a7b86db0dc677b8f26ee80e80df6a63fb2a7b50"
+        },
+        "download/bedrock/versions.html": {
+          "bytes": 14188,
+          "sha256": "ec19b03485098da55550b38558068e8c41afe7fb6b08323d029fb9521ba795df"
+        },
+        "download/dungeons/index.html": {
+          "bytes": 4639,
+          "sha256": "160c53a279f8f2b2737fb868fbe24ddf1ed0ececa20b03c406785aa9e0d3a894"
+        },
+        "download/earth/index.html": {
+          "bytes": 4639,
+          "sha256": "160c53a279f8f2b2737fb868fbe24ddf1ed0ececa20b03c406785aa9e0d3a894"
+        },
+        "download/education/index.html": {
+          "bytes": 10071,
+          "sha256": "5befa92734f02b6540627a86dc929a9c8ec945c386b9951b80a4aaa71c97b21a"
+        },
+        "download/java/index.html": {
+          "bytes": 4639,
+          "sha256": "160c53a279f8f2b2737fb868fbe24ddf1ed0ececa20b03c406785aa9e0d3a894"
+        },
+        "download/legends/index.html": {
+          "bytes": 4639,
+          "sha256": "160c53a279f8f2b2737fb868fbe24ddf1ed0ececa20b03c406785aa9e0d3a894"
+        },
+        "download/server/index.html": {
+          "bytes": 4639,
+          "sha256": "160c53a279f8f2b2737fb868fbe24ddf1ed0ececa20b03c406785aa9e0d3a894"
+        },
+        "download/story_mode/index.html": {
+          "bytes": 4639,
+          "sha256": "160c53a279f8f2b2737fb868fbe24ddf1ed0ececa20b03c406785aa9e0d3a894"
+        },
+        "download/trial/index.html": {
+          "bytes": 4639,
+          "sha256": "160c53a279f8f2b2737fb868fbe24ddf1ed0ececa20b03c406785aa9e0d3a894"
+        },
+        "experiments/index.css": {
+          "bytes": 1116,
+          "sha256": "e2470f18f7394c889b86a46fdbad5fcf28b97e3abdeb608ad084a92da5636558"
+        },
+        "experiments/index.html": {
+          "bytes": 17995,
+          "sha256": "1c5062d6d212a1e30867fc39797bc50ff1b0101bbac36ef6b2678fc8e8d2c930"
+        },
+        "experiments/index.js": {
+          "bytes": 1849,
+          "sha256": "86c75f827e3b4752104b12c0dea7a225c7434c6fbccea9a29dd2b0b80b14adbc"
+        },
+        "flags/index.html": {
+          "bytes": 9491,
+          "sha256": "83f8b7460286f016cb635e9479e6e451d8f4155bf7a8ade8a2a5eb0a5cd9f7ea"
+        },
+        "fonts/Minecraft-Five-Bold.otf": {
+          "bytes": 21276,
+          "sha256": "e798b3c7abb02648f749b1b7ff20d8eebdd31010401758e950190089ea01fba0"
+        },
+        "fonts/Minecraft-Five.otf": {
+          "bytes": 20480,
+          "sha256": "afd068f97cacae7d1b08d01719feb6c00c177b3b7d1cb04d27a032417b0e4c29"
+        },
+        "fonts/Minecraft-Seven.otf": {
+          "bytes": 30784,
+          "sha256": "3ac46d75d4fe3aae7412d18e09047b70073a8e779488f72560c09f8c474fecc6"
+        },
+        "fonts/Minecraft-Ten.otf": {
+          "bytes": 19960,
+          "sha256": "1dd0c122794d0ac5c504e853143e078bd295f24b3a0d6ddd23dba2ca70b6e815"
+        },
+        "fonts/NotoSans-Bold.ttf": {
+          "bytes": 674528,
+          "sha256": "55bdac8fce7379f4b35cb231e4309d68b60ff127e0102330862f379f9aeb837c"
+        },
+        "fonts/NotoSans-BoldItalic.ttf": {
+          "bytes": 471004,
+          "sha256": "871c3129a8ba4dcd6b37949c9931f1087ff0434731e6db15798f00fc98808480"
+        },
+        "fonts/NotoSans-Italic.ttf": {
+          "bytes": 470472,
+          "sha256": "35600501daadd3e9030ee6ed8098fd3c7f31bfd898ca58da8edf793a3231c48b"
+        },
+        "guidance/environment_guidance.html": {
+          "bytes": 6435,
+          "sha256": "6aac9d088925963312ca14470099f549d4fdeb514ce18db8d8a6852e7771d139"
+        },
+        "guidance/get_started.html": {
+          "bytes": 4663,
+          "sha256": "89178a828745fe5a93f8d6db320e6e0cbb920d2812774ef57586b419011eba43"
+        },
+        "guidance/how_to_buy.html": {
+          "bytes": 15208,
+          "sha256": "09e5ae70d5d91e4274b59b8f68fe9325769dbfb0510df252be556f31f7f88545"
+        },
+        "home/bedrock_edition.html": {
+          "bytes": 82242,
+          "sha256": "9d080dc97af4655c3284032153d02c6091d3ba0b4a56e5f1586969085b22d6ea"
+        },
+        "home/demo.html": {
+          "bytes": 11155,
+          "sha256": "59755beb0c300faab35ff5cc7e3d8dc79c1b6b90b4308d76b25887a2e8cfc651"
+        },
+        "home/education_edition.html": {
+          "bytes": 28584,
+          "sha256": "105a76de08737881323a96eb5c978a72ae2b4d26af4447e50547600ec6303336"
+        },
+        "home/more_edition.html": {
+          "bytes": 20680,
+          "sha256": "f1a2df5fca9998867bc19cc1cafc3774d97c38fe77645bc83daf47cc917fab8b"
+        },
+        "home/pocket_edition.html": {
+          "bytes": 61266,
+          "sha256": "fcb65dea51c17e04afe791b9c6c8f075b961bea0722fb02b8dd98c14eaf168d5"
+        },
+        "home/trial.html": {
+          "bytes": 36432,
+          "sha256": "317e1347ed060e45d46d3f41a5181f14fe6e448a70af8a4360b2f3e8b1f2b5e3"
+        },
+        "home.html": {
+          "bytes": 6020,
+          "sha256": "381e7badd79df16889307bde04e75cd565ceb68444f047e21fe9da0a0e230c61"
+        },
+        "images/AccessDenied.png": {
+          "bytes": 3363,
+          "sha256": "d6257a1616c846c7cb47a91eb8f097a80838d3ce0807410370ab9e4239b4a440"
+        },
+        "images/Back.png": {
+          "bytes": 556,
+          "sha256": "be9cc1cd55ca48a05a40e6507967e93974a72779c84b544732bbe79863df6012"
+        },
+        "images/Bell.png": {
+          "bytes": 624,
+          "sha256": "23ac9819ee8fd639d722d37f70bf2b8cf9802bb25a6d517a49141efa5fe96b93"
+        },
+        "images/Building.png": {
+          "bytes": 1165,
+          "sha256": "58c8ef50801ef7d5cefe7658f15e8ef95e30ae758e816844132064a75259c4d0"
+        },
+        "images/Crown.png": {
+          "bytes": 312,
+          "sha256": "3e20a8c8212a54ee8a1a1928dbaa2c6af5842b360856f29670ade23c469946c6"
+        },
+        "images/Debug.png": {
+          "bytes": 336,
+          "sha256": "ecbc4877a6c80009e86c6f25cbc14c64b77e513191b26b601ad77370e7317b50"
+        },
+        "images/Default.png": {
+          "bytes": 628375,
+          "sha256": "979b73ff5e8285542e871518442ce5b6f5d1803b0e2ff04e63164ec7f9d17e27"
+        },
+        "images/EmptyStates.png": {
+          "bytes": 328,
+          "sha256": "d6c6c408409bbb23a0c668a1e0584ad4d9e83982b3b3cf7ea1bab88b94a617bc"
+        },
+        "images/Error.png": {
+          "bytes": 964,
+          "sha256": "5376ebdfe42ac8e92575cb8b13401b4a181d83a41e3a19c60309fa392433f552"
+        },
+        "images/ErrorMessage.png": {
+          "bytes": 786,
+          "sha256": "d98a0f1be5ded616c9fc4bf051a633be310d30d0116a557171c52f71da8a51ec"
+        },
+        "images/Error_default.png": {
+          "bytes": 1618,
+          "sha256": "bf94e5f9d239ca3d5dc1f9a44c081fb60aa01b01edbb7eff51912d7c9dcbb30a"
+        },
+        "images/Experimental.png": {
+          "bytes": 136,
+          "sha256": "f0de09efa306da71c0f4458c1f4abf55c1b7eb85c981cebc6466cb29c1c61569"
+        },
+        "images/ExternalLink.png": {
+          "bytes": 265,
+          "sha256": "dd2cb4cbb12b0ab4a9933d06f5a3f1996e8b546fc3ee64f1d569b88387410fa5"
+        },
+        "images/ExternalLink_white.png": {
+          "bytes": 267,
+          "sha256": "f6055f2bf1e541d47dfbc4daa3d75374667f39a9572a0c62d352238c3b3db4aa"
+        },
+        "images/Feedback.png": {
+          "bytes": 547,
+          "sha256": "fbf332307fdbb7e6800dd606530e3c08d6c284b9d840aa12098ca3f3ae8cfd2f"
+        },
+        "images/General.png": {
+          "bytes": 157,
+          "sha256": "1a5eb6e55639f34252dec8c72ea91f0a469b0710da89af6f57dacc0dfdef4909"
+        },
+        "images/Github.png": {
+          "bytes": 908,
+          "sha256": "2f7938d0d56cc63690a6397938797587251bcee08fc6f839575c70ff0de72c45"
+        },
+        "images/Home.png": {
+          "bytes": 548,
+          "sha256": "64b5b045c976383b0580438a82b3bd7f23ebbd7f321f30b53de351861f2e78c3"
+        },
+        "images/Island.png": {
+          "bytes": 1374,
+          "sha256": "cfb37877757946cc2c1de0fa65b9ed06815bd8cbb4bea884fc3f9225cdeadb82"
+        },
+        "images/Key.png": {
+          "bytes": 357,
+          "sha256": "0d0a5a552948682a4618d2c8cb9c926a12b5dc3568e2712f867b4ec1049bc26c"
+        },
+        "images/Like.png": {
+          "bytes": 282,
+          "sha256": "d5e25425379c06de0dab0510b2c30b0825de0664aac08dc5923e278c97f788dd"
+        },
+        "images/Loading.gif": {
+          "bytes": 6621,
+          "sha256": "0370a2af4f8cdbd2266308e712cdcdd51c05f43d0795c6faf678b1f5c1307e5a"
+        },
+        "images/Loading_white.gif": {
+          "bytes": 6621,
+          "sha256": "6f03814b698b4e9e61f2129bce4d100d97bfd223a21aed9e931c426f9094f0d0"
+        },
+        "images/Marketplace.png": {
+          "bytes": 258,
+          "sha256": "c40abfb391621b5dafff722e2e192ac3aea68b4a169a00bd46da19081be705d6"
+        },
+        "images/Menu.png": {
+          "bytes": 303,
+          "sha256": "28f6e6bb93db502eb6e7584c276da4fcd3fba2fffb8ce06a753e979ef4f02310"
+        },
+        "images/Messages.png": {
+          "bytes": 148,
+          "sha256": "94d8a1adfe5527cfb399e079dff1645ade24a503a91e6e722d1b4e0250b9f67e"
+        },
+        "images/Minceraft.png": {
+          "bytes": 51945,
+          "sha256": "83e7e4039f1800d094aee8a194dafca10fc95915986cb8502c5b6f64608519c6"
+        },
+        "images/Minecraft.png": {
+          "bytes": 86796,
+          "sha256": "1ab368c3719a0fa0c273a0040bd5d3e8c47a9678b8dff22a09aa1bf570781662"
+        },
+        "images/News.png": {
+          "bytes": 196,
+          "sha256": "fa481f4284165f21876e1153a8087650e8e5fa3af9a959bed822e187b740285f"
+        },
+        "images/NoNews.png": {
+          "bytes": 1634,
+          "sha256": "58983bfe2871d8230a8ec61d85b697b57651f16abff49b3f5203c7a3888f283b"
+        },
+        "images/None.png": {
+          "bytes": 1232,
+          "sha256": "4aff2911e84eb1546ff8f8cfaf6c5648abcbf029dba234fa1476cd717dc75bcd"
+        },
+        "images/NotFound.png": {
+          "bytes": 940,
+          "sha256": "68b22675af634004dfb132d72a2803543c9edeb230f48ccb59df126f4ac5a7ea"
+        },
+        "images/Note.png": {
+          "bytes": 171,
+          "sha256": "07b4f03506b4cbfc3ac83d153415a6ac5e1fc07b7c8de12052962daa6db988de"
+        },
+        "images/Nothing.png": {
+          "bytes": 1179,
+          "sha256": "e12b743c1e7a7226776454748b2317f2d97bd823ab0eaad193dc2101110f174b"
+        },
+        "images/Palette.png": {
+          "bytes": 140,
+          "sha256": "be31985a84f1dc496bc7acb950a3502c8751faaa2759f57172791b501fb3b952"
+        },
+        "images/Refresh.png": {
+          "bytes": 515,
+          "sha256": "c9a78b1648962d5905d3e99c9819d4ca0b52cf871bf7532312c51124a4e77cf4"
+        },
+        "images/Run.png": {
+          "bytes": 2274,
+          "sha256": "232563ed94d3daf283f2074fc769abd3b34522ed606437ea60c7b30e4572c1a6"
+        },
+        "images/Settings.png": {
+          "bytes": 293,
+          "sha256": "587710cd5cbdb39326230f8aae80de6cc4c0b33ccb7a80365b49144b33d74101"
+        },
+        "images/Sunset.png": {
+          "bytes": 1430,
+          "sha256": "8d3679349f092f491be5c0c4bb3f164bf73581cbd6a76291ec974c6df490582f"
+        },
+        "images/Support.png": {
+          "bytes": 215,
+          "sha256": "100c1506cce8d68dfdefa9750a30a196b0a8fde4dea01fa4a6de8c550b23a28b"
+        },
+        "images/Tool.png": {
+          "bytes": 170,
+          "sha256": "aed369ed3f8eb3937069dacd56cb3511dc5c180a905671f0accd6cd95570c349"
+        },
+        "images/Wait.png": {
+          "bytes": 6924,
+          "sha256": "3bbe1200dbbbe3127d1de8726384f9f930a8e54e2bed0f08af4dd582939d114e"
+        },
+        "images/arrowDown.png": {
+          "bytes": 190,
+          "sha256": "76a2263f5e625529b7b25f5d4b38aa3f1b868edc5fb58c6e98a6b8255d321989"
+        },
+        "images/arrowDown_white.png": {
+          "bytes": 196,
+          "sha256": "f91e1ed077ac941241dd7c8dac3898dfb7cd6f082f659dd05cce995b897dd9e9"
+        },
+        "images/arrowLeft.png": {
+          "bytes": 185,
+          "sha256": "c316a04a591ba29f9c39a2ccd552ce3a7994b3723073a9572496f74a263375fd"
+        },
+        "images/arrowLeft_white.png": {
+          "bytes": 190,
+          "sha256": "1609f12fe41015b29b6fda3217739f523e4e39c95d58f24fdbea34871b14bb03"
+        },
+        "images/arrowRight.png": {
+          "bytes": 184,
+          "sha256": "d6ebd9f513e988b499238b2dd5254d408f3d5a16c61b2df66fb865f8ade910ab"
+        },
+        "images/arrowRight_white.png": {
+          "bytes": 185,
+          "sha256": "9d0b4121b07926cb78ca282280fa74b95919a567ac81551545fff0b73674b901"
+        },
+        "images/arrowUp.png": {
+          "bytes": 181,
+          "sha256": "c36e8e81b25e6a9b056e34d2b0b6bd4f6f905ab8b42f91a42ea9361a3d6c7d11"
+        },
+        "images/arrowUp_white.png": {
+          "bytes": 187,
+          "sha256": "c77d000d804ef1143ac949dfa8994ed803ddc02252a9c8483e950b9a56e008e3"
+        },
+        "images/bar.png": {
+          "bytes": 155,
+          "sha256": "d64eae83498023c7594e7f7ad21e4bb9351e9e8793234ca3a69af7e6f671a720"
+        },
+        "images/bar_white.png": {
+          "bytes": 156,
+          "sha256": "0546cf1a24b22269801be6ca940a102a7f8c09ba73204f30f1330b44d6878184"
+        },
+        "images/book.png": {
+          "bytes": 424,
+          "sha256": "167c8050e46d76cddb01085528fe3536e4347e256d2a3fa07adbd61aeec8eb8e"
+        },
+        "images/check.png": {
+          "bytes": 223,
+          "sha256": "5f0d862560f1edcc75a614057ef3200b449c7062c150253c2b7911b2f05d6fd2"
+        },
+        "images/check_white.png": {
+          "bytes": 230,
+          "sha256": "ae224dfeb22673b350d0435c24588266fdf68e7eb5eaf6dfe26dbf5e6c128cad"
+        },
+        "images/contact/QQ.png": {
+          "bytes": 333661,
+          "sha256": "6f91cffd74b0b3ba6cb6edf1aa5f90fd091f8e7b1b470ff39ad22c3c9f7d68e3"
+        },
+        "images/contact/Telegram.jpg": {
+          "bytes": 259889,
+          "sha256": "5040d204a696412e66e8633c7646474994183e5a32848a037ca3f3fa588da96c"
+        },
+        "images/cross.png": {
+          "bytes": 244,
+          "sha256": "cc801355f28ddbbed054220726957c6f41a251d7c40bad21a524a21647b42c06"
+        },
+        "images/cross_white.png": {
+          "bytes": 243,
+          "sha256": "1b17d1839d39a4da7f6f0e04308730bac1270e0ae871f872a8c4caed013a99fb"
+        },
+        "images/donate/Alipay.jpg": {
+          "bytes": 644259,
+          "sha256": "dac3f16154332262c530191b1cd1aebfcb8ffaa0c62b04fbdd4cf90c7269ce14"
+        },
+        "images/donate/Wechat Pay.jpg": {
+          "bytes": 166062,
+          "sha256": "aedc5a69fb0b193f3d0e8b8b5db750b4c05ef44b80e7b3d0b17b1a24006a4db1"
+        },
+        "images/event/Anniversary15/15YearJourney.jpg": {
+          "bytes": 234572,
+          "sha256": "8a7421353023a982eac589b96e83b7657f1c640b299ee6cd6106255fb099dfa1"
+        },
+        "images/event/Anniversary15/Banner.png": {
+          "bytes": 3924,
+          "sha256": "0f171d713277ed49beea5ecb86b2c6ef173f937e7739c2c1a8fff1b78c0e4a1b"
+        },
+        "images/event/Anniversary15/Cape.png": {
+          "bytes": 333399,
+          "sha256": "750715524bee9f908853458024acb7e0238fd5cad51c9a873bb20478cbf56df1"
+        },
+        "images/event/Anniversary15/CapeModal.png": {
+          "bytes": 1408725,
+          "sha256": "eab24c311e9b13ab4ea937a0f3aa8cf7b63b431ff3a5f31445a6a8d35029ab0f"
+        },
+        "images/event/Anniversary15/DressingRoom.png": {
+          "bytes": 264962,
+          "sha256": "0e19e5af2cf491e580efca1befafc62e78fba36bf84dd791e93886b809397d43"
+        },
+        "images/event/Anniversary15/Event.png": {
+          "bytes": 154677,
+          "sha256": "0d625ef631f88a7852bdeaf590170005dfb1c5f8fc7197a80dbaa231313ea30e"
+        },
+        "images/event/Anniversary15/Sale.png": {
+          "bytes": 818488,
+          "sha256": "839dfb406394db30624bfe714c69a43d859ab052539f77c233167b64ed61c707"
+        },
+        "images/event/Anniversary15/TikTok.jpg": {
+          "bytes": 26098,
+          "sha256": "352478573c5003545c86d790804f4107a7e4653e8ac162a52efa12242cdc709a"
+        },
+        "images/event/Anniversary15/Twitch.jpg": {
+          "bytes": 1617566,
+          "sha256": "1b581af367277b696257fd3c27ee077a16dcde5999d34c7c98efe6f2f85debb2"
+        },
+        "images/guide/how_to_buy/app_store/detail.png": {
+          "bytes": 526788,
+          "sha256": "68bdf97a62014e2b1168d2258ef7ff9d18bac2e3a1d26f30ecb3c61f25173e85"
+        },
+        "images/guide/how_to_buy/app_store/login.png": {
+          "bytes": 306232,
+          "sha256": "22704eca6e71143d357da905dd4cc60496603d7ccb6a229ac206c0d650b63bbd"
+        },
+        "images/guide/how_to_buy/google_play_store/detail.png": {
+          "bytes": 1824312,
+          "sha256": "d8ee86014c1a9fef21a64479b8b1d011c948a092d9014ed01a1fda8d8ee3c6cc"
+        },
+        "images/guide/how_to_buy/google_play_store/login.png": {
+          "bytes": 82377,
+          "sha256": "dc8143dd17a40c78989c3fbd0f4afe7917f06f011d1cb371a64b8155dc38056f"
+        },
+        "images/guide/how_to_buy/microsoft_store/detail.png": {
+          "bytes": 866637,
+          "sha256": "a9536a2ceaeed7869e3e7f71197b7930ed41cd2f1bf0c839be34df17a605d32b"
+        },
+        "images/guide/how_to_buy/microsoft_store/search.png": {
+          "bytes": 1962528,
+          "sha256": "08ff73dbf5e75b667c234188a0f070b3aacf578781bd1ef427ffb7a07a5aa739"
+        },
+        "images/guide/how_to_buy/website/buy1.png": {
+          "bytes": 1063090,
+          "sha256": "33e8bd81313243177a5b9b2129da8e3cd26767cc8902653f66f71efa5e81345a"
+        },
+        "images/guide/how_to_buy/website/buy2.png": {
+          "bytes": 245901,
+          "sha256": "ed220d08ec185ddc64a823ea3ec7047d96d0acb93e4fa16f7e572816ff7dfb25"
+        },
+        "images/guide/how_to_buy/website/buy3.png": {
+          "bytes": 2595603,
+          "sha256": "ec5584b953a4228ab24550f9b5c371bed70344cd47630d3d152bf23279d65a95"
+        },
+        "images/guide/how_to_buy/website/buy4.png": {
+          "bytes": 1209548,
+          "sha256": "5226fe57ea72a566f4f1cf3c9f1338a3660c8d5ca1074272d8b0ba612d68e92f"
+        },
+        "images/guide/how_to_buy/website/buy5.png": {
+          "bytes": 1223435,
+          "sha256": "64791f442e3fdc384bb8668bd983ce286bcc9cdfacf0b4cb2e04ac72aae50497"
+        },
+        "images/guide/how_to_buy/website/buy_pre.png": {
+          "bytes": 1248565,
+          "sha256": "1339eedce5868fdeed4c8734b25161ac20bf59e118ea5ba52b105764f0adf5c9"
+        },
+        "images/guide/how_to_buy/website/login1.png": {
+          "bytes": 1225797,
+          "sha256": "6da74bbb30641897dc5a8d98ec9e065d7996570041467a68447611cfdf9366a2"
+        },
+        "images/guide/how_to_buy/website/login2.png": {
+          "bytes": 2452590,
+          "sha256": "26351c6f92bf7c7fe3125676650f9b387e10a20fe178bd81a0e83ff92cefc5de"
+        },
+        "images/guide/how_to_buy/website/website.png": {
+          "bytes": 1235260,
+          "sha256": "b10d15897f9b6565c1e59f14fdfc4ee6d7742a99891c23b56f834ec73bddbeed"
+        },
+        "images/list.png": {
+          "bytes": 180,
+          "sha256": "da45e96e7c8de6bb24083ef62164ed0d6f55461de21a65bb137a8c3cb04b7844"
+        },
+        "images/list_white.png": {
+          "bytes": 175,
+          "sha256": "737ef9f54197e5c9f38201065388794845d6d5fd08087978c85c864cfeb14e50"
+        },
+        "images/logo/Android.png": {
+          "bytes": 6925,
+          "sha256": "42c4b8a932c38768b4ff1973e6eb7123ee0ebd1ada4242f03eaae8ef2bf54382"
+        },
+        "images/logo/Bedrock_Dedicated_Server_icon.png": {
+          "bytes": 7351,
+          "sha256": "fc7b06ad60261dd11325a90418ba02c76980bd6c8767939edaf1bcf9a40ad6c8"
+        },
+        "images/logo/Bedrock_Edition_icon.png": {
+          "bytes": 859,
+          "sha256": "d860ec1b6d1dbef887c96d66279d76b21a50ba1c0f967cfd54d369ee3c0e74ba"
+        },
+        "images/logo/Bedrock_Edition_preview_icon.png": {
+          "bytes": 837,
+          "sha256": "6ec488b1730c8aca0e39272e5d38ade5a98cd22992be77e0c9ab9fdfe36db66e"
+        },
+        "images/logo/Java_Edition_icon.png": {
+          "bytes": 28607,
+          "sha256": "68b7e158663a3d9574c18d1e184f6f316dd03ae7583dee42330a7c1db7ee1cbe"
+        },
+        "images/logo/Java_Edition_snapshot_icon.png": {
+          "bytes": 18369,
+          "sha256": "736a834843b57443e9373f7ede110177c226b3bc20f2b30f221b117bccc276ee"
+        },
+        "images/logo/Linux.png": {
+          "bytes": 86157,
+          "sha256": "0e06f8b90facda46fcb619ed73a2e023fc220af36def067fe1a3ef7b643bac55"
+        },
+        "images/logo/MCEarth_icon.png": {
+          "bytes": 110158,
+          "sha256": "a467cfd259ef3fda177638e08888b13b0552bacd63d1304c0592ac71bcb5d9ba"
+        },
+        "images/logo/MCSMS2_icon.png": {
+          "bytes": 485255,
+          "sha256": "738b4abf46d2aef77e4fd636813319e7614ce72e829d45f6e7c9fbbecf547334"
+        },
+        "images/logo/MCSM_icon.png": {
+          "bytes": 307039,
+          "sha256": "d0811d473ace873d5290b9768b727023e38447ae825678106f9ce45aee177230"
+        },
+        "images/logo/Minecraft_Dungeons_icon.png": {
+          "bytes": 2948,
+          "sha256": "9fb20bd330883435dde60261b74814fce0d248d7d25841de50e11e5dbbf4dcfd"
+        },
+        "images/logo/Minecraft_Education_icon.png": {
+          "bytes": 2703,
+          "sha256": "e3c6417644b867f8bce265f0f383ebd2e1dae0469d014a75616ae484937215c5"
+        },
+        "images/logo/Minecraft_Education_preview_icon.png": {
+          "bytes": 1077,
+          "sha256": "57d7d4c6447bec152b4fd42d15dfe8b1bbbafdb966770de73d36305c455c9b0f"
+        },
+        "images/logo/Minecraft_Launcher_icon.png": {
+          "bytes": 588,
+          "sha256": "08bdc43be5f413a28b0eb5798ffd7af23c856f06c812ecd74ac067e23a6bfb63"
+        },
+        "images/logo/Minecraft_Legends_icon.png": {
+          "bytes": 44906,
+          "sha256": "1b35e8f1fbae35f12f57f9f857e269e6b1ae62d4c114bffdd3b7ee3cf0ef6a6f"
+        },
+        "images/logo/Minecraft_Repository_icon.jpg": {
+          "bytes": 145881,
+          "sha256": "51a564d9a561d0af522961bae4b97706c27c7f9fabd0f8b2dd3ed4b3273d686f"
+        },
+        "images/logo/Minecraft_Trial_icon.png": {
+          "bytes": 67646,
+          "sha256": "5f19265270292066e7c170961ba26c99db8a60960b5c6ad2b6af71ca2639aeb5"
+        },
+        "images/logo/Pocket_Edition_Demo_icon.png": {
+          "bytes": 92429,
+          "sha256": "9397ebd14854da5a47c5d710c86f8066fb425bf07f43e70ce4ed18f9689e1d43"
+        },
+        "images/logo/Pocket_Edition_icon.png": {
+          "bytes": 75612,
+          "sha256": "3122115b24f5053203366f6052f02513119c8a1c9cb7779afd2ee2e9c6357381"
+        },
+        "images/logo/Starmoon_icon.png": {
+          "bytes": 8195,
+          "sha256": "8fcf707c9931e60a552f9f5dca5fe040e1b67f9ee56c80fe436cc4648f18717f"
+        },
+        "images/logo/Starmoon_logo.png": {
+          "bytes": 74400,
+          "sha256": "6b7234c7ce852505475a38a96432cab574b55985c3bfaadae5d593633fac1bd2"
+        },
+        "images/logo/Starmoon_title.png": {
+          "bytes": 41468,
+          "sha256": "da308e4ab5e170c92a022a6a1b393c5afdec9537a65881474dc252f70b6f1422"
+        },
+        "images/logo/Starmoon_title_ee.png": {
+          "bytes": 41463,
+          "sha256": "8e75c25593ce85c70da51d21891481cf8f32edc524ea970869230f9041764707"
+        },
+        "images/logo/Starmoon_title_long.png": {
+          "bytes": 39862,
+          "sha256": "8bdd0f627e723102d88d249f1f180c0cfea45164030ff0cb82e1139bfd62bb6b"
+        },
+        "images/logo/Starmoon_title_long_ee.png": {
+          "bytes": 39934,
+          "sha256": "93e516aa6bd376f6cdfaacf7b06d41876081b7282698df1baba4ab02358a0016"
+        },
+        "images/logo/Wiki.png": {
+          "bytes": 20812,
+          "sha256": "33408290cc267b68de8b49fcb923bf15230b24cbb3f542d9c20f3d67b4b1fc6d"
+        },
+        "images/logo/Windows.png": {
+          "bytes": 913,
+          "sha256": "0218f9c2cffb21ab32a72497936674effc7477b91e7a5fdca1b1aa3e1f91a4d3"
+        },
+        "images/logo/iOS.png": {
+          "bytes": 11716,
+          "sha256": "72123358d0692fce0cd472128a9c77e6604554a6d513124dec47be35864acc61"
+        },
+        "images/logo/mclang_cn_fix.png": {
+          "bytes": 400717,
+          "sha256": "3d201775932fae9adeacbe4e415a9e10d89bcc58b016d925b9e832382d85ff12"
+        },
+        "images/logo/small_icon/qq.ico": {
+          "bytes": 25393,
+          "sha256": "9b1d79ea17f15878654fa4af07696ca1d02e61c398196f26729f7ed785a080dc"
+        },
+        "images/logo/small_icon/telegram.ico": {
+          "bytes": 2409,
+          "sha256": "504b4621e486970f8c1721d5297561c9f33296f516c83fbb33a0ff3f4f7c1357"
+        },
+        "images/logo/small_icon/wiki.ico": {
+          "bytes": 4286,
+          "sha256": "eaac754dc6b8a39c0068dc9dd3bbd7dd3e3ad6f47e2a20dd8ede3a36a8409477"
+        },
+        "images/logo/small_icon/yunhu.ico": {
+          "bytes": 30520,
+          "sha256": "a43dc504d9ce7be399852069c69ae649caa6d32fbf54ff954600d61bfad542f7"
+        },
+        "images/switch_off.png": {
+          "bytes": 149,
+          "sha256": "810123c43c353d44cd6e18dc653856d3c9c7f8bf0e836f07b4c86e45ea7f2945"
+        },
+        "images/switch_on.png": {
+          "bytes": 137,
+          "sha256": "f5508a1686d2941702c04a475dfa1fd0e5475d89bbd7c5827077cb14ffba5be1"
+        },
+        "images/update/artwork/Bedrock_1.10.0.jpg": {
+          "bytes": 55355,
+          "sha256": "5c667c252f822f574ebf4682f490669a72ba77dc56870287dc52e47d43f93270"
+        },
+        "images/update/artwork/Bedrock_1.12.0.png": {
+          "bytes": 185772,
+          "sha256": "f3358a63a1974f9d1380ca5eb30cd6fab97e890d4aaddae3be0275c9a6a2c084"
+        },
+        "images/update/artwork/Bedrock_1.13.0.jpg": {
+          "bytes": 39157,
+          "sha256": "9a74c4b77eeb014340c87f2b8e49d74af0ad1a73c13ca20d47f2d2ec320342bb"
+        },
+        "images/update/artwork/Bedrock_1.20.50_PatchNotes.png": {
+          "bytes": 13199,
+          "sha256": "41e2f64977024299a32ebb4f7454e0830811888cd74318731c91c55c0c019796"
+        },
+        "images/update/artwork/Bedrock_1.20.80_PatchNotes.png": {
+          "bytes": 36358,
+          "sha256": "94892821666d161a508c83355c3d1674de1e3828e0a62d0a0a4b305e3118cbd6"
+        },
+        "images/update/artwork/Bedrock_1.5.0.png": {
+          "bytes": 14814,
+          "sha256": "133b6edec0c73a73353f109a4bea09982450e0d63d7a34f80c942bf95ec9b124"
+        },
+        "images/update/artwork/Bedrock_1.6.0.png": {
+          "bytes": 38327,
+          "sha256": "e7d90be372073f52742a58892d5a9ed8575893d30c6cba9a8b1ffe5c26b17120"
+        },
+        "images/update/artwork/Bedrock_1.7.0.jpg": {
+          "bytes": 56032,
+          "sha256": "2131724b693f89ebb0957ff96755af831c8c8840389b44662dda5ea43963775e"
+        },
+        "images/update/artwork/Bedrock_1.8.0.jpg": {
+          "bytes": 56118,
+          "sha256": "791bc08c11958785563bc752239439a62a9090938f2c650d587b1478241c2824"
+        },
+        "images/update/artwork/Bedrock_1.9.0.jpg": {
+          "bytes": 56973,
+          "sha256": "387c2b20ec67d5aab0fbcdf7de39c1890e77bed19bd2dc25d8087890c63deb3e"
+        },
+        "images/update/artwork/Bedrock_26.0.png": {
+          "bytes": 2072316,
+          "sha256": "b78f0db1c62fb72811944c7a00b5a34b14ed522681f1e9a184dbf80ffc01c8b6"
+        },
+        "images/update/artwork/BetterTogether.png": {
+          "bytes": 36235,
+          "sha256": "4f27e40f10f83b4ee192befd96de3eb45d5ffc8319eea0af33644275c6505d40"
+        },
+        "images/update/artwork/BossUpdate.png": {
+          "bytes": 54724,
+          "sha256": "bc22f2c1a2a1b5315458320bd0fe5eb5b3ac5d11d753673f0fa7a55598b88b43"
+        },
+        "images/update/artwork/Bundles_of_Bravery_Artwork.jpg": {
+          "bytes": 31438,
+          "sha256": "4b046d61941de5e1ea7450790397bd40c567bf35e0fa1f1abc003b9c4d3fec0b"
+        },
+        "images/update/artwork/Buzzy_Bees_Artwork.jpg": {
+          "bytes": 96211,
+          "sha256": "07c295ecde858c88d0d646931940880b68c85764f20d5458681b1aa2aa8468bf"
+        },
+        "images/update/artwork/Caves_&_Cliffs_(Part_I)_Artwork.png": {
+          "bytes": 108628,
+          "sha256": "ef92299a505acc8fafb668330540b0517013827f23dfe68ba974e76babf257f1"
+        },
+        "images/update/artwork/Caves_&_Cliffs_(Part_II)_Artwork.jpg": {
+          "bytes": 88900,
+          "sha256": "9250b30d3da93137a91453691f7a72bbe44b8213f60c3488ccbd2b2e6c42524d"
+        },
+        "images/update/artwork/Chaos_Cubed_Key_Art.png": {
+          "bytes": 3724418,
+          "sha256": "85e18b97a709c7f935f6c21c051893651edf55d3bb853215ec25b34875e06981"
+        },
+        "images/update/artwork/Chase_the_Skies_Artwork.png": {
+          "bytes": 214470,
+          "sha256": "380f04ec90ffa8daf38d4904bb81fe407693437ba411a3edeaaa3bf0da603dbb"
+        },
+        "images/update/artwork/DiscoveryUpdate.png": {
+          "bytes": 68977,
+          "sha256": "f6cccb5a53f11f788803b6708a2e3209d8a895c49cd13935eb802f4c35a302d9"
+        },
+        "images/update/artwork/EnderUpdate.jpg": {
+          "bytes": 41581,
+          "sha256": "c0dd3d980147d2730796be9efd368c31d596c19dfe21a5cafe441d29b7a020be"
+        },
+        "images/update/artwork/FriendlyUpdate.png": {
+          "bytes": 171263,
+          "sha256": "a69e7b08521a898e4340b24dac9f05ee8a6d21b7ea786a502d99fdf3fc0e2f91"
+        },
+        "images/update/artwork/Mounts_of_Mayhem_Key_Art.png": {
+          "bytes": 2459171,
+          "sha256": "c7e0c9e9d4fda774f6c87d0e93ce22fd4a4edff52f54c29c12560079939f763d"
+        },
+        "images/update/artwork/Nether_Update_Artwork.png": {
+          "bytes": 282706,
+          "sha256": "006083ea5875f4b70cad7ae7a09df6aa08a773e091c719a96646efc8c31a1e80"
+        },
+        "images/update/artwork/Pocket_0.1.0.jpg": {
+          "bytes": 48313,
+          "sha256": "fdc39893cc88207a1fd5aea877088a7a91436885b74c380e08f1e404e17f5c35"
+        },
+        "images/update/artwork/Pocket_0.10.0.jpg": {
+          "bytes": 26149,
+          "sha256": "6b6acf1daf1692c864848e35f58066fcef0bbfd8b99f44bc525538db2faa0ac2"
+        },
+        "images/update/artwork/Pocket_0.11.0.png": {
+          "bytes": 19533,
+          "sha256": "7160012b3837e47d7b1a44046ee6904e4ee228b9fa2f82b8441524a8a05bd948"
+        },
+        "images/update/artwork/Pocket_0.12.0.png": {
+          "bytes": 27951,
+          "sha256": "479133d4e3721a50c649a39225ffb8a2c43007b21995a3b668a7bc581ef16929"
+        },
+        "images/update/artwork/Pocket_0.13.0.png": {
+          "bytes": 56076,
+          "sha256": "4b9f4feaf359aa3bd7b8d2a0273cf4ad4f02744c89d13ecf657999bdc165d63d"
+        },
+        "images/update/artwork/Pocket_0.14.0.png": {
+          "bytes": 76669,
+          "sha256": "6056edab196b8ac3bf9deff6253c174288d4ce48a646e7ec0998e31c33e36d11"
+        },
+        "images/update/artwork/Pocket_0.2.0.png": {
+          "bytes": 45885,
+          "sha256": "44ba3ba663edb38142213d08eafa6f9cb2c0dc5cf5e1fe0fc7dcb689bf3b42e5"
+        },
+        "images/update/artwork/Pocket_0.3.0.png": {
+          "bytes": 44544,
+          "sha256": "da8b91ea7537b559b19aaf83c8095b59a8fd3ec231cc0f4f9afc75f602fd23a1"
+        },
+        "images/update/artwork/Pocket_0.4.0.png": {
+          "bytes": 28904,
+          "sha256": "3a3e191727fd810f758da8076f2b0e137ef6d76977df8e6fb94b8b6834fbc111"
+        },
+        "images/update/artwork/Pocket_0.5.0.jpg": {
+          "bytes": 43688,
+          "sha256": "2d008f8ce8425c23ac5b08140990e3229946e8da2c8a610cc66de9fca9a140d5"
+        },
+        "images/update/artwork/Pocket_0.6.0.png": {
+          "bytes": 21654,
+          "sha256": "0d7987be18ac81a59d9efc46bb6ba1b897343cec20f4d620141827993785cc40"
+        },
+        "images/update/artwork/Pocket_0.7.0.jpg": {
+          "bytes": 30556,
+          "sha256": "f0ea7c17e777f00c25e543e063f7a4a99a8a902426ec6b1b2461461a1df7d68a"
+        },
+        "images/update/artwork/Pocket_0.8.0.jpg": {
+          "bytes": 47398,
+          "sha256": "df25415786f7db7a80f45f2eeb8c6775e335884e9da3c366faa795557fb667d5"
+        },
+        "images/update/artwork/Pocket_0.9.0.jpg": {
+          "bytes": 116948,
+          "sha256": "f81c6f2afb4ebdec17359d00f6fff16a797f141e406418044347918ef21af71e"
+        },
+        "images/update/artwork/Spring_to_Life_Artwork.jpg": {
+          "bytes": 184992,
+          "sha256": "7a6ae7e4e06895651721e4d59e21a0bbf2e6ac60365276356569699c2dc60329"
+        },
+        "images/update/artwork/The_Copper_Age_Key_Art.png": {
+          "bytes": 2944521,
+          "sha256": "7d4de7ba7d9b964916e6b89205aa8c4bbbc12afc498f963fb28c75c8c4d04c35"
+        },
+        "images/update/artwork/The_Garden_Awakens_Artwork.jpg": {
+          "bytes": 62760,
+          "sha256": "2c2ea63984cb9a20175a0fcd80fa12385349f7e9fb2fb21b75e7ad789132ceae"
+        },
+        "images/update/artwork/Tiny_Takeover_Key_Art.png": {
+          "bytes": 2434932,
+          "sha256": "357e75d29c02783e4fbfcb573568c454e27edb8bcbf4a6a8325c7a2ae48fe849"
+        },
+        "images/update/artwork/Trails_&_Tales_Artwork.jpg": {
+          "bytes": 225636,
+          "sha256": "34c4cf9957656a7e74867440960651d244f44e0ea211baec06656b84fa81e5ea"
+        },
+        "images/update/artwork/Tricky_Trials_Artwork.png": {
+          "bytes": 119881,
+          "sha256": "d53d9ebc7e3a7d0d5fffda6e8cc0b582783994ef1d767557c0eea4615c4acd65"
+        },
+        "images/update/artwork/Update_Aquatic_Artwork.jpg": {
+          "bytes": 64051,
+          "sha256": "ea0cecdc88fc8e800051513960d7d8df6257ee09883ef0f70abc8fe55f306dec"
+        },
+        "images/update/artwork/Village_&_Pillage.jpg": {
+          "bytes": 237237,
+          "sha256": "625e7326df75e57862f4fed9fafe9f04caf516461f7fb6f7e2119fef98c561d3"
+        },
+        "images/update/artwork/Wild_Update_Artwork.jpg": {
+          "bytes": 273902,
+          "sha256": "69023f6d66f107b3eb5fd356a45b045c83ee0e69947c46f73ed8f53165ebd78b"
+        },
+        "images/update/artwork/Wilderness_Bound_Key_Art.png": {
+          "bytes": 1974154,
+          "sha256": "d09a990fb36d875aae44c0dbdf17ce6bae746ac66bf2d319426128e86c014d04"
+        },
+        "images/update/logo/Caves&Cliffs.png": {
+          "bytes": 58583,
+          "sha256": "6c24f2b3ffb69448acbe9b1d5ec503100a05ed7033a97db546e43d556ed2d5af"
+        },
+        "images/update/logo/Exploration_Update.png": {
+          "bytes": 62949,
+          "sha256": "ae4522607f53458edfb7439c12cbaf0d26ac6f8db4a1c9ccfbc57ea2fb35a938"
+        },
+        "images/update/logo/Nether_Update.png": {
+          "bytes": 33135,
+          "sha256": "cce255b9fa92233246e00488fcd03eb91ae24465daa476a6a6de0bfcd74fb677"
+        },
+        "images/update/logo/The_Wild_Update.png": {
+          "bytes": 90135,
+          "sha256": "8adc9f907edfb79eb92a2be1a689d3d60fa04c722f59b3a94ac1c04c44e490aa"
+        },
+        "images/update/logo/Trails&Tales.png": {
+          "bytes": 39992,
+          "sha256": "758815fe7e0c896e235323d0d21b95095737baf12b6ff709bdba41e67426d5dc"
+        },
+        "images/update/logo/Tricky_Trials.png": {
+          "bytes": 226418,
+          "sha256": "05b0d63c47dd3bb192f2c8523b4c7a1353961f017f4d9ae9827ec780893fedec"
+        },
+        "images/update/logo/Update_Aquatic.png": {
+          "bytes": 29229,
+          "sha256": "ca11a6a33dd0659d78fb245560424aed66396c9414c084106ff026051a8c7ce8"
+        },
+        "images/update/logo/Village&Pillage.png": {
+          "bytes": 28818,
+          "sha256": "d8dc13b86a8086242beabc1ab364764118972c17d3abb34796d7e3f11d49b7e4"
+        },
+        "index.html": {
+          "bytes": 35903,
+          "sha256": "e68d687735704658557eab65112f3e41a72cdd5cdd731f9a37e2bc9596b0aacd"
+        },
+        "index_new.html": {
+          "bytes": 39417,
+          "sha256": "f0e24bdab007772861acf829854c600ebf4d8ba7d83d92b65878925034630c53"
+        },
+        "javascript/advanced.js": {
+          "bytes": 5921,
+          "sha256": "327f7c347f45244cb8ede9f649a7eaad97022e12af29656b090753f38fc3e23c"
+        },
+        "javascript/custom_elements.js": {
+          "bytes": 60866,
+          "sha256": "246cd7ceed6e389b8599a095645ba23766d11bb996cdf7acff66dfdeda19ab9f"
+        },
+        "javascript/data_driven.js": {
+          "bytes": 3662,
+          "sha256": "a92c33c4e7ce6226cc4b6935cbe8d701a8ee581b52d9d45900e0558ce7b22a1c"
+        },
+        "javascript/download_index_main.js": {
+          "bytes": 6210,
+          "sha256": "d002e58b93204d4850f684d057945b5cb15456d51c2d05e7fc0eb61ab5e20db7"
+        },
+        "javascript/download_index_version.js": {
+          "bytes": 22009,
+          "sha256": "08ccede94b9d85101f839ef5bf77a3696ebdae92b8e5e58a7a86807204a8b778"
+        },
+        "javascript/editions.js": {
+          "bytes": 3855,
+          "sha256": "f32d817f8d91710fa7cf20ea3002c02c2080569a976fab7b6e5ab7b69d384ceb"
+        },
+        "javascript/events.js": {
+          "bytes": 6696,
+          "sha256": "aedb483d87ff3def4d3c479573aa1a54382c01c557e58235fe6952fc6b2f97ea"
+        },
+        "javascript/loading.js": {
+          "bytes": 1721,
+          "sha256": "aad429c15c3c90daabe283802e4b41e34ea67950867a789af284338352209a0b"
+        },
+        "javascript/mcfc.js": {
+          "bytes": 9031,
+          "sha256": "a446f2c0ba92524486d56c81f0b97cb693e75387c45c6669709924f9c6438134"
+        },
+        "javascript/public_define.js": {
+          "bytes": 39212,
+          "sha256": "1af1b75dd4a80343303250a39d33a13305cc11374c89eafb46c5a58d97493418"
+        },
+        "javascript/public_script.js": {
+          "bytes": 41864,
+          "sha256": "bd9f78d34f82eb00c7f9d1df5c35f329e022091bcfd4f2fb2c4cdf3b10dff891"
+        },
+        "javascript/text_to_speech.js": {
+          "bytes": 2483,
+          "sha256": "c91440b76eaa2d4faa7dabbc0c9d808c0d4538d4e08f9ff6e49d44a3ba9accb8"
+        },
+        "library/accessibility.js": {
+          "bytes": 8129,
+          "sha256": "186aab48a10532313cc964890a634af1a42c9f447905a7eace9e3b102aba7139"
+        },
+        "library/axios.min.js": {
+          "bytes": 89449,
+          "sha256": "2b88414a3465ba8952eb47675a0c41d9430858baebd7dfc97350e526348f09ab"
+        },
+        "library/gsap.min.js": {
+          "bytes": 104175,
+          "sha256": "fddb86e84cf5047b72fbf59d96eb376590a1b92ecdd232ec87c3c368ad084762"
+        },
+        "library/lazyLoadImage.js": {
+          "bytes": 1140,
+          "sha256": "ed6683adcb6e6fe15e51fa9e9bac20f2f2a71facce5c1f3082a6b81ac2c0a8ec"
+        },
+        "library/lunar.js": {
+          "bytes": 435705,
+          "sha256": "0e8c5a3b84c47d575890d9307806a66a2178c8e7424ee48497b6ec32671a6e65"
+        },
+        "mcfc/index.html": {
+          "bytes": 29732,
+          "sha256": "eb2698db10a060197ba7893cb94fdb58fa2ef854f4c3c7982c2942ae308e0e9b"
+        },
+        "mclang_cn/index.html": {
+          "bytes": 24153,
+          "sha256": "0ab4b2d259007e2bf4bcec310cd43aa6b16ee10ef6294b858c09598de4fc36db"
+        },
+        "notifications/index.html": {
+          "bytes": 19026,
+          "sha256": "856fd8b83bef549f157314f0c581934de6792a06074b70b14289a2b1795da82f"
+        },
+        "sounds/button.ogg": {
+          "bytes": 25444,
+          "sha256": "e4134d87a375e11a8ecaf96d6379264175df34cf6018c12e4913ed4960ede761"
+        },
+        "sounds/click.ogg": {
+          "bytes": 11233,
+          "sha256": "d712a3a38a676442a9a28054200e01c396db8e08afb02439e2bfb807536405bc"
+        },
+        "sounds/drawer_close.ogg": {
+          "bytes": 8067,
+          "sha256": "c8d88ef5a99e056720da1f00fe4577e7ca4b6f73dfb53d05907ca851607552b9"
+        },
+        "sounds/drawer_open.ogg": {
+          "bytes": 9444,
+          "sha256": "18d8c5934b016b7ce283024700a2ea0e3189ec6d6bd30f97ac4303ea0dfe0208"
+        },
+        "sounds/hide.ogg": {
+          "bytes": 13403,
+          "sha256": "6a4404f9beae23e00f61e9ec4a425e9c63b42437673db633276c0155c8d0d83a"
+        },
+        "sounds/pop.ogg": {
+          "bytes": 24658,
+          "sha256": "1e07fadc2ca1a2eba4f18ae735d87233e4c7834593614744cfe8e3bcff590419"
+        },
+        "sounds/toast.ogg": {
+          "bytes": 10473,
+          "sha256": "dc1ec212f466d93d95099430fcdacc407531141f81153da68544837fb5702cd9"
+        },
+        "sounds/xp.ogg": {
+          "bytes": 24837,
+          "sha256": "15c5a48a6f37c0d8750de45fadd72c6766f5fa430cb5865f9f1617fa5a974305"
+        },
+        "starcoin/store.html": {
+          "bytes": 4658,
+          "sha256": "52b5574bf498974e47b9c88b4d8158686700ce7c24dbed4f094962ead62b4e16"
+        },
+        "stylesheet/advanced.css": {
+          "bytes": 2052,
+          "sha256": "c048159eb46bfd9278d22b8f5c932a12353874e87ca85fc149ed8c8fda323fb2"
+        },
+        "stylesheet/custom_elements.css": {
+          "bytes": 24397,
+          "sha256": "d9babaf9b86f4b03f4e527062a9bc8f01d5555515060dbb459e8061882e0c5db"
+        },
+        "stylesheet/editions.css": {
+          "bytes": 1256,
+          "sha256": "d7fcf6e30d2660eff0d18513e722719f01809764a6cc2999e2c9329689dc7ac6"
+        },
+        "stylesheet/loading_mask.css": {
+          "bytes": 1929,
+          "sha256": "0e81cf5e4723dd24efbec4ba8b28aeb8e11699f186a9b0a5abd7c9db47e4937e"
+        },
+        "stylesheet/mcfc.css": {
+          "bytes": 1464,
+          "sha256": "5e502e1eee053653bceac93fb6d06b67b4cc9a9a6cac3f0ba76e0f6e02c8125d"
+        },
+        "stylesheet/public_style.css": {
+          "bytes": 25215,
+          "sha256": "c58b64076b2d9f7c03408dd9d5fa11ef85087abd07e6aee8bc81ff9cd64d59e6"
+        },
+        "updatelog/index.html": {
+          "bytes": 422168,
+          "sha256": "8ce71b728d9a141ddd192fbd056bd35f874e51c663eb0c13ea9d09a7d59aea59"
+        }
+      }
+    },
+    "bbk": {
+      "repository": "zihao-il/bbk-web",
+      "commit": "88d5caff205ae50eccf74ef5685f465afb0658a7",
+      "patch_sha256": "733ece6f2beecd5fcc3ca038a2aa90842939ff2d63db2ee459a91c0c30670f56",
+      "files": {
+        "LICENSE": {
+          "bytes": 1065,
+          "sha256": "2236fdd7e93add6889b0f00127f0734e0a22cddaaa2d5e1678d28468d8877159"
+        },
+        "assets/index-CeBS_GnC.css": {
+          "bytes": 139300,
+          "sha256": "2e88ea009846c55ec1f7d75f4b92a390a8eb4bc3a7ef0c13c306996346043915"
+        },
+        "assets/index-CeBS_GnC.css.br": {
+          "bytes": 28287,
+          "sha256": "d49c7f72b94127c3b6a3d11235a2a5f9d6020b8df3262974e2aef894eccdebc2"
+        },
+        "assets/index-CeBS_GnC.css.gz": {
+          "bytes": 33110,
+          "sha256": "412cdfe86a3c350aa72405d38b3b3a84d8da119eaa10810cf4394cabcd212ff3"
+        },
+        "assets/index-DdSSNrpC.js": {
+          "bytes": 449668,
+          "sha256": "007066335b7f941b335e72e084ea7aa3972b2e6502c797403a1ee3acafe831e6"
+        },
+        "assets/index-DdSSNrpC.js.br": {
+          "bytes": 107471,
+          "sha256": "6b6d14be94a0cef5adcc8d29ced5e4fd77c2117320e974e9fd39a70405de6657"
+        },
+        "assets/index-DdSSNrpC.js.gz": {
+          "bytes": 133770,
+          "sha256": "dc8a54aaba28905b5d6517c7cb8105dd32d4e296a9aede9104ca57aa22336b32"
+        },
+        "bbk-icons.21ff9dd6bd2b.css": {
+          "bytes": 229,
+          "sha256": "21ff9dd6bd2b29ae9987bbae54e925d9923e5703d4b004fa545091f721fdd18e"
+        },
+        "bbk-icons.21ff9dd6bd2b.css.br": {
+          "bytes": 140,
+          "sha256": "d36a1146700aff569b45c13b3b4cdd670e0a3ff640dbe38e9de1a4b49781ff9f"
+        },
+        "bbk-icons.21ff9dd6bd2b.css.gz": {
+          "bytes": 168,
+          "sha256": "0f02711e4f1fc16a7363e729aee0c3a202bb3d6cd52d7856acfcba18e2eadd6e"
+        },
+        "bbk-readability.f4e8ea51e5b4.css": {
+          "bytes": 688,
+          "sha256": "f4e8ea51e5b4578ba505241b1505a3491da8d46e69eb9f12dd476be1dfd2281c"
+        },
+        "bbk-readability.f4e8ea51e5b4.css.br": {
+          "bytes": 331,
+          "sha256": "736587e41f1bc5e85525c58eca22571125f9562a310f2e16778497aaba1b5701"
+        },
+        "bbk-readability.f4e8ea51e5b4.css.gz": {
+          "bytes": 376,
+          "sha256": "72e020db4119d999585cfd1af59f828e5f316d1231f9577b98d9492a3b51e995"
+        },
+        "favicon-256x.png": {
+          "bytes": 31907,
+          "sha256": "71ce180fc9bd847d9a306821dd01ac6080404adec5e54ffbfa16b2c1325f1c0b"
+        },
+        "favicon.ico": {
+          "bytes": 32486,
+          "sha256": "cb7a86b8c814aa5f076a1edcd32babeba1f657f437f36a214f31e36a18b22299"
+        },
+        "index.html": {
+          "bytes": 1564,
+          "sha256": "55a4edd3ab7551f4f9f9945261e5a306d6728e8f910e84b3f9b78d56707e383d"
+        },
+        "index.html.br": {
+          "bytes": 580,
+          "sha256": "396f91e506c1abfff2da44a36c579765ed716f9aae72f3ee1ec2be22943dd8d9"
+        },
+        "index.html.gz": {
+          "bytes": 763,
+          "sha256": "597ae91a5445df2392eb247c9630830bc43d616e153b393fb0ab8fe14a0c50b9"
+        },
+        "manifest.json": {
+          "bytes": 483,
+          "sha256": "04e4759340a5b441020e37655cd0f909ab0f3791a697264bc7617d5c229ef186"
+        },
+        "manifest.json.br": {
+          "bytes": 223,
+          "sha256": "03bb56aadb5b354bc670fb345070942ee700008a284671b02e1021a7161f23ea"
+        },
+        "manifest.json.gz": {
+          "bytes": 265,
+          "sha256": "a8c256964d7a715c120cd577c7ca0454f8d0f9ad2f84280d2c6759aafc7898c1"
+        },
+        "robots.txt": {
+          "bytes": 107,
+          "sha256": "95d044c6fdd598ad79d9c10a01a0f9bd63439e55854e4c5af7b54361d3d0abd4"
+        },
+        "sitemap.xml": {
+          "bytes": 477,
+          "sha256": "3b48c9e9c7ddc140dc6a17622607e6641668bbf45b65bd5313133aa047ef45f9"
+        }
+      }
+    }
+  },
+  "data_repository": "Spectrollay/data",
+  "data_commit": "301867321980863fd6595c1560f1d97d1a93f03c",
+  "data_files": {
+    "bedrock_main.json": {
+      "source": "inputs/embedded/spectrollay/bedrock_main.json",
+      "upstream_path": "minecraft_repository/bedrock_main.json",
+      "bytes": 22417,
+      "sha256": "ed56f13c85e152e145945de60951b992f8fd0924a3d29fdde73723840a97552a"
+    },
+    "bedrock_versions.json": {
+      "source": "inputs/embedded/spectrollay/bedrock_versions.jsonc",
+      "upstream_path": "minecraft_repository/bedrock_versions.json",
+      "bytes": 415836,
+      "sha256": "b3958df7f4dad0a32b6c3da1d605762616d9da778899ab815cc334f278f4af67"
+    },
+    "database.xml": {
+      "source": "inputs/embedded/spectrollay/database.xml",
+      "upstream_path": "minecraft_repository/database.xml",
+      "bytes": 57083,
+      "sha256": "d9f874cbf4a1c182dc552f1bb52a56f27574ee36b1734adda3a04fdc91dc6f58"
+    },
+    "donors.json": {
+      "source": "inputs/embedded/spectrollay/donors.json",
+      "upstream_path": "minecraft_repository/donors.json",
+      "bytes": 2231,
+      "sha256": "c70e6db215a4e85c05c9aea47b0d4d4072d06592c81b49def326255883266067"
+    },
+    "messages.xml": {
+      "source": "inputs/embedded/spectrollay/messages.xml",
+      "upstream_path": "minecraft_repository/messages.xml",
+      "bytes": 1442,
+      "sha256": "1600a02c781466434c1c57ac90980f5cb2f100c50ca534cde2c34a9e59f4f40d"
+    },
+    "reciprocal_links.json": {
+      "source": "inputs/embedded/spectrollay/reciprocal_links.jsonc",
+      "upstream_path": "minecraft_repository/reciprocal_links.json",
+      "bytes": 2512,
+      "sha256": "e89bc40bdaedabfdba36f9720f7b47f000d30b952fc7e692961abb7f503ad328"
+    }
+  },
+  "local_status": {
+    "source": "cloud/embedded/spectrollay-status.xml",
+    "bytes": 2625,
+    "sha256": "8bbfd5bd42ff677ed8ead9a87393d0fd0e4cb4cd48a4a7ab024641e4d60ef109"
+  },
+  "artwork": {
+    "source": "inputs/embedded/artwork/KeyArt.jpg",
+    "repository": "Minecraft-Kit/mclang_cn",
+    "commit": "b130a0f586849cd2fcf572625edd00cf87bd06ef",
+    "upstream_path": "KeyArt.jpg",
+    "bytes": 281396,
+    "sha256": "7cd70d9076fd9a9d7e32e426efec875da39f7174e385eecd2f6e0f02893b3015"
+  },
+  "education_placeholder": {
+    "content": "[]\n",
+    "reason": "Existing explicit compatibility policy, not a claim of collected education releases."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "b1.5",
+      "channel": "old",
+      "route": "download/java/legacy/b1-5/index.html",
+      "publication_sha256": "46c3c797d483483bf172fdac37d8e5867084f6def298a4663842cd44249f6802",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://launcher.mojang.com/v1/objects/f5ce1699cd728213c21054fa2f1490d162b002b4/client.jar",
+          "count_key": "5102b9d19859f441",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方"
+            ],
+            "label": "b1.5 · 1.31 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/b1.5/client",
+          "count_key": "dcf4c10b58cfedc5",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像"
+            ],
+            "label": "b1.5 · 1.31 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

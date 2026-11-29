@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "2.0-red",
+      "channel": "special",
+      "route": "download/java/2-0/2-0-red/index.html",
+      "publication_sha256": "f2dc1e9a5ccf9a0718d5fdeb1c0343891bb234de615a68811a6e9cbf957733e6",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-april-fools/2.0-red.jar",
+          "count_key": "5dac498717e36a2d",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "2.0-red · 5.31 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

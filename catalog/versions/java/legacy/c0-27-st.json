@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "c0.27_st",
+      "channel": "old",
+      "route": "download/java/legacy/c0-27-st/index.html",
+      "publication_sha256": "e28d5ca06df315c3f3883b6c3c073eb46a9e0b6a1deab190a3380e36e7d0f8b4",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-classic/c0.27_st.jar",
+          "count_key": "5b969e0305d99a09",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "c0.27_st · 274.14 KB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

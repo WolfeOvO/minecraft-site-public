@@ -1,0 +1,180 @@
+/* Version navigation: left app icons, upper-right wordmark, lower-right version. */
+.md-typeset .ore-version-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:18px;margin:20px 0 28px;min-width:0}
+.ore-version-grid-item{position:relative;display:grid;min-width:0;margin:0;padding:0}
+/* Preserve historic heading IDs and outline targets without duplicate labels. */
+.md-typeset .ore-version-grid-item>.ore-version-group-heading{position:absolute;top:0;left:0;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;scroll-margin-top:75px}
+body[data-renderer="standalone-ore"] .md-typeset .ore-version-grid .ore-version-card{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr);grid-template-rows:minmax(36px,auto) auto;align-items:stretch;gap:10px 16px;width:100%;height:auto;min-width:0;min-height:164px;margin:0;padding:16px 18px 20px;color:var(--ore-face-ink);text-align:right;line-height:1.5;white-space:normal;text-decoration:none;background:transparent;box-shadow:none}
+body[data-renderer="standalone-ore"] .md-typeset .ore-version-grid .ore-version-card:hover{background:transparent;color:var(--ore-face-ink);box-shadow:none}
+
+html[data-ore-theme] body[data-renderer="standalone-ore"] .md-typeset .ore-version-grid .ore-version-card{color:var(--ore-face-ink)}
+.ore-version-card-image{display:contents}
+.ore-version-card-image .ore-version-card-logo{grid-column:2;grid-row:1;align-self:start;justify-self:end;display:block;width:100%;height:52px;max-width:240px;min-width:0;object-fit:contain;object-position:right top}
+.ore-version-app-icons{grid-column:1;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:72px;min-width:0;padding-bottom:12px}
+.ore-version-app-icon-item{display:flex;align-items:center;justify-content:center;min-width:0;max-width:72px}
+.ore-version-card-image .ore-version-app-icon{display:block;width:64px;height:64px;object-fit:contain;image-rendering:pixelated}
+.ore-version-app-icons:has(> :nth-child(2)) .ore-version-app-icon{width:48px;height:48px}
+.ore-version-card-fallback{font-size:42px;font-weight:800;color:#48494a}
+.ore-version-card-copy{grid-column:2;grid-row:2;display:flex;flex-direction:column;align-items:flex-end;align-self:end;justify-content:flex-end;gap:4px;min-width:0;padding:0;text-align:right}
+.ore-version-card-title{font-size:22px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.ore-version-card-count{font-size:13px;font-weight:400;line-height:1.6;color:#313233;overflow-wrap:anywhere}
+.ore-version-card-separator{display:none}
+.ore-version-card-arrow{position:absolute;left:46px;bottom:14px;width:16px;height:16px;color:currentColor}
+.ore-version-card-arrow svg{display:block;width:100%;height:100%;fill:currentColor}
+
+@media(min-width:720px) and (max-width:1199px){.md-typeset .ore-version-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:719px){.md-typeset .ore-version-grid{grid-template-columns:minmax(0,1fr);gap:16px;margin:18px 0 24px}}
+@media(max-width:389px){body[data-renderer="standalone-ore"] .md-typeset .ore-version-grid .ore-version-card{grid-template-columns:60px minmax(0,1fr);column-gap:10px;padding-left:12px;padding-right:12px}.ore-version-app-icons{width:60px}.ore-version-card-image .ore-version-app-icon{width:56px;height:56px}.ore-version-card-arrow{left:34px}.ore-version-card-title{font-size:20px}}
+
+/* History media stays inside a compact namecard; metadata is not a gallery. */
+.ore-version-card-image.ore-history-media{display:contents}
+.ore-history-media .ore-history-figure{display:flex;align-items:center;justify-content:center;gap:0;min-width:0;width:100%;max-width:100%}
+.ore-history-media .ore-history-caption,.ore-history-media .ore-history-note{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ore-history-media>.ore-version-app-icons{grid-column:1;grid-row:1 / span 2;display:flex;flex-direction:column;align-self:center;align-items:center;justify-content:center;width:72px;gap:8px;padding:0 0 14px}
+.ore-history-media .ore-version-app-icon{width:56px;height:56px}
+.ore-history-media>.ore-version-app-icons:has(> :nth-child(2)) .ore-version-app-icon{width:44px;height:44px}
+.ore-history-media>.ore-version-app-icons:has(> :nth-child(3)){display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px 4px}
+.ore-history-media>.ore-version-app-icons:has(> :nth-child(3))>.ore-history-figure{flex:0 0 32px;width:32px}
+.ore-history-media>.ore-version-app-icons:has(> :nth-child(3)) .ore-version-app-icon{width:32px;height:32px}
+.ore-history-media>.ore-history-wordmarks{grid-column:2;grid-row:1;align-self:start;justify-self:end;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:6px;width:100%;max-width:240px;min-width:0}
+.ore-history-media>.ore-history-wordmarks.ore-history-multiple{display:flex;flex-direction:column;align-items:flex-end;gap:4px;height:auto;isolation:isolate}
+.ore-history-media>.ore-history-wordmarks.ore-history-multiple>.ore-history-figure{position:relative;flex:none;top:auto;right:auto;width:100%;max-width:240px;height:24px;margin:0;justify-content:flex-end;z-index:auto}
+.ore-history-media .ore-history-wordmarks .ore-version-card-logo{display:block;grid-area:auto;width:100%;max-width:240px;min-width:0;height:32px;object-fit:contain;object-position:right center}
+.ore-history-media .ore-history-wordmarks.ore-history-multiple .ore-version-card-logo{height:24px}
+@media(max-width:389px){.ore-history-media>.ore-version-app-icons{width:60px}.ore-history-media>.ore-version-app-icons:has(> :nth-child(3))>.ore-history-figure{flex-basis:27px;width:27px}.ore-history-media>.ore-version-app-icons:has(> :nth-child(3)) .ore-version-app-icon{width:27px;height:27px}}
+/* 三个应用图标：竖直排成一列，避免 2+1 缺口（用户 2026-11-17 反馈） */
+.ore-history-media>.ore-version-app-icons:has(> :nth-child(3)){flex-direction:column;flex-wrap:nowrap;gap:5px}
+.ore-history-media>.ore-version-app-icons:has(> :nth-child(3))>.ore-history-figure{flex:0 0 auto;width:28px}
+.ore-history-media>.ore-version-app-icons:has(> :nth-child(3)) .ore-version-app-icon{width:28px;height:28px}
+@media(max-width:389px){.ore-history-media>.ore-version-app-icons:has(> :nth-child(3)){gap:4px}.ore-history-media>.ore-version-app-icons:has(> :nth-child(3))>.ore-history-figure{width:25px}.ore-history-media>.ore-version-app-icons:has(> :nth-child(3)) .ore-version-app-icon{width:25px;height:25px}}
+/* 大版本更新徽标：该大版本自己的更新 logo，替换通用年代字标 */
+.ore-version-card-image.ore-update-media{display:contents}
+.ore-update-media .ore-update-logo{grid-column:2;grid-row:1;align-self:start;justify-self:end;display:block;width:100%;max-width:240px;height:64px;object-fit:contain;object-position:right center}
+/* 手机：没有应用图标的卡片不再保留 72px 空列，字标／更新徽标按卡片宽度铺满 */
+@media(max-width:719px){
+ body[data-renderer="standalone-ore"] .md-typeset .ore-version-grid .ore-version-card:not(:has(.ore-version-app-icons)){grid-template-columns:minmax(0,1fr);min-height:142px}
+ body[data-renderer="standalone-ore"] .md-typeset .ore-version-grid .ore-version-card:not(:has(.ore-version-app-icons)) .ore-version-card-copy,
+ body[data-renderer="standalone-ore"] .md-typeset .ore-version-grid .ore-version-card:not(:has(.ore-version-app-icons)) .ore-history-wordmarks,
+ body[data-renderer="standalone-ore"] .md-typeset .ore-version-grid .ore-version-card:not(:has(.ore-version-app-icons)) .ore-update-media .ore-update-logo{grid-column:1}
+ body[data-renderer="standalone-ore"] .md-typeset .ore-version-grid .ore-version-card:not(:has(.ore-version-app-icons)) .ore-history-wordmarks{max-width:none;width:100%}
+ body[data-renderer="standalone-ore"] .md-typeset .ore-version-grid .ore-version-card:not(:has(.ore-version-app-icons)) .ore-history-wordmarks .ore-version-card-logo{width:100%;max-width:none;height:auto;max-height:56px}
+ body[data-renderer="standalone-ore"] .md-typeset .ore-version-grid .ore-version-card:not(:has(.ore-version-app-icons)) .ore-history-wordmarks.ore-history-multiple>.ore-history-figure{height:34px}
+ body[data-renderer="standalone-ore"] .md-typeset .ore-version-grid .ore-version-card:not(:has(.ore-version-app-icons)) .ore-history-wordmarks.ore-history-multiple .ore-version-card-logo{width:auto;max-height:34px}
+ .ore-update-media .ore-update-logo{max-width:none;height:72px}
+}
+/* Entry-page outline uses the spare left toolbar slot, never card content. */
+@media(max-width:1199px){
+ body[data-renderer="standalone-ore"]:has(.ore-version-grid) .ore-outline-trigger{position:fixed;top:0;left:44px;right:auto;bottom:auto;width:44px;min-width:44px;height:40px;margin:0;padding:10px;border:0;border-right:2px solid #1e1e1f;z-index:65;background:#313233;color:#fff;box-shadow:inset -1px 0 #ffffff22;font-size:0;gap:0}
+ body[data-renderer="standalone-ore"]:has(.ore-version-grid) .ore-outline-trigger>span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ body[data-renderer="standalone-ore"]:has(.ore-version-grid) .ore-outline-trigger::before{content:none}
+ body[data-renderer="standalone-ore"]:has(.ore-version-grid) .ore-outline-trigger svg{display:none}
+ body[data-renderer="standalone-ore"]:has(.ore-version-grid) .ore-outline-trigger::after{content:"";display:block;width:20px;height:20px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M2 3h3v3H2zm6 0h14v3H8zM2 10h3v3H2zm6 0h14v3H8zM2 17h3v3H2zm6 0h14v3H8z'/%3E%3C/svg%3E") center/contain no-repeat}
+ body[data-renderer="standalone-ore"]:has(.ore-version-grid) .ore-outline-trigger:is(:hover,:focus-visible){background:#d0d1d4;color:#000}
+ body[data-renderer="standalone-ore"]:has(.ore-version-grid) .ore-outline-trigger:is(:active,.ore-pressed):not(:disabled):not([aria-disabled=true]){padding:10px;background:#b1b2b5;color:#000}
+ body[data-renderer="standalone-ore"]:has(.ore-version-grid) .ore-outline-trigger:focus-visible{outline:2px solid #a0e081;outline-offset:-3px}
+}
+
+
+/* Back-to-top uses a toolbar slot instead of covering version cards. */
+body[data-renderer="standalone-ore"]:has(.ore-version-grid) .ore-appbar{grid-template-columns:88px minmax(0,1fr) 132px}
+body[data-renderer="standalone-ore"]:has(.ore-version-grid) .ore-top{position:fixed;top:0;right:88px;left:auto;bottom:auto;z-index:65;display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:40px;margin:0;padding:10px;border:0;border-left:2px solid #1e1e1f;background:#313233;color:#fff;box-shadow:inset 1px 0 #ffffff22;transform:none;transition:opacity 100ms,visibility 100ms;font-size:0;gap:0}
+body[data-renderer="standalone-ore"]:has(.ore-version-grid) .ore-top::before{content:none}
+body[data-renderer="standalone-ore"]:has(.ore-version-grid) .ore-top>span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body[data-renderer="standalone-ore"]:has(.ore-version-grid) .ore-top svg{display:block;width:20px;height:20px;flex:none}
+body[data-renderer="standalone-ore"]:has(.ore-version-grid) .ore-top[hidden]{transform:none;opacity:0;visibility:hidden;pointer-events:none}
+body[data-renderer="standalone-ore"]:has(.ore-version-grid) .ore-top:is(:hover,:focus-visible){background:#d0d1d4;color:#000}
+body[data-renderer="standalone-ore"]:has(.ore-version-grid) .ore-top:is(:active,.ore-pressed):not(:disabled):not([aria-disabled=true]){padding:10px;background:#b1b2b5;color:#000}
+body[data-renderer="standalone-ore"]:has(.ore-version-grid) .ore-top:focus-visible{outline:2px solid #a0e081;outline-offset:-3px}
+@media(max-width:389px){body[data-renderer="standalone-ore"]:has(.ore-version-grid) .ore-brand{font-size:15px;gap:4px}body[data-renderer="standalone-ore"]:has(.ore-version-grid) .ore-brand img{width:20px;height:20px}}
+
+/* Version directories are information panels, not full-face controls. */
+.ore-version-browser{--version-surface:#313233;--version-line:#58585a;--version-muted:#d0d1d4;min-width:0}
+.ore-version-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 0;padding:10px 0;border-bottom:1px solid var(--version-line);font-size:13px;color:var(--version-muted)}
+.ore-version-toolbar[hidden]{display:none}
+.ore-version-switch{display:flex;gap:8px;flex-wrap:wrap}
+.ore-version-switch button{min-height:44px;margin:0;font-size:13px}
+.ore-version-switch button[aria-pressed="true"]{--ore-face-bg:#3c8527;--ore-face-hover:#2a641c;--ore-face-ink:#fff}
+body[data-renderer="standalone-ore"] .md-typeset .ore-version-browser .ore-version-card{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:12px;min-height:0;height:auto;padding:16px;margin:0;text-align:left;color:#fff;background:var(--version-surface);border:1px solid #1e1e1f;box-shadow:inset 1px 1px #ffffff18;cursor:default}
+body[data-renderer="standalone-ore"] .md-typeset .ore-version-browser .ore-version-card:hover{color:#fff;background:var(--version-surface);box-shadow:inset 1px 1px #ffffff18}
+.ore-version-browser .ore-version-card-image,.ore-version-browser .ore-version-card-image.ore-history-media,.ore-version-browser .ore-version-card-image.ore-update-media{display:flex;grid-area:auto;align-items:center;justify-content:space-between;gap:12px;min-width:0;width:100%}
+.ore-version-browser .ore-history-media>.ore-version-app-icons{display:flex;flex-direction:column;gap:4px;width:36px;padding:0;flex:none}
+.ore-version-browser .ore-history-media .ore-version-app-icon{width:32px;height:32px}
+.ore-version-browser .ore-history-media>.ore-version-app-icons:has(> :nth-child(2)) .ore-version-app-icon{width:28px;height:28px}
+.ore-version-browser .ore-history-media>.ore-version-app-icons:has(> :nth-child(3)) .ore-version-app-icon{width:24px;height:24px}
+.ore-version-browser .ore-history-media>.ore-history-wordmarks,.ore-version-browser .ore-history-media>.ore-history-wordmarks.ore-history-multiple{display:flex;flex-direction:column;align-items:flex-end;gap:5px;max-width:180px;width:100%;height:auto;grid-area:auto}
+.ore-version-browser .ore-history-media>.ore-history-wordmarks.ore-history-multiple>.ore-history-figure{height:20px;max-width:180px}
+.ore-version-browser .ore-history-media .ore-history-wordmarks .ore-version-card-logo{height:26px;width:100%;max-width:180px;object-fit:contain;object-position:right center}
+.ore-version-browser .ore-history-media .ore-history-wordmarks.ore-history-multiple .ore-version-card-logo{height:20px}
+.ore-version-browser .ore-update-media .ore-update-logo{width:100%;max-width:180px;height:48px;object-fit:contain;object-position:right center;grid-area:auto}
+.ore-version-browser .ore-version-card-copy{grid-area:auto;align-items:flex-start;align-self:start;justify-content:start;text-align:left;gap:5px}
+.ore-version-browser[data-version-view="cards"]{--version-media-height:288px;--version-icons-height:160px;--version-wordmarks-height:112px}
+body[data-renderer="standalone-ore"] .md-typeset .ore-version-browser[data-version-view="cards"] .ore-version-card{grid-template-rows:var(--version-media-height) minmax(0,1fr) auto;height:100%;align-self:stretch}
+.ore-version-browser[data-version-view="cards"] .ore-version-card-image,
+.ore-version-browser[data-version-view="cards"] .ore-version-card-image.ore-history-media,
+.ore-version-browser[data-version-view="cards"] .ore-version-card-image.ore-update-media{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--version-icons-height) var(--version-wordmarks-height);height:var(--version-media-height);gap:16px;align-items:center}
+.ore-version-browser[data-version-view="cards"] .ore-version-card-image:not(:has(.ore-version-app-icons)){grid-template-rows:minmax(0,1fr)}
+.ore-version-browser[data-version-view="cards"] .ore-history-media>.ore-version-app-icons,
+.ore-version-browser[data-version-view="cards"] .ore-history-media>.ore-version-app-icons:has(> :nth-child(3)){--app-icon-size:160px;grid-column:1;grid-row:1;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;width:100%;height:var(--version-icons-height);gap:16px;padding:0;align-self:center}
+.ore-version-browser[data-version-view="cards"] .ore-history-media>.ore-version-app-icons:has(> :nth-child(2)){--app-icon-size:144px}
+.ore-version-browser[data-version-view="cards"] .ore-history-media>.ore-version-app-icons:has(> :nth-child(3)){--app-icon-size:104px;gap:12px}
+.ore-version-browser[data-version-view="cards"] .ore-history-media>.ore-version-app-icons:has(> :nth-child(4)){--app-icon-size:80px;gap:10px}
+.ore-version-browser[data-version-view="cards"] .ore-history-media>.ore-version-app-icons>.ore-history-figure,
+.ore-version-browser[data-version-view="cards"] .ore-history-media>.ore-version-app-icons:has(> :nth-child(3))>.ore-history-figure{flex:1 1 0;width:auto;max-width:var(--app-icon-size);min-width:0}
+.ore-version-browser[data-version-view="cards"] .ore-history-media .ore-version-app-icon,
+.ore-version-browser[data-version-view="cards"] .ore-history-media>.ore-version-app-icons:has(> :nth-child(2)) .ore-version-app-icon,
+.ore-version-browser[data-version-view="cards"] .ore-history-media>.ore-version-app-icons:has(> :nth-child(3)) .ore-version-app-icon,
+.ore-version-browser[data-version-view="cards"] .ore-history-media>.ore-version-app-icons:has(> :nth-child(4)) .ore-version-app-icon{display:block;width:100%;height:auto;aspect-ratio:1;max-width:100%;max-height:var(--version-icons-height);object-fit:contain}
+.ore-version-browser[data-version-view="cards"] .ore-history-media>.ore-history-wordmarks,
+.ore-version-browser[data-version-view="cards"] .ore-history-media>.ore-history-wordmarks.ore-history-multiple{grid-column:1;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(var(--history-count,1),minmax(0,1fr));align-items:center;gap:8px;width:100%;max-width:none;height:100%;min-height:0}
+.ore-version-browser[data-version-view="cards"] .ore-history-media>.ore-history-wordmarks.ore-history-multiple:has(> :nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px 12px}
+.ore-version-browser[data-version-view="cards"] .ore-history-media>.ore-history-wordmarks.ore-history-multiple:has(> :nth-child(5)){grid-template-rows:repeat(3,minmax(0,1fr))}
+.ore-version-browser[data-version-view="cards"] .ore-history-media>.ore-history-wordmarks>.ore-history-figure,
+.ore-version-browser[data-version-view="cards"] .ore-history-media>.ore-history-wordmarks.ore-history-multiple>.ore-history-figure{display:flex;justify-content:center;align-items:center;width:100%;max-width:none;height:100%;min-height:0}
+.ore-version-browser[data-version-view="cards"] .ore-history-media .ore-history-wordmarks .ore-version-card-logo,
+.ore-version-browser[data-version-view="cards"] .ore-history-media .ore-history-wordmarks.ore-history-multiple .ore-version-card-logo{width:100%;max-width:none;height:100%;max-height:88px;min-height:0;object-fit:contain;object-position:center}
+.ore-version-browser[data-version-view="cards"] .ore-update-media .ore-update-logo{grid-column:1;grid-row:2;width:100%;max-width:none;height:100%;max-height:128px;object-fit:contain;object-position:center}
+.ore-version-browser[data-version-view="cards"] .ore-version-card-image:not(:has(.ore-version-app-icons))>.ore-history-wordmarks,
+.ore-version-browser[data-version-view="cards"] .ore-version-card-image:not(:has(.ore-version-app-icons))>.ore-update-logo{grid-column:1;grid-row:1;height:100%;max-height:100%}
+.ore-version-browser[data-version-view="cards"] .ore-version-card-image:not(:has(.ore-version-app-icons))>.ore-history-wordmarks{height:auto;max-height:184px;align-self:center}
+.ore-version-browser[data-version-view="cards"] .ore-version-card-image:not(:has(img)){display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center}
+.ore-version-browser[data-version-view="cards"] .ore-version-card-image:not(:has(img))>.ore-history-note{position:static;display:block;grid-column:1;grid-row:1;width:auto;height:auto;max-width:100%;margin:0;padding:12px;overflow:visible;clip-path:none;white-space:normal;color:var(--version-muted);font-size:13px}
+.ore-version-browser[data-version-view="cards"] .ore-version-card-copy{align-self:stretch}
+.ore-version-browser[data-version-view="cards"] .ore-version-go{align-self:end}
+.ore-version-browser .ore-version-card-title{font-size:20px;color:#fff}
+.ore-version-browser .ore-version-card-count{font-size:13px;color:#a0e081}
+.ore-version-card-range,.ore-version-card-themes{display:block;font-size:12px;line-height:1.7;color:var(--version-muted);overflow-wrap:anywhere}
+.md-typeset .ore-version-go{display:inline-flex;align-items:center;justify-content:flex-start;align-self:end;justify-self:start;min-height:44px;padding:6px 0;color:#a0e081;text-decoration:none;font-size:14px;font-weight:600}
+.md-typeset .ore-version-go:hover{text-decoration:underline;text-underline-offset:4px;color:#fff}
+.ore-version-go:focus-visible{outline:2px solid #a0e081;outline-offset:3px}
+.md-typeset .ore-version-browser[data-version-view="list"] .ore-version-grid{grid-template-columns:minmax(0,1fr);gap:0;margin:0 0 24px}
+body[data-renderer="standalone-ore"] .md-typeset .ore-version-browser[data-version-view="list"] .ore-version-card{grid-template-columns:150px minmax(0,1fr);grid-template-rows:1fr auto;gap:0 20px;border:0;border-bottom:1px solid var(--version-line);box-shadow:none;background:transparent;padding:16px 4px}
+.ore-version-browser[data-version-view="list"] .ore-version-card-image{grid-column:1;grid-row:1 / span 2;align-self:center}
+.ore-version-browser[data-version-view="list"] .ore-version-card-copy{grid-column:2;grid-row:1}
+.ore-version-browser[data-version-view="list"] .ore-version-go{grid-column:2;grid-row:2}
+.ore-version-browser[data-version-view="list"] .ore-history-media>.ore-history-wordmarks{max-width:100px}
+.ore-version-browser[data-version-view="list"] .ore-update-media .ore-update-logo{max-width:110px;height:42px}
+@media(max-width:719px){
+ .md-typeset .ore-version-browser .ore-version-grid{gap:10px}
+ body[data-renderer="standalone-ore"] .md-typeset .ore-version-browser[data-version-view="list"] .ore-version-card{grid-template-columns:70px minmax(0,1fr);gap:0 12px;padding:14px 0}
+ .ore-version-browser[data-version-view="list"] .ore-version-card-image{flex-direction:column;justify-content:center;gap:8px}
+ .ore-version-browser[data-version-view="list"] .ore-history-media>.ore-history-wordmarks{max-width:70px}
+ .ore-version-browser[data-version-view="list"] .ore-history-media .ore-history-wordmarks .ore-version-card-logo{height:auto;max-height:22px}
+ .ore-version-browser[data-version-view="list"] .ore-update-media .ore-update-logo{max-width:70px;height:auto;max-height:40px}
+ .ore-version-browser .ore-version-card-title{font-size:18px}
+ .ore-version-card-range,.ore-version-card-themes{font-size:12px}
+ .ore-version-browser[data-version-view="cards"]{--version-media-height:264px;--version-icons-height:144px;--version-wordmarks-height:104px}
+}
+@media(prefers-reduced-motion:no-preference){.ore-version-go{transition:color 100ms}}
+
+/* Dense list: actions stay below the facts; no truncation of historical context. */
+body[data-renderer="standalone-ore"] .md-typeset .ore-version-browser[data-version-view="list"] .ore-version-card{padding-top:10px;padding-bottom:10px}
+.ore-version-browser[data-version-view="list"] .ore-version-card-copy{gap:2px}
+.ore-version-browser[data-version-view="list"] .ore-version-go{padding-block:0;min-height:40px}
+.ore-version-browser[data-version-view="list"] .ore-version-card-range{display:inline}
+.ore-version-browser[data-version-view="list"] .ore-version-card-themes{line-height:1.6}
+@media(max-width:719px){
+ .ore-version-browser[data-version-view="list"] .ore-version-card-title{font-size:18px}
+ .ore-version-browser[data-version-view="list"] .ore-version-card-count{font-size:12px}
+ .ore-version-browser[data-version-view="list"] .ore-version-card-range{font-size:11px;line-height:1.5}
+ .ore-version-browser[data-version-view="list"] .ore-version-card-themes{font-size:12px}
+ .ore-version-browser[data-version-view="list"] .ore-version-go{min-height:44px}
+}

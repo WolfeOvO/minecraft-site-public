@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "c0.0.22a_05",
+      "channel": "old",
+      "route": "download/java/legacy/c0-0-22a-05/index.html",
+      "publication_sha256": "b1068e0806284ce0cd806b6908d6f978d24457a67935783e579d224fc7793241",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-classic/c0.0.22a_05.jar",
+          "count_key": "7d6a8d1f1a4751a9",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "c0.0.22a_05 · 174.63 KB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

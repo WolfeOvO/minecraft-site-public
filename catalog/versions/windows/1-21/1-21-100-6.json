@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.21.100.6",
+      "channel": "release",
+      "route": "download/windows/1-21/1-21-100-6/index.html",
+      "publication_sha256": "8de4d487706a3b9a3bf7a7d95ca54eabaf95ba709e7f0a45dd6e3c13b132c689",
+      "offers": [
+        {
+          "source_id": "mcdl",
+          "url": "https://www.123912.com/s/N6mrVv-KSN23",
+          "count_key": "d9f6b46abd83dcc7",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "123 云盘"
+            ],
+            "label": "1.21.10006.0 · 895.03 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://www.123912.com/s/N6mrVv-0SN23",
+          "count_key": "497b8e5287f4808c",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "123 云盘"
+            ],
+            "label": "1.21.100 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://www.123865.com/s/N6mrVv-0SN23",
+          "count_key": "08340d7a7cfd2d6f",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "www.123865.com"
+            ],
+            "label": "1.21.100 0"
+          }
+        },
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/stable?v=1.21.100.6",
+          "count_key": "ff59d0b5f42eae23",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.21.100.6 0"
+          }
+        },
+        {
+          "source_id": "ganquan",
+          "url": "https://www.123912.com/s/ToF9-Is5w3",
+          "count_key": "ee249e7437992f48",
+          "presentation": {
+            "source_label": "甘泉",
+            "ancestors": [
+              "甘泉"
+            ],
+            "label": "1.21.100.6 · 895.03 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

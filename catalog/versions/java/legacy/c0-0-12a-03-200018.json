@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "c0.0.12a_03-200018",
+      "channel": "old",
+      "route": "download/java/legacy/c0-0-12a-03-200018/index.html",
+      "publication_sha256": "e67b3c9709946f955c085650ff35e61a75e73547dfad6552a89ec6d96d2abc10",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-classic/c0.0.12a_03-200018.jar",
+          "count_key": "b6e21a713ed987e7",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "c0.0.12a_03-200018 · 45.46 KB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

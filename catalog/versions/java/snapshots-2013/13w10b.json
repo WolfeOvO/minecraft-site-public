@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "13w10b",
+      "channel": "snapshot",
+      "route": "download/java/snapshots-2013/13w10b/index.html",
+      "publication_sha256": "3da22f56d11ef93b10bd9bcbff732b231ebdef2e05520eb06d2e27c787045f34",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w10b.jar",
+          "count_key": "ba4c99fa13c524a0",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "13w10b · 5.3 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

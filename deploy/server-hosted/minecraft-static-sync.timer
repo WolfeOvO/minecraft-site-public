@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodic GitHub Minecraft publication synchronization
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=10min
+Persistent=true
+Unit=minecraft-static-sync.service
+
+[Install]
+WantedBy=timers.target

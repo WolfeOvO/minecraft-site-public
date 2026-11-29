@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.19.35.0",
+      "channel": "beta",
+      "route": "download/windows/1-19/1-19-35-0/index.html",
+      "publication_sha256": "7db251fbafa09e5918d438c6f9199448a114a741cf1bb5646a236b025a72db58",
+      "offers": [
+        {
+          "source_id": "nullatom",
+          "url": "https://res.nullatom.com/Minecraft/UWP/Beta_1.19.35.0.Appx",
+          "count_key": "db02a996da670f70",
+          "presentation": {
+            "source_label": "NullAtom",
+            "ancestors": [
+              "NullAtom"
+            ],
+            "label": "1.19.35.0 · 788.14 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+/* Preserve Varlet private-use icons while the shared fleet font styles ordinary text. */
+@layer bbk-icon-font {
+  .var-icon--set, .var-icon--set::before, .var-icon--set::after {
+    font-family: "varlet-icons" !important;
+  }
+}

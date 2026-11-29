@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "c0.0.23a_01",
+      "channel": "old",
+      "route": "download/java/legacy/c0-0-23a-01/index.html",
+      "publication_sha256": "7ca8988c0e2b5c5b3e808f7dbe69e537f2c20a9ad7d03af2d6af30d5814681c3",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-classic/c0.0.23a_01.jar",
+          "count_key": "14ad66831d0fdbe2",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "c0.0.23a_01 · 189.04 KB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

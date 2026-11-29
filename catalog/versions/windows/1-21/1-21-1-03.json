@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.21.1.03",
+      "channel": "release",
+      "route": "download/windows/1-21/1-21-1-03/index.html",
+      "publication_sha256": "8f2809f055a9e910ec62143a2d0027bd6ce4d39291213226f0b1a32f634d5bc6",
+      "offers": [
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/stable?v=1.21.1.03",
+          "count_key": "4980e7fbd858dc00",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.21.1.03 0"
+          }
+        },
+        {
+          "source_id": "ganquan",
+          "url": "https://www.123912.com/s/ToF9-Js5w3",
+          "count_key": "bfeab3e1f786cfc0",
+          "presentation": {
+            "source_label": "甘泉",
+            "ancestors": [
+              "甘泉"
+            ],
+            "label": "1.21.1.03 · 1.05 GB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

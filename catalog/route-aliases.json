@@ -1,0 +1,572 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "platform": "android",
+      "route": "download/android/26-x/26-66/index.html",
+      "target": "download/android/26-x/26-66-1/index.html",
+      "publication_commit": "eb32aa24c9f9683cf25c7ca5e8356889c0a19be1",
+      "publication_sha256": "091069f4819770ae0dd6134515730194240e1955c3ecd9d6f1b360d3db8621c1",
+      "search_aliases": [
+        "26.66",
+        "26.66.1"
+      ],
+      "evidence": {
+        "same_title": "26.66.1 正式版",
+        "original_downloads_preserved": 45,
+        "target_downloads": 46,
+        "same_editorial_text": true,
+        "target_html_sha256": "4e34f84ed48d2c256f54d968f88ca6712f06a5346c05d02385c1124e4d04d006"
+      },
+      "compatibility": {
+        "route": "download/android/26-x/26-66/index.html",
+        "sha256": "091069f4819770ae0dd6134515730194240e1955c3ecd9d6f1b360d3db8621c1",
+        "ids": [
+          "__skip",
+          "android-26661",
+          "_1",
+          "__tabbed_1_1",
+          "__tabbed_1_2",
+          "__tabbed_1_3",
+          "__tabbed_1_4",
+          "__tabbed_2_1",
+          "__tabbed_2_2",
+          "__tabbed_3_1",
+          "__tabbed_3_2",
+          "__tabbed_3_3",
+          "__tabbed_3_4",
+          "__tabbed_3_5",
+          "__tabbed_3_6",
+          "__tabbed_3_7",
+          "__tabbed_4_1",
+          "__tabbed_4_2",
+          "__tabbed_5_1",
+          "__tabbed_5_2",
+          "__tabbed_5_3",
+          "__tabbed_5_4",
+          "__tabbed_5_5",
+          "__tabbed_5_6",
+          "__tabbed_5_7",
+          "__tabbed_6_1",
+          "__tabbed_6_2",
+          "__tabbed_7_1",
+          "__tabbed_7_2",
+          "__tabbed_8_1",
+          "__tabbed_8_2",
+          "__tabbed_8_3",
+          "__tabbed_8_4",
+          "__tabbed_9_1",
+          "__tabbed_9_2",
+          "__tabbed_10_1",
+          "__tabbed_10_2",
+          "__tabbed_11_1",
+          "__tabbed_11_2",
+          "__tabbed_11_3",
+          "__tabbed_11_4",
+          "__tabbed_12_1",
+          "__tabbed_12_2",
+          "__tabbed_13_1",
+          "__tabbed_13_2",
+          "__tabbed_14_1",
+          "__tabbed_14_2",
+          "__tabbed_15_1",
+          "__tabbed_15_2",
+          "__tabbed_15_3",
+          "__tabbed_15_4",
+          "__tabbed_16_1",
+          "__tabbed_16_2",
+          "__tabbed_16_3",
+          "__tabbed_16_4",
+          "__tabbed_17_1",
+          "__tabbed_17_2",
+          "__tabbed_17_3",
+          "_2"
+        ],
+        "headings": [
+          {
+            "level": 1,
+            "id": "android-26661",
+            "text": "26.66.1 正式版 ¶"
+          },
+          {
+            "level": 2,
+            "id": "_1",
+            "text": "下载 ¶"
+          },
+          {
+            "level": 2,
+            "id": "_2",
+            "text": "版本更新内容 ¶"
+          }
+        ],
+        "tabs": [
+          {
+            "id": "__tabbed_1_1",
+            "path": [
+              "MCDownload"
+            ]
+          },
+          {
+            "id": "__tabbed_1_2",
+            "path": [
+              "MCARC / zihao_il"
+            ]
+          },
+          {
+            "id": "__tabbed_1_3",
+            "path": [
+              "小布"
+            ]
+          },
+          {
+            "id": "__tabbed_1_4",
+            "path": [
+              "MCPELIFE"
+            ]
+          },
+          {
+            "id": "__tabbed_2_1",
+            "path": [
+              "MCDownload",
+              "ARMv8"
+            ]
+          },
+          {
+            "id": "__tabbed_2_2",
+            "path": [
+              "MCDownload",
+              "ARMv7"
+            ]
+          },
+          {
+            "id": "__tabbed_3_1",
+            "path": [
+              "MCDownload",
+              "ARMv8",
+              "OneDrive"
+            ]
+          },
+          {
+            "id": "__tabbed_3_2",
+            "path": [
+              "MCDownload",
+              "ARMv8",
+              "UC 网盘"
+            ]
+          },
+          {
+            "id": "__tabbed_3_3",
+            "path": [
+              "MCDownload",
+              "ARMv8",
+              "123 云盘"
+            ],
+            "target_path": [
+              "MCDownload",
+              "ARMv8",
+              "123云盘"
+            ]
+          },
+          {
+            "id": "__tabbed_3_4",
+            "path": [
+              "MCDownload",
+              "ARMv8",
+              "夸克网盘"
+            ]
+          },
+          {
+            "id": "__tabbed_3_5",
+            "path": [
+              "MCDownload",
+              "ARMv8",
+              "123 云盘（原 OneDrive_365）"
+            ],
+            "target_path": [
+              "MCDownload",
+              "ARMv8",
+              "123云盘（原 OneDrive_365）"
+            ]
+          },
+          {
+            "id": "__tabbed_3_6",
+            "path": [
+              "MCDownload",
+              "ARMv8",
+              "夸克网盘（原 OneDrive_365）"
+            ]
+          },
+          {
+            "id": "__tabbed_3_7",
+            "path": [
+              "MCDownload",
+              "ARMv8",
+              "移动云盘"
+            ]
+          },
+          {
+            "id": "__tabbed_4_1",
+            "path": [
+              "MCDownload",
+              "ARMv8",
+              "移动云盘",
+              "分享页"
+            ],
+            "target_path": [
+              "MCDownload",
+              "ARMv8",
+              "移动云盘"
+            ]
+          },
+          {
+            "id": "__tabbed_4_2",
+            "path": [
+              "MCDownload",
+              "ARMv8",
+              "移动云盘",
+              "本站解析页"
+            ]
+          },
+          {
+            "id": "__tabbed_5_1",
+            "path": [
+              "MCDownload",
+              "ARMv7",
+              "OneDrive"
+            ]
+          },
+          {
+            "id": "__tabbed_5_2",
+            "path": [
+              "MCDownload",
+              "ARMv7",
+              "UC 网盘"
+            ]
+          },
+          {
+            "id": "__tabbed_5_3",
+            "path": [
+              "MCDownload",
+              "ARMv7",
+              "123 云盘"
+            ],
+            "target_path": [
+              "MCDownload",
+              "ARMv7",
+              "123云盘"
+            ]
+          },
+          {
+            "id": "__tabbed_5_4",
+            "path": [
+              "MCDownload",
+              "ARMv7",
+              "夸克网盘"
+            ]
+          },
+          {
+            "id": "__tabbed_5_5",
+            "path": [
+              "MCDownload",
+              "ARMv7",
+              "123 云盘（原 OneDrive_365）"
+            ],
+            "target_path": [
+              "MCDownload",
+              "ARMv7",
+              "123云盘（原 OneDrive_365）"
+            ]
+          },
+          {
+            "id": "__tabbed_5_6",
+            "path": [
+              "MCDownload",
+              "ARMv7",
+              "夸克网盘（原 OneDrive_365）"
+            ]
+          },
+          {
+            "id": "__tabbed_5_7",
+            "path": [
+              "MCDownload",
+              "ARMv7",
+              "移动云盘"
+            ]
+          },
+          {
+            "id": "__tabbed_6_1",
+            "path": [
+              "MCDownload",
+              "ARMv7",
+              "移动云盘",
+              "分享页"
+            ],
+            "target_path": [
+              "MCDownload",
+              "ARMv7",
+              "移动云盘"
+            ]
+          },
+          {
+            "id": "__tabbed_6_2",
+            "path": [
+              "MCDownload",
+              "ARMv7",
+              "移动云盘",
+              "本站解析页"
+            ]
+          },
+          {
+            "id": "__tabbed_7_1",
+            "path": [
+              "MCARC / zihao_il",
+              "ARMv8"
+            ]
+          },
+          {
+            "id": "__tabbed_7_2",
+            "path": [
+              "MCARC / zihao_il",
+              "ARMv7"
+            ]
+          },
+          {
+            "id": "__tabbed_8_1",
+            "path": [
+              "MCARC / zihao_il",
+              "ARMv8",
+              "OneDrive"
+            ]
+          },
+          {
+            "id": "__tabbed_8_2",
+            "path": [
+              "MCARC / zihao_il",
+              "ARMv8",
+              "UC 网盘"
+            ]
+          },
+          {
+            "id": "__tabbed_8_3",
+            "path": [
+              "MCARC / zihao_il",
+              "ARMv8",
+              "123 云盘"
+            ]
+          },
+          {
+            "id": "__tabbed_8_4",
+            "path": [
+              "MCARC / zihao_il",
+              "ARMv8",
+              "夸克网盘"
+            ]
+          },
+          {
+            "id": "__tabbed_9_1",
+            "path": [
+              "MCARC / zihao_il",
+              "ARMv8",
+              "123 云盘",
+              "默认"
+            ]
+          },
+          {
+            "id": "__tabbed_9_2",
+            "path": [
+              "MCARC / zihao_il",
+              "ARMv8",
+              "123 云盘",
+              "原 OneDrive_365"
+            ]
+          },
+          {
+            "id": "__tabbed_10_1",
+            "path": [
+              "MCARC / zihao_il",
+              "ARMv8",
+              "夸克网盘",
+              "默认"
+            ]
+          },
+          {
+            "id": "__tabbed_10_2",
+            "path": [
+              "MCARC / zihao_il",
+              "ARMv8",
+              "夸克网盘",
+              "原 OneDrive_365"
+            ]
+          },
+          {
+            "id": "__tabbed_11_1",
+            "path": [
+              "MCARC / zihao_il",
+              "ARMv7",
+              "OneDrive"
+            ]
+          },
+          {
+            "id": "__tabbed_11_2",
+            "path": [
+              "MCARC / zihao_il",
+              "ARMv7",
+              "UC 网盘"
+            ]
+          },
+          {
+            "id": "__tabbed_11_3",
+            "path": [
+              "MCARC / zihao_il",
+              "ARMv7",
+              "123 云盘"
+            ]
+          },
+          {
+            "id": "__tabbed_11_4",
+            "path": [
+              "MCARC / zihao_il",
+              "ARMv7",
+              "夸克网盘"
+            ]
+          },
+          {
+            "id": "__tabbed_12_1",
+            "path": [
+              "MCARC / zihao_il",
+              "ARMv7",
+              "123 云盘",
+              "默认"
+            ]
+          },
+          {
+            "id": "__tabbed_12_2",
+            "path": [
+              "MCARC / zihao_il",
+              "ARMv7",
+              "123 云盘",
+              "原 OneDrive_365"
+            ]
+          },
+          {
+            "id": "__tabbed_13_1",
+            "path": [
+              "MCARC / zihao_il",
+              "ARMv7",
+              "夸克网盘",
+              "默认"
+            ]
+          },
+          {
+            "id": "__tabbed_13_2",
+            "path": [
+              "MCARC / zihao_il",
+              "ARMv7",
+              "夸克网盘",
+              "原 OneDrive_365"
+            ]
+          },
+          {
+            "id": "__tabbed_14_1",
+            "path": [
+              "小布",
+              "ARMv8"
+            ]
+          },
+          {
+            "id": "__tabbed_14_2",
+            "path": [
+              "小布",
+              "ARMv7"
+            ]
+          },
+          {
+            "id": "__tabbed_15_1",
+            "path": [
+              "小布",
+              "ARMv8",
+              "原版 (APKS)"
+            ]
+          },
+          {
+            "id": "__tabbed_15_2",
+            "path": [
+              "小布",
+              "ARMv8",
+              "去验证版"
+            ]
+          },
+          {
+            "id": "__tabbed_15_3",
+            "path": [
+              "小布",
+              "ARMv8",
+              "去音乐包"
+            ]
+          },
+          {
+            "id": "__tabbed_15_4",
+            "path": [
+              "小布",
+              "ARMv8",
+              "路径修改去音乐包"
+            ]
+          },
+          {
+            "id": "__tabbed_16_1",
+            "path": [
+              "小布",
+              "ARMv7",
+              "原版 (APKS)"
+            ]
+          },
+          {
+            "id": "__tabbed_16_2",
+            "path": [
+              "小布",
+              "ARMv7",
+              "去验证版"
+            ]
+          },
+          {
+            "id": "__tabbed_16_3",
+            "path": [
+              "小布",
+              "ARMv7",
+              "去音乐包"
+            ]
+          },
+          {
+            "id": "__tabbed_16_4",
+            "path": [
+              "小布",
+              "ARMv7",
+              "路径修改去音乐包"
+            ]
+          },
+          {
+            "id": "__tabbed_17_1",
+            "path": [
+              "MCPELIFE",
+              "ARMv8"
+            ]
+          },
+          {
+            "id": "__tabbed_17_2",
+            "path": [
+              "MCPELIFE",
+              "ARMv7"
+            ]
+          },
+          {
+            "id": "__tabbed_17_3",
+            "path": [
+              "MCPELIFE",
+              "x86"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "b1.3-demo",
+      "channel": "old",
+      "route": "download/java/legacy/b1-3-demo/index.html",
+      "publication_sha256": "5ef8955984cc641d8eaaa1fc07038cf3e692c4dc533eacde64454db34b5edaf9",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.3/demo/b1.3-pcgamer.jar",
+          "count_key": "07cad3c3ea6442f9",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "b1.3-demo · 2.47 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

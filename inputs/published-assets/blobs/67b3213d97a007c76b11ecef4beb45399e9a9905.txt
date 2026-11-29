@@ -1,0 +1,164 @@
+/* MC Wiki homepage component adaptation (CSS TemplateStyles r1535600).
+ * Independent dark-only Ore presentation. Scope: two portals + six nav bars.
+ * No portal JS, family filters or hidden duplicated business content. */
+body:has([data-mc-wiki="2"]) .ore-workspace{max-width:1480px;grid-template-columns:minmax(0,1fr);gap:0;padding-top:18px}
+.md-typeset .mc-portal[data-mc-wiki="2"]{color:#fff;font-size:14px;line-height:1.65;overflow-wrap:anywhere;min-width:0}
+.md-typeset .mc-portal[data-mc-wiki="2"] a{color:#fff}
+.mc-platform-nav{display:flex;flex-wrap:wrap;gap:0;width:100%;min-width:0;margin:0 0 12px;padding:0 0 6px;align-items:stretch}
+.md-typeset .mc-platform-nav>a{flex:1 1 0;min-width:0;margin-left:-1px;text-decoration:none}
+.md-typeset .mc-portal-button{position:relative;display:flex;align-items:stretch;justify-content:center;box-sizing:border-box;border:2px solid #242424;background-color:#48494a;color:#fff;font-size:14px;font-weight:700;text-align:center;text-decoration:none;line-height:1.35;cursor:pointer;min-height:44px;isolation:isolate}
+.mc-button-face{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;width:100%;padding:8px 10px 14px;box-sizing:border-box;color:inherit}
+.md-typeset .mc-portal-button::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:0 -6px 0 0 #686868 inset,2px 2px 0 0 #b2b2b280 inset,-2px -8px 0 0 #99999980 inset;mix-blend-mode:hard-light}
+.md-typeset .mc-platform-nav>a[aria-current="page"]{background-color:#137342;margin-top:6px}
+.md-typeset .mc-platform-nav>a[aria-current="page"] .mc-button-face{padding-top:8px;padding-bottom:8px}
+.md-typeset .mc-platform-nav>a[aria-current="page"]::after{box-shadow:2px 2px 0 0 #b2b2b280 inset,-2px -2px 0 0 #99999980 inset;background-color:#0000001a}
+.md-typeset .mc-platform-nav>a[aria-current="page"]::before{content:"";position:absolute;bottom:0;left:40%;width:20%;height:2px;background:#fff;z-index:2}
+.mc-platform-nav .mc-item-image{width:28px;height:28px;flex:0 0 28px;padding:2px;box-sizing:content-box;background-color:transparent;border:1px solid transparent;border-color:transparent;image-rendering:pixelated;object-fit:contain;max-width:none;margin:0}
+.mc-platform-name{min-width:0;overflow-wrap:anywhere}
+.mc-platform-count{font-size:11px;font-weight:400;align-self:flex-end;color:#fff;white-space:nowrap}
+.md-typeset .mc-platform-nav>a:hover{background-color:#137342;text-decoration:none;color:#fff}
+.md-typeset .mc-portal-button:active{margin-top:6px}
+.md-typeset .mc-portal-button:active::after{box-shadow:2px 2px 0 0 #b2b2b280 inset,-2px -2px 0 0 #99999980 inset;background-color:#0000001a}
+.md-typeset .mc-portal-button:active .mc-button-face{padding-top:8px;padding-bottom:8px}
+.mc-platform-nav a:focus-visible,.mc-portal a:focus-visible,.mc-portal summary:focus-visible{outline:2px solid #fff;outline-offset:3px;z-index:3}
+.mc-wiki-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:6px;align-items:start;min-width:0}
+.mc-wiki-primary,.mc-wiki-secondary{min-width:0;display:grid;align-content:start;gap:6px}
+.mc-wiki-intro{min-width:0;border:2px solid #242424;background:#313233;padding:12px}
+.md-typeset .mc-wiki-intro .mc-portal-heading{font-family:inherit;font-size:22px;line-height:1.4;text-align:left;margin:0 0 8px;padding:0;border:0;color:#fff}
+.md-typeset .mc-wiki-intro .mc-portal-lead{font-size:13px;line-height:1.7;max-width:none;margin:0;color:#d0d1d4}
+.mc-portal-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0}
+.md-typeset .mc-portal-feature{position:relative;min-width:0;margin:0;padding:0;border:2px solid #242424;background:#313233}
+.md-typeset .mc-portal-picture{display:block;position:relative;color:#fff;text-decoration:none}
+.md-typeset .mc-portal-art{width:100%;max-width:100%;height:auto;object-fit:contain;display:block;margin:0;border:0}
+.mc-portal-feature-caption{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;gap:4px;padding:10px;background:linear-gradient(180deg,#000b,transparent 50%,#0009);text-shadow:1px 1px #000;color:#fff}
+.md-typeset .mc-portal-feature-title{font-family:inherit;font-size:20px;font-weight:700;line-height:1.3;color:#fff}
+.mc-feature-status{align-self:start;font-size:11px;background:#137342;padding:1px 4px;text-shadow:none}
+.mc-portal-feature:nth-child(2) .mc-feature-status{background:#643acb}
+.mc-feature-version{grid-column:1/-1;align-self:end;display:grid;font-size:11px;line-height:1.4;margin-top:auto;padding-top:5px}
+.mc-portal-feature-note{grid-column:1/-1;font-size:12px;line-height:1.5}
+.md-typeset .mc-native-latest{min-width:0;margin:0;border:0;padding:0;background:#313233}
+.md-typeset .mc-native-latest>summary{display:block;min-height:44px;margin:0;padding:10px 12px 16px;text-align:left;font-size:14px;list-style:revert;line-height:1.4}
+.md-typeset .mc-native-latest>summary::marker{color:#fff}
+.md-typeset .mc-native-latest[open]>summary{padding-top:14px;padding-bottom:10px}
+.md-typeset .mc-native-latest[open]>summary::after{box-shadow:2px 2px 0 0 #b2b2b280 inset,-2px -2px 0 0 #99999980 inset;background-color:#0000001a}
+.mc-wiki-release-row{padding:8px 12px;border:0;border-bottom:1px solid #48494a;min-width:0;font-size:12px}
+.md-typeset .mc-wiki-release-row p{margin:0;line-height:1.6}
+.md-typeset .mc-portal[data-mc-wiki="2"] h2{font-family:inherit;font-size:19px;text-align:left;margin:12px 0 6px;padding:0;border:0;color:#fff}
+.md-typeset .mc-entry-grid.mc-portal-entries{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0;margin:0}
+.md-typeset .mc-portal-panel{grid-column:auto;min-width:0;margin:0;border:2px solid #242424;padding:12px;background:#313233;box-shadow:none}
+.md-typeset .mc-portal-panel>h3{font-family:inherit;font-size:17px;line-height:1.4;text-align:left;margin:0 0 12px;padding:0;border:0;color:#fff}
+.md-typeset .mc-portal-panel>p{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:8px;margin:0;min-width:0;align-items:start}
+.md-typeset a.mc-item-entry{display:flex;flex-direction:column;min-width:0;gap:0;color:#fff;text-decoration:none;line-height:1.45;background:transparent;border:0;margin:0;padding:0;box-shadow:none}
+.mc-item-picture{display:flex;align-items:center;justify-content:center;min-height:88px;box-sizing:border-box;padding:12px;border:2px solid #242424;background:#ffffff10;box-shadow:0 4px #00000030 inset,0 -4px #ffffff20 inset}
+.mc-item-image{display:block;width:60px;height:60px;image-rendering:pixelated;object-fit:contain;max-width:100%;margin:0}
+.mc-item-entry .mc-item-label{width:100%;margin-top:-2px}
+.mc-item-entry .mc-button-face{font-size:13px;font-weight:700}
+.md-typeset .mc-item-entry .ore-entry-description{display:block;font-size:12px;color:#d0d1d4;line-height:1.65;font-weight:400;margin-top:6px}
+.mc-item-entry:hover .mc-item-picture{background:#ffffff20}
+.mc-item-entry:hover .mc-item-label{background-color:#58595a}
+.mc-item-entry:active .mc-item-label::after{box-shadow:2px 2px 0 0 #b2b2b280 inset,-2px -2px 0 0 #99999980 inset;background-color:#0000001a}
+.mc-item-entry:active .mc-item-picture{padding-top:18px;padding-bottom:6px}
+.mc-item-entry:active .mc-item-label .mc-button-face{padding-top:11px;padding-bottom:11px}
+.md-typeset .mc-wiki-intro>.mc-portal-panel{padding:12px 0 0;margin-top:12px;border:0;border-top:2px solid #48494a;background:none}
+.md-typeset .mc-wiki-intro>.mc-portal-panel>h3{font-size:16px;margin-bottom:4px}
+.md-typeset .mc-wiki-intro>.mc-portal-panel>p{display:block;font-size:12px;color:#d0d1d4}
+.mc-platform-groups{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;color:#d0d1d4;font-size:12px}
+.md-typeset .mc-platform-groups .headerlink{display:none}
+.mc-portal-latest{min-width:0;max-width:100%;overflow-x:auto;margin:0;border:0;padding:0;background:#313233;overscroll-behavior-x:contain}
+.md-typeset .mc-native-latest>.mc-portal-latest{margin:0;border:0;padding:0}
+.mc-portal-latest>.ore-table-wrap{margin:0;border:0;padding:0}
+.md-typeset .mc-portal-latest table{display:table;width:100%;min-width:480px;margin:0;border:0;font-size:13px}
+.md-typeset .mc-portal-latest th{background:#242425;color:#fff;border-top:0;padding:8px 10px}
+.md-typeset .mc-portal-latest td{vertical-align:middle;border-color:#48494a;padding:8px 10px}
+.mc-portal-latest tbody tr:last-child td{border-bottom:0}
+.md-typeset .mc-native-latest>h2{margin:12px}
+.md-typeset .mc-portal [data-device-panel]{margin-bottom:0}
+.md-typeset .mc-portal-credits{margin:12px 0 0;padding:0;border:0;background:none;box-shadow:none;font-size:12px;color:#d0d1d4}
+.md-typeset .mc-portal-credits summary{cursor:pointer;padding:0;font-weight:400;line-height:1.7;font-size:12px;color:#d0d1d4}
+.md-typeset .mc-portal-credits p{margin:8px 0;font-size:12px}
+@media(max-width:1100px){.md-typeset .mc-platform-nav .mc-platform-name,.md-typeset .mc-platform-nav .mc-platform-count{display:none}.md-typeset .mc-platform-nav>a[aria-current="page"] .mc-platform-name{display:block}.mc-platform-nav>a[aria-current="page"]{flex-grow:2}.mc-platform-nav .mc-button-face{padding-left:5px;padding-right:5px}.mc-portal-feature-caption{padding:8px}.md-typeset .mc-portal-feature-title{font-size:17px}.mc-portal-feature-note{font-size:11px}}
+@media(max-width:700px){.mc-wiki-layout{grid-template-columns:minmax(0,1fr)}.mc-wiki-secondary{grid-row:2}.mc-platform-nav{flex-wrap:nowrap}.mc-platform-nav>a[aria-current="page"]{flex-grow:1.8}.mc-platform-nav .mc-item-image{width:22px;height:22px;flex-basis:22px;padding:1px}.mc-platform-nav .mc-button-face{gap:2px;padding-left:2px;padding-right:2px;flex-wrap:wrap}.mc-platform-nav .mc-platform-name{font-size:11px;width:100%}.md-typeset .mc-portal-panel>p{grid-template-columns:repeat(auto-fit,minmax(min(105px,100%),1fr))}.mc-item-image{width:40px;height:40px}.mc-item-picture{min-height:64px;padding:10px}.mc-item-entry .mc-button-face{font-size:12px}.mc-portal-feature-caption{padding:6px}.md-typeset .mc-portal-feature-title{font-size:15px}.mc-feature-status{font-size:10px}.mc-portal-feature-note{font-size:10px}}
+@media(max-width:520px){.mc-portal-features{grid-template-columns:minmax(0,1fr)}.md-typeset .mc-portal-feature-title{font-size:20px}.mc-portal-feature-caption{padding:10px}.mc-portal-feature-note,.mc-feature-version{font-size:12px}.mc-feature-status{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){.mc-portal-button,.mc-item-picture{transition:background-color .1s,box-shadow .1s,margin .1s,padding .1s}}
+
+/* Material fixes: transparent nav art, readable moved description, visible formats. */
+.mc-platform-nav [data-mc-platform="ios"] .mc-item-image{filter:brightness(0) invert(1)}
+.md-typeset .mc-wiki-intro .ore-entry-description{color:#d0d1d4}
+.mc-platform-nav .mc-platform-format{display:none}
+@media(max-width:1100px){.mc-platform-nav [data-mc-platform^="edu-"] .mc-button-face{flex-wrap:wrap;gap:2px}.mc-platform-nav [data-mc-platform^="edu-"] .mc-platform-format{display:block;width:100%;font-size:10px;line-height:1.2}.mc-platform-nav [aria-current="page"] .mc-platform-format{display:none}}
+
+/* Native disclosure: one Ore button face, one title, a clear state chevron. */
+.md-typeset details.mc-native-latest>summary.mc-latest-toggle{display:block;position:relative;isolation:isolate;box-sizing:border-box;width:100%;min-height:48px;margin:0;padding:0;border:2px solid #242424;background:#48494a;color:#fff;font-family:inherit;font-size:14px;font-weight:700;line-height:1.4;text-align:left;list-style:none;cursor:pointer}
+.md-typeset details.mc-native-latest>summary.mc-latest-toggle::-webkit-details-marker{display:none}
+.md-typeset details.mc-native-latest>summary.mc-latest-toggle::marker{content:""}
+.md-typeset details.mc-native-latest>summary.mc-latest-toggle::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;box-shadow:0 -6px #686868 inset,2px 2px #b2b2b280 inset,-2px -8px #99999980 inset;mix-blend-mode:hard-light}
+.md-typeset details.mc-native-latest>summary.mc-latest-toggle::after{content:none}
+.mc-latest-face{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:10px 12px 16px;box-sizing:border-box}
+.mc-latest-copy{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 10px;min-width:0}
+.mc-latest-label{font-size:14px;color:#fff;font-weight:700}
+.mc-latest-note{font-size:12px;color:#d0d1d4;font-weight:400}
+.mc-latest-arrow{display:block;flex:0 0 16px;width:16px;height:16px;color:#fff;fill:none;transform:rotate(0deg)}
+.md-typeset details.mc-native-latest>summary.mc-latest-toggle:hover{background:#58585a}
+.md-typeset details.mc-native-latest>summary.mc-latest-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.md-typeset details.mc-native-latest[open]>summary.mc-latest-toggle::before,.md-typeset details.mc-native-latest>summary.mc-latest-toggle:active::before{box-shadow:2px 2px #b2b2b280 inset,-2px -2px #99999980 inset;background:#0000001a}
+.mc-native-latest[open]>.mc-latest-toggle .mc-latest-face,.mc-native-latest>.mc-latest-toggle:active .mc-latest-face{padding-top:14px;padding-bottom:12px}
+.mc-native-latest[open]>.mc-latest-toggle .mc-latest-arrow{transform:rotate(180deg)}
+.md-typeset details.mc-native-latest>.ore-anchor-alias{display:block;height:0;margin:0;padding:0;border:0;line-height:0}
+@media(prefers-reduced-motion:no-preference){.mc-latest-arrow{transition:transform 100ms ease-out}}
+
+/* Beat the generic admonition child margin without changing other disclosures. */
+.md-typeset details.mc-native-latest>.mc-portal-latest{width:100%;margin:0;padding:0;border:0}
+
+/* Version overview: update history first, current facts in the supporting rail. */
+.mc-portal[data-mc-timeline] .mc-wiki-layout{grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:18px}
+.mc-update-history{min-width:0;border:1px solid #242425;background:#313233;padding:18px 20px}
+.md-typeset .mc-update-history>h2{font-size:24px;margin:0 0 4px}
+.md-typeset .mc-timeline-lead{font-size:13px;color:#d0d1d4;margin:0 0 22px}
+.md-typeset .mc-timeline-year{margin:0;padding:0;border:0;background:none;box-shadow:none}
+.md-typeset .mc-timeline-year>h3,.md-typeset .mc-timeline-year>summary{font-size:15px;line-height:1.5;margin:18px 0 12px;padding:0;color:#d0d1d4;text-align:left;font-weight:600}
+.md-typeset .mc-timeline-year>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;border-top:1px solid #58585a}
+.md-typeset .mc-timeline-year>summary::before{content:'＋';position:static;display:inline-block;margin-right:10px;font-size:18px;color:#a0e081;transform:none;background:none;mask:none;width:auto;height:auto}
+.md-typeset .mc-timeline-year[open]>summary::before{content:'−'}
+.md-typeset .mc-update-list{list-style:none;margin:0 0 4px 6px;padding:0 0 0 22px;border-left:2px solid #58585a}
+.md-typeset .mc-update-list>.mc-update-item{position:relative;margin:0;padding:0 0 22px;min-width:0}
+.mc-update-item::before{content:'';position:absolute;left:-28px;top:10px;width:10px;height:10px;box-sizing:border-box;background:#3c8527;border:2px solid #a0e081;box-shadow:0 0 0 4px #313233}
+.mc-update-heading{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-width:0}
+.md-typeset .mc-update-heading .mc-update-name{font-size:20px;font-weight:700;line-height:1.4;color:#a0e081;text-decoration:none}
+.md-typeset .mc-update-heading time{font-size:12px;color:#b1b2b5;margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.md-typeset .mc-update-heading img.mc-update-thumb{width:48px;height:32px;margin:0;object-fit:cover;flex:none;border:1px solid #58585a}
+.mc-update-releases{display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 0 4px;font-size:12px;line-height:1.6}
+.md-typeset .mc-update-releases a{color:#e6e8eb}
+.md-typeset .mc-update-summary{color:#d0d1d4;font-size:13px;line-height:1.8;margin:6px 0;overflow-wrap:anywhere}
+.mc-update-actions{display:flex;flex-wrap:wrap;gap:0 14px;font-size:12px;line-height:1.6}
+.md-typeset .mc-update-actions a{display:inline-flex;align-items:center;min-height:36px;color:#a0e081;text-decoration:none}
+.md-typeset .mc-update-actions a:hover,.md-typeset .mc-update-heading .mc-update-name:hover{text-decoration:underline;text-underline-offset:4px}
+.md-typeset .mc-timeline-source{font-size:12px;color:#b1b2b5;margin:8px 0 0;padding-top:12px;border-top:1px solid #58585a;line-height:1.7}
+.mc-portal[data-mc-timeline] .mc-portal-features{grid-template-columns:minmax(0,1fr)}
+.mc-portal[data-mc-timeline] .mc-wiki-secondary{gap:12px}
+.mc-portal[data-mc-timeline] .mc-portal-latest table{min-width:0;font-size:12px}
+.mc-portal[data-mc-timeline] .mc-portal-latest :is(td,th){padding:8px 6px}
+.mc-portal[data-mc-timeline] .mc-portal-latest td:last-child{white-space:nowrap}
+@media(max-width:1000px){
+ .mc-portal[data-mc-timeline] .mc-wiki-layout{grid-template-columns:minmax(0,1fr)}
+ .mc-portal[data-mc-timeline] .mc-wiki-secondary{display:contents}
+ .mc-portal[data-mc-timeline] .mc-wiki-secondary .mc-wiki-intro{grid-row:3}
+ .mc-portal[data-mc-timeline] .mc-wiki-secondary .mc-native-latest{grid-row:1}
+ .mc-portal[data-mc-timeline] .mc-wiki-primary{grid-row:2}
+ .mc-portal[data-mc-timeline] .mc-wiki-secondary .mc-portal-features{grid-row:4;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mc-portal[data-mc-timeline] .mc-wiki-secondary .mc-wiki-intro{padding:10px 12px}
+ .mc-portal[data-mc-timeline] .mc-wiki-secondary .mc-portal-lead{font-size:12px}
+ .mc-portal[data-mc-timeline] .mc-wiki-secondary .mc-platform-groups{display:none}
+ .mc-portal[data-mc-timeline] .mc-native-latest{margin-bottom:0}
+}
+@media(max-width:520px){
+ .mc-update-history{padding:14px 12px}
+ .md-typeset .mc-update-history>h2{font-size:21px}
+ .md-typeset .mc-update-list{padding-left:18px;margin-left:4px}
+ .mc-update-item::before{left:-24px}
+ .md-typeset .mc-update-heading .mc-update-name{font-size:18px}
+ .md-typeset .mc-update-heading img.mc-update-thumb{width:36px;height:28px}
+ .md-typeset .mc-update-heading time{font-size:11px}
+ .mc-update-actions{gap:0 12px}
+ .md-typeset .mc-update-actions a{min-height:40px}
+ .mc-portal[data-mc-timeline] .mc-wiki-secondary .mc-portal-features{grid-template-columns:minmax(0,1fr)}
+}

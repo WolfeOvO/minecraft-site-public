@@ -1,0 +1,31 @@
+[Unit]
+Description=MC38 audited candidate build %i
+After=network-online.target
+Wants=network-online.target
+ConditionHost=ser263687748747
+
+[Service]
+Type=oneshot
+User=hermes
+Group=hermes
+WorkingDirectory=/data/minecraft-server/runs/%i/source
+Environment=MC_SERVER_BUILD=mc38
+Environment=MC_SERVER_RUN_ROOT=/data/minecraft-server/runs/%i
+Environment=PATH=/data/minecraft-server/venv/bin:/usr/bin:/bin
+Environment=TMPDIR=/data/minecraft-server/tmp
+Environment=PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=/data/minecraft-server/runs/%i/build.env
+ExecStart=/data/minecraft-server/venv/bin/python cloud/server_build.py --state ${MC_BUILD_STATE} --sha256 ${MC_BUILD_SHA256} --base ${MC_BUILD_BASE} --run-id %i --mode ${MC_BUILD_MODE}
+Delegate=yes
+KillMode=control-group
+CPUQuota=150%
+MemoryMax=4G
+TasksMax=96
+Nice=10
+TimeoutStartSec=6h
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/data/minecraft-server
+UMask=0077

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "ios",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.26.62.1",
+      "channel": "release",
+      "route": "download/ios/1-26/1-26-62-1/index.html",
+      "publication_sha256": "326a44ac5353472dc3e3fea3760ced72196680a53efe221200a800f0e0bd8105",
+      "offers": [
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/stable?v=1.26.62.1",
+          "count_key": "892a78e7e6a3ff08",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.26.62.1 4"
+          }
+        },
+        {
+          "source_id": "spectro",
+          "url": "https://pan.quark.cn/s/bf2b20e0eb46",
+          "count_key": "20690c21ed66339c",
+          "presentation": {
+            "source_label": "星月",
+            "ancestors": [
+              "星月"
+            ],
+            "label": "26(基岩版) 0"
+          }
+        }
+      ]
+    }
+  ]
+}
