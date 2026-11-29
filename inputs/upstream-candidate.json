@@ -16,5 +16,7 @@
     "sha256": "be1b463c326a0f79a38da0b6fc1045a70dfc6d7dcbd99616acf9c61b20b84ff0"
   },
   "report": "reports/upstream-20261129.json",
-  "selection_policy": "Never auto-select this partial candidate as a successful public-state or serving publication."
+  "selection_policy": "Never auto-select this partial candidate as a successful public-state or serving publication.",
+  "superseded_by": "inputs/upstream-current.json",
+  "historical_only": true
 }

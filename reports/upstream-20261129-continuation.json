@@ -1,0 +1,116 @@
+{
+  "schema": 2,
+  "issue": "WOLFE-49",
+  "phase": "server-published-public-browser-verified",
+  "repository": "WolfeOvO/minecraft-site-public",
+  "producer_commit": "8d2f2522caed7a9c9ec580e553c9d25bb710c4ad",
+  "producer_run": "20261129170549",
+  "target_host": "ser263687748747.local",
+  "catalog_revision": "e77b4aee62ecb7b86c25aeed9af2a63959c2421e7d15d42b5cecf478998cb822",
+  "publication_manifest_sha256": "4f023f6a909335a7090e0376632c12511aafc997b9dbd8f7cd2b0dde6f7241f9",
+  "previous_publication_manifest_sha256": "49147cef2deb96ac857117205549b4839a1fb1e4ac6093eacd723ea79ae3d030",
+  "publication": {
+    "success": true,
+    "primary": "https://mc.wolfeovo.top/",
+    "backup": "https://mc.wolfe.tw.kg/",
+    "atomic_pointer_swap": true,
+    "previous_release_retained": true,
+    "github_actions_used": false,
+    "cloudflare_pages_used": false,
+    "service_restart": false,
+    "dns_changed": false,
+    "production_counter_database_replaced": false
+  },
+  "changes": {
+    "java_added_raw_versions": ["26.4-pre-1", "26.4-pre-2"],
+    "raw_version_counts": {
+      "java": {"before": 1131, "after": 1133, "missing": []},
+      "android": {"before": 1221, "after": 1221, "missing": []},
+      "ios": {"before": 264, "after": 264, "missing": []},
+      "windows": {"before": 1145, "after": 1145, "missing": []},
+      "edu_uwp": {"before": 67, "after": 67, "missing": []},
+      "edu_win32": {"before": 87, "after": 87, "missing": []},
+      "stardew": {"before": 98, "after": 98, "missing": []}
+    },
+    "server": {
+      "cores": 35,
+      "version_rows": 2892,
+      "previous_download_identities": 5734,
+      "current_download_identities": 7725,
+      "added_download_identities": 1991,
+      "removed_download_identities": 0
+    },
+    "capture_coverage": {
+      "minebbs": "581 records compared across all/platform inventories: unchanged excluding ephemeral redirect tokens and live counters; stable targets preserved.",
+      "mcdownload": "789 Android and 664 Windows raw records, 2646 complete detail captures; FCL 30 current releases and 150 assets, plus explicit historical records.",
+      "mcapks": "642 versions, two API architecture responses and one validated web page per version.",
+      "mcappx": "745 exact browser-captured version pages, including 591 Bedrock and 154 education records.",
+      "mcdwei_bds": "342 listed versions and 676 detail records sealed, including exact preview platform paths.",
+      "fastmirror": "1381 current-list entries captured with bounded quota-aware checkpoints; three cached CatServer entries retained separately.",
+      "official_game_history": "Official Terraria/Stardew Wiki raw inputs and Steam metadata retained; Steam-only Rusted Warfare 1.15 and 1.15p8 survive offline rebuilds."
+    },
+    "embedded": {
+      "spectrollay_code": "b253189fcffbbbed21157786a6b364558c24250b",
+      "spectrollay_data": "301867321980863fd6595c1560f1d97d1a93f03c",
+      "bbk_code": "88d5caff205ae50eccf74ef5685f465afb0658a7",
+      "upstream_changed": false
+    }
+  },
+  "verification": {
+    "two_independent_clean_builds": true,
+    "comparison": "Exact per-file SHA-256; no normalization or copied prior generated pages.",
+    "sites_sha256": "0d1c34e7a10dc71f27e24744b25f11a6358379feebab4e59deb124000f01c367",
+    "files": {"mc": 5921, "game": 154, "svdl": 251},
+    "platform_dom_audit": true,
+    "all_source_audit": {"success": true, "sources_expected": 41, "sources_verified": 41, "registered_controls": 125568},
+    "compatibility_audit": {"success": true, "fragment_pages": 3955, "historical_routes": 4551, "missing_routes": []},
+    "content_audit": {"success": true, "pages": 3718},
+    "editorial_replay": {"success": true, "pages": 3718, "failed_pages": 0},
+    "static_and_embedded_runtime_audit": true,
+    "archive_audit": {"success": true, "archives": 4, "findings": []},
+    "python": {"cases": 420, "failures": 0, "errors": 0, "skipped": 2, "execution": "133 catalog tests + 286 non-catalog tests + one complete version-shard schema test; disjoint suites."},
+    "node": {"edge_cases": 7, "anchor_cases": 1, "failures": 0},
+    "public_browser": {
+      "success": true,
+      "viewports": [1440, 1024, 834, 390],
+      "domains": ["mc.wolfeovo.top", "mc.wolfe.tw.kg"],
+      "matrix_cases": 8,
+      "page_errors": 0,
+      "api_checks": 10,
+      "route_checks": 8,
+      "embedded_checks": 4,
+      "controls": ["navigation", "search for 26.4-pre-2", "settings", "download-control presentation without requesting packages"],
+      "backup_primary_hostname_blocked": true,
+      "screenshots_inspected": true,
+      "finished_at": "2026-11-29T16:34:29.961053+00:00",
+      "retired_gate": "/__ts/check remains HTTP 404 on both domains"
+    }
+  },
+  "resolved_failure_attempts": [
+    {"failed": "post-latest-source-repair", "resolved_by": "final-source-repair-fixed", "final_returncode": 0},
+    {"failed": "explicit-rename-repair", "resolved_by": "explicit-rename-repair-fixed", "final_returncode": 0}
+  ],
+  "limitations": [
+    "MoHist official API HTTP 410: old complete source records retained and marked upstream-retired-http-410, not reported as no update.",
+    "FastMirror CatServer current index HTTP 404: three prior cached entries retained, not freshly certified.",
+    "Historical/manual archive evidence and all provider file metadata were not independently re-certified. Authentication-limited, incomplete and unattempted metadata stays explicitly labelled.",
+    "Source and DOM consistency is not a game-package availability, checksum, signature or binary-content verification.",
+    "Public URL responses may contain the existing fleet edge transformation; exact download/count identity comparison is separate from origin per-file hashes.",
+    "GitHub PR is the source/data handoff; main was not merged. The final report-only commit does not replace the original build producer identity."
+  ],
+  "durable_artifacts": {
+    "release_id": 462480541,
+    "release_url": "https://github.com/WolfeOvO/minecraft-site-public/releases/tag/upstream-verified-20261129-wolfe49",
+    "descriptor": "inputs/upstream-current.json",
+    "sealed_transaction_assets_verified": 19,
+    "delivery_assets": ["delivery.json", "public-browser.json", "promotion-readback.json"],
+    "total_release_assets_expected": 22,
+    "source_state_sha256": "18bb2c19e28e5137fbf8a00b8c14f4592a75580b28747cd02bfbb51344fcf427",
+    "catalog_state_sha256": "74aca512bdd4c53646f39ddae6168e5c02b4c4ef899a2487e83af7f7e3e96101",
+    "live_sha256": "ce9a806a152615280a9949d53ef9f2d3e55bfc1e3cf41f0b078d3bc80c9f7f95",
+    "auxiliary_sha256": "8d2331560249c7a151ae330a44d5014ca5ace8c56e94a6502af45a1491566155",
+    "delivery_receipt": "delivery.json",
+    "public_browser_receipt": "public-browser.json",
+    "prior_partial_candidate": "inputs/upstream-candidate.json"
+  }
+}

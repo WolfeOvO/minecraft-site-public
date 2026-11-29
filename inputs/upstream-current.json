@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "verified-server-upstream-publication",
+  "repository": "WolfeOvO/minecraft-site-public",
+  "release_id": 462480541,
+  "tag": "upstream-verified-20261129-wolfe49",
+  "release_url": "https://github.com/WolfeOvO/minecraft-site-public/releases/tag/upstream-verified-20261129-wolfe49",
+  "producer_commit": "8d2f2522caed7a9c9ec580e553c9d25bb710c4ad",
+  "producer_run": "20261129170549",
+  "catalog_revision": "e77b4aee62ecb7b86c25aeed9af2a63959c2421e7d15d42b5cecf478998cb822",
+  "publication_manifest_sha256": "4f023f6a909335a7090e0376632c12511aafc997b9dbd8f7cd2b0dde6f7241f9",
+  "sites_sha256": "0d1c34e7a10dc71f27e24744b25f11a6358379feebab4e59deb124000f01c367",
+  "source_state": {
+    "asset": "source-state.tar.gz",
+    "url": "https://github.com/WolfeOvO/minecraft-site-public/releases/download/upstream-verified-20261129-wolfe49/source-state.tar.gz",
+    "bytes": 249233999,
+    "sha256": "18bb2c19e28e5137fbf8a00b8c14f4592a75580b28747cd02bfbb51344fcf427"
+  },
+  "catalog_state": {
+    "asset": "catalog-state.tar.gz",
+    "url": "https://github.com/WolfeOvO/minecraft-site-public/releases/download/upstream-verified-20261129-wolfe49/catalog-state.tar.gz",
+    "bytes": 172573295,
+    "sha256": "74aca512bdd4c53646f39ddae6168e5c02b4c4ef899a2487e83af7f7e3e96101"
+  },
+  "publication": {
+    "asset": "live.tar.gz",
+    "bytes": 426142669,
+    "sha256": "ce9a806a152615280a9949d53ef9f2d3e55bfc1e3cf41f0b078d3bc80c9f7f95"
+  },
+  "auxiliary": {
+    "asset": "auxiliary.tar.gz",
+    "bytes": 6870553,
+    "sha256": "8d2331560249c7a151ae330a44d5014ca5ace8c56e94a6502af45a1491566155"
+  },
+  "report": "reports/upstream-20261129-continuation.json",
+  "selection_policy": "Explicit MC38 input. Verify release asset hashes and original producer identity. Not an Actions public-state selector and not a reason to enable Actions or Pages.",
+  "upstream_limits": [
+    "MoHist official API HTTP 410: previous complete source records retained, not claimed freshly synchronized.",
+    "FastMirror CatServer index HTTP 404: three existing cached entries retained, not claimed freshly synchronized.",
+    "Historical file metadata, manual archive evidence and package binaries are not all independently re-certified."
+  ]
+}
