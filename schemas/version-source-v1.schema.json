@@ -49,6 +49,16 @@
         "source_id": {"type": "string", "minLength": 1},
         "url": {"type": "string", "minLength": 1},
         "count_key": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+        "publication_evidence": {
+          "type": "object",
+          "required": ["commit", "sha256", "route"],
+          "additionalProperties": false,
+          "properties": {
+            "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+            "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "route": {"type": "string", "pattern": "^download/[a-z][a-z0-9_]*/[A-Za-z0-9_.+-]+/[A-Za-z0-9_.+-]+/index\\.html$"}
+          }
+        },
         "presentation": {
           "type": "object",
           "required": ["source_label", "ancestors", "label"],

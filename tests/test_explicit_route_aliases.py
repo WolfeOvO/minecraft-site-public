@@ -42,6 +42,17 @@ class ExplicitRouteAliasTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'collides'):
             alias_pages('ios',pages,self.mapping())
 
+    def test_serving_26_66_resolver_controls_remain_structured_source_records(self):
+        root=Path(__file__).resolve().parents[1]
+        document=json.loads((root/'catalog/versions/android/26-x/26-66-1.json').read_text())
+        offers=document['versions'][0]['offers']
+        for token,key,arch in (('2yA8JPAhjAKnw','eb13dc7770cfe5a2','ARMv8'),
+                               ('2yA8HXwt0iL85','9d4b5736f169c492','ARMv7')):
+            rows=[o for o in offers if o['source_id']=='mcdwei' and o['count_key']==key]
+            self.assertEqual(len(rows),1)
+            self.assertEqual(rows[0]['url'],'https://ruanhor.dpdns.org/a/g/download-netdist-files/'+token)
+            self.assertEqual(rows[0]['presentation']['ancestors'],['MCDownload',arch,'移动云盘','本站解析页'])
+
     def test_static_html_attribution_is_a_shared_asset_not_a_game_only_page(self):
         from minecraft.projection.projector import project
         with tempfile.TemporaryDirectory()as folder:
