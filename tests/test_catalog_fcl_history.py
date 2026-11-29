@@ -6,6 +6,18 @@ from minecraft.catalog.ancillary import compile_payloads
 
 
 class FclHistoryTests(unittest.TestCase):
+    def test_serving_releases_keep_both_routes_and_all_ten_asset_keys(self):
+        root=Path(__file__).resolve().parents[1]
+        history=json.loads((root/'catalog/fcl-history.json').read_text())
+        releases={row['name']:row for row in history['releases']}
+        for name,suffix,keys in (
+                ('1.3.1.7','3f238b8bd1',{'2235190b20b7484e','e4a061fce24226a9','c47e828285455813','eda3bf282d0b052b','24c06af7739e71ed'}),
+                ('1.3.1.8','4304509ac0',{'3ff497c99f7626fd','24f568f88f49b51c','808a05bde5915577','0b68360e684a37ad','5850d1ee802ae4de'})):
+            self.assertIn(name,releases)
+            release=releases[name]
+            self.assertEqual(release['historical_route'],'launchers/fcl/'+name.replace('.','-')+'-'+suffix+'/index.html')
+            self.assertEqual({row['count_key'] for row in release['assets_files']},keys)
+
     def test_old_and_new_release_assets_are_both_compiled_with_original_key(self):
         from minecraft.catalog.history import merge_fcl_history
         source={'mcdwei.json':{'fcl':{'versions':[{'name':'2.0','github_url':'https://github.com/a/b/releases/tag/2.0',
