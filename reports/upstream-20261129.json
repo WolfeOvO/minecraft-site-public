@@ -884,7 +884,15 @@
       "run": 7,
       "failures": 0
     },
-    "production_full_build": false
+    "production_full_build": false,
+    "final_targeted_suite": {
+      "run": 68,
+      "skipped": 1,
+      "failures": 0,
+      "errors": 0,
+      "scope": "Final literal-version mirror-retention fix and directly related collector/catalog/server boundaries; not a second full-suite claim."
+    }
   },
-  "public_artifact_role": "Incomplete upstream candidate for review and resumption, never production ready; tag prefix is deliberately not public-state-* and release is prerelease/non-latest."
+  "public_artifact_role": "Incomplete upstream candidate for review and resumption, never production ready; tag prefix is deliberately not public-state-* and release is prerelease/non-latest.",
+  "post_candidate_fix": "The final branch additionally fixes mirror retention lookup for source-prefixed collector keys. It passed the 68-test targeted suite; the archived MC38 candidate and its executed_source_patches retain their original identity and were not regenerated with that last fix."
 }

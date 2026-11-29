@@ -32,6 +32,14 @@ class DeferredRepairTests(unittest.TestCase):
         self.assertEqual(current['26.3']['offers'][-1], old_offer)
         self.assertEqual(retain({}, {'versions': [{'v': '26.3', 'offers': [old_offer]}]}), 0)
 
+    def test_mirror_retention_uses_literal_version_not_collector_store_key(self):
+        retain = sync_function('retain_fastmirror')
+        current = {'mojang:26.3': {'v': '26.3', 'offers': []}}
+        old_offer = {'source': 'fastmirror', 'url': 'https://mirror/26.3.jar'}
+        retain.__globals__['add_offer'] = lambda version, offer: version['offers'].append(offer)
+        self.assertEqual(retain(current, {'versions': [{'v': '26.3', 'offers': [old_offer]}]}), 1)
+        self.assertEqual(current['mojang:26.3']['offers'], [old_offer])
+
     def test_deferred_collection_does_not_run_repair(self):
         finish = sync_function('finish_source_sync')
         calls = []

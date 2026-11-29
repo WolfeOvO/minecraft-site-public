@@ -2914,8 +2914,9 @@ def build_device(dev, store, dirs_extra, stats):
 def retain_fastmirror(java_store, previous):
     """Retain known mirror metadata; never probe package URLs during refresh."""
     retained = 0
+    by_version = {version['v']: version for version in java_store.values()}
     for version in previous.get("versions", []):
-        target = java_store.get(version["v"])
+        target = by_version.get(version["v"])
         if target is None:
             continue
         for old in version.get("offers", []):
