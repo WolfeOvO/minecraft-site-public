@@ -54,8 +54,10 @@ def compile_aliases(document,documents,payloads,*,in_place=False):
             raise ValueError('Alias needs exactly one current JSON owner')
         site='svdl'if platform=='stardew'else 'mc'
         source=site+'/'+target;location=site+'/'+route
-        if location in routes:raise ValueError('Alias control route already owned')
-        routes[location]=deepcopy(routes.get(source,[]))
+        expected=routes.get(source,[])
+        if location in routes and routes[location]!=expected:
+            raise ValueError('Alias control route already owned')
+        routes[location]=deepcopy(expected)
         own=owners[target]
         search[route]={'identity_id':own['version_id'],
                        'canonical_location':target.removesuffix('index.html'),
