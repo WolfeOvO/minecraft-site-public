@@ -646,22 +646,16 @@ def sync_fastmirror():
                 base, flavor = mcver, ""
             label = " · ".join(x for x in (flavor, core_ver) if x)
             url = f"https://download.fastmirror.net/download/{fm_name}/{mcver}/{core_ver}"
-            # CDN 对密集 HEAD 会回 403（不是文件不存在）。410/404 直接跳过，
-            # 403 冷却 20s 重试一次，仍失败才放弃——否则一轮跑下来会白白丢掉版本。
-            status, length, fname = curl_head(url)
-            if status == 403:
-                time.sleep(20)
-                status, length, fname = curl_head(url)
-            if status != 200:
-                log(f"fastmirror {fm_name}/{mcver}: HEAD {status}")
-                continue
-            time.sleep(FM_HEAD_PACE)
+            # The API build is the source evidence; package availability
+            # probing is retired. Unknown byte counts/checksums stay unknown.
+            length = build.get("size")
+            checksum = str(build.get("sha256") or "")
             entry = add(stores, core, base,
                         released=str(build.get("update_time") or "")[:10])
             add_offer(entry, "fastmirror", "FastMirror 无极镜像", url,
                       variant=label, size=length,
-                      sha256=str(build.get("sha1") or ""),
-                      note=f"{core_ver}{' · ' + fname if fname else ''}")
+                      sha256=checksum if re.fullmatch(r'[0-9a-fA-F]{64}', checksum) else "",
+                      note=core_ver)
             count += 1
     log(f"fastmirror: {sum(len(v) for v in stores.values())} 条版本 / {count} 个构建")
     return stores
@@ -1291,14 +1285,8 @@ def sync_mohist():
                   for b in builds if b.get("number") and b.get("url")]
         listed.sort(key=lambda x: int(x[0]) if x[0].isdigit() else 0, reverse=True)
         set_all_builds(entry, "mohist", listed)
-        # 2026-10-28 实测：mohistmc 的下载端点（含 originUrl 代理）回 200 但
-        # content-length: 0，等于死链；没有真实字节数就不挂按钮。
-        status, length, _ = curl_head(url)
-        if status != 200 or not length or length < 1_000_000:
-            log(f"mohist/{ver}: 上游返回 {status} / {length} 字节，跳过该构建")
-            continue
         add_offer(entry, "mohist", "Mohist 官方 API", url,
-                  variant=f"build {build.get('number')}", size=length,
+                  variant=f"build {build.get('number')}", size=build.get('fileSize'),
                   sha256=str(build.get("fileSha256") or ""),
                   note=f"build {build.get('number')} · Forge {build.get('forgeVersion') or ''}")
         count += 1
@@ -1333,14 +1321,10 @@ def sync_bds():
         m = re.search(r"bedrock-server-([\d.]+)\.zip", url)
         if not m:
             continue
-        status, length, _ = curl_head(url)
-        if status not in (200, 206):
-            log(f"bds {variant}/{m.group(1)}: HEAD {status}")
-            continue
         core = "bds_preview" if channel == "beta" else "bds"
         entry = add(stores, core, m.group(1), channel=channel)
         add_offer(entry, "bds", "Mojang 官方下载清单", url, variant=variant,
-                  size=length, note="官方最新" + ("测试" if channel == "beta" else "正式"))
+                  size=None, note="官方最新" + ("测试" if channel == "beta" else "正式"))
         count += 1
     log(f"bds: {count} 条官方直链")
     return stores
@@ -1421,13 +1405,10 @@ def sync_fabric():
     vers = [g.get("version") for g in (games or []) if g.get("version")]
     for ver in vers:
         url = (f"https://meta.fabricmc.net/v2/versions/loader/{ver}/{lver}/{iver}/server/jar")
-        status, length, fname = curl_head(url)
-        if status != 200:
-            continue
         entry = add(stores, "fabric", ver)
         add_offer(entry, "fabric", "Fabric 官方 meta", url,
-                  variant=f"loader {lver}", size=length,
-                  note=f"loader {lver} · installer {iver} · {fname}")
+                  variant=f"loader {lver}", size=None,
+                  note=f"loader {lver} · installer {iver}")
         count += 1
     log(f"fabric: {count}/{len(vers)} 个版本（loader {lver} / installer {iver}）")
     return stores
