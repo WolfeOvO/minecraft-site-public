@@ -36,8 +36,10 @@ def alias_pages(platform,pages,document):
         if row['platform']!=platform:continue
         source=row['target'].removesuffix('/index.html')+'.md'
         target=row['route'].removesuffix('/index.html')+'.md'
-        if target in by_path:raise ValueError('Alias collides with another generated page')
         if source not in by_path:raise ValueError('Alias target is absent from this generation')
+        if target in by_path:
+            if by_path[target]!=by_path[source]:raise ValueError('Alias collides with another generated page')
+            continue
         result.append((target,by_path[source]));by_path[target]=by_path[source]
     return result
 

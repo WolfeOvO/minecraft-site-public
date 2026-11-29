@@ -33,6 +33,15 @@ class ExplicitRouteAliasTests(unittest.TestCase):
                          'download/ios/26-x/26-60-1/')
         self.assertEqual(result['route-aliases.json'],self.mapping())
 
+    def test_identical_automatic_alias_page_is_reused_but_foreign_page_fails(self):
+        from minecraft.catalog.route_aliases import alias_pages
+        text='# current JSON version\n\nnew and old offers'
+        pages=[('download/ios/26-x/26-60-1.md',text),('download/ios/26-x/26-60.md',text)]
+        self.assertEqual(alias_pages('ios',pages,self.mapping()),pages)
+        pages[1]=(pages[1][0],'# foreign owner')
+        with self.assertRaisesRegex(ValueError,'collides'):
+            alias_pages('ios',pages,self.mapping())
+
     def test_static_html_attribution_is_a_shared_asset_not_a_game_only_page(self):
         from minecraft.projection.projector import project
         with tempfile.TemporaryDirectory()as folder:
