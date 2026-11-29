@@ -74,6 +74,14 @@ class CatalogValidationReuseTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'differs'):
                     api.platform('ios')
 
+    def test_unchanged_content_identity_is_not_rehashed_per_download(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'payload.json';path.write_text('{"large":"payload"}')
+            with patch.object(store.hashlib,'file_digest',wraps=store.hashlib.file_digest) as hashed:
+                identities=[store._content_identity(path) for _ in range(3)]
+            self.assertEqual(len(set(identities)),1)
+            self.assertEqual(hashed.call_count,1)
+
 
 if __name__ == '__main__':
     unittest.main()

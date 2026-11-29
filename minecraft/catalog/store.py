@@ -10,16 +10,10 @@ from functools import lru_cache
 
 from .compile import canonical,digest
 from .validate import validate_document
+from .file_identity import content_identity as _content_identity
 
 
 _validated_digests=set()
-
-
-def _content_identity(path):
-    # Filesystems may report identical mtime/ctime for consecutive writes.
-    # Cache the expensive parse/validation, never trust stat as byte identity.
-    with path.open('rb') as stream:
-        return hashlib.file_digest(stream,'sha256').hexdigest()
 
 
 @lru_cache(maxsize=4)
