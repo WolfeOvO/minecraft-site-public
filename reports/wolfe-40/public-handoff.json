@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "issue": "WOLFE-40",
+  "scope": "public-baseline-handoff-only; not sharding implementation or production acceptance",
+  "public_repository": "WolfeOvO/minecraft-site-public",
+  "public_commit": "f7ae308d6b25ca8141c8095f6f26c32d33bf1aea",
+  "anonymous_commit_read_status": 200,
+  "historical_source_commit": "156707c77840da9d6077f1e3a432007c84d34ada",
+  "old_files": 8562,
+  "public_files": 8564,
+  "unchanged_files": 8551,
+  "changed_files": [
+    ".github/workflows/migrate-catalog.yml",
+    "README.md",
+    "cloud/server_build.py",
+    "deploy/server-hosted/minecraft-static-sync.service",
+    "deploy/server-hosted/sync_publication.py",
+    "inputs/public-baseline.json",
+    "reports/github-authority-acceptance.md",
+    "services/github_relay/server.py",
+    "tests/test_draft_release_readback.py",
+    "tests/test_embedded_publication_identity.py",
+    "tests/test_restore_latest.py"
+  ],
+  "missing_files": [],
+  "added_files": [
+    "PUBLIC_SOURCE_SCOPE.md",
+    "reports/public-source-migration.json"
+  ],
+  "catalog_editorial_embedded_unchanged": true,
+  "release_tag": "hka-state-20261129011302",
+  "downloaded_catalog_manifest_sha256": "6801d8a1450b935774c40e788165131ad3081e1597f9670abab089ab15d8f94e",
+  "downloaded_catalog_manifest_bytes": 9607,
+  "catalog_revision": "93858b4d50b67d1300810e46e46313e626d1f5df5843197950f32d933e12185c",
+  "platform_count": 7,
+  "payload_count": 52,
+  "large_archive_bytes_reverified_this_turn": false,
+  "w40_implementation_started": false,
+  "new_production_build": false,
+  "new_publication": false
+}
