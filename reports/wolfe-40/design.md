@@ -2,6 +2,18 @@
 
 状态：**发现与设计阶段，待 Wolfe 审阅；尚未实现、构建或发布。** Android 附件仍是首阶段参考，本设计覆盖七个平台和全部共享输入；不得用 Android 通过替代整个任务验收。
 
+## WOLFE-49 完成后的现行基线（优先于下文历史盘点）
+
+Wolfe 设置的“WOLFE-49 done 后进行后续操作”条件已经满足。本轮接续公开仓库 PR #2 的 `dbabe941cf48ef52e106f97eb3bdf90f012d3cff`；真正构建 producer 是 `8d2f2522caed7a9c9ec580e553c9d25bb710c4ad`，run `20261129170549`，不能以末尾报告提交冒充生产者。已将 WOLFE-49 代码合入本任务分支，不合并或覆盖 main，设计 PR 以 PR #2 的分支为基线。
+
+已在真实 MC38 读回 publication `4f023f6a909335a7090e0376632c12511aafc997b9dbd8f7cd2b0dde6f7241f9`、canonical revision `e77b4aee62ecb7b86c25aeed9af2a63959c2421e7d15d42b5cecf478998cb822`；三站文件数 mc=5921、game=154、svdl=251。`minecraft-build@20261129170549.service` 的 LoadState=loaded、User=hermes、Delegate=yes，两个兼容 alias 已存在且指向该 run。此前“runner／alias 缺失”是首轮历史观察，已不再是当前阻塞；这次没有启动该 service。
+
+固定输入为公开 Release `upstream-verified-20261129-wolfe49`，source-state SHA-256 `18bb2c19e28e5137fbf8a00b8c14f4592a75580b28747cd02bfbb51344fcf427`、catalog-state SHA-256 `74aca512bdd4c53646f39ddae6168e5c02b4c4ef899a2487e83af7f7e3e96101`；已下载小收据并与附件／SHA256SUMS 对账，大归档本轮未重复下载。旧 hka-state 输入不再作为新候选基线。
+
+本轮在 MC38 串行重测该冻结 run 的 **115 个 JSON（51 source-state＋7 平台＋57 payload）**，前后源码／manifest／publication 一致。Java canonical 现为 1133 条，其余七平台计数见 `w49-baseline.json`；Android 为 299738305 字节、一次解析峰值 RSS 1556064 KiB。新增 `repair-report.json` 为 **39975382 字节**，必须按 owner／记录流式保全证据，不能由于“只是报告”忽略或静默丢弃。其余新增 coverage/progress/status 载荷须显式登记用途及预算。
+
+`w49-measured-files.csv` 是现行实测矩阵；旧 `measured-files.csv` 的 105 项保留为历史，不混用成同输入前后比较。当前矩阵仍缺完整仓库／cache／repairs 分类、动态读取次数及全链基准。实现前先按 `implementation-plan.md` 补齐；当前继续只交付设计／详细计划，未写产品代码、未开始分片编译或发布。WOLFE-49 的双构建／公网绿色收据不证明新布局通过。
+
 ## 公开仓库实施边界（根据 Wolfe 的追问补充）
 
 **WOLFE-40 的源码、逐版本 JSON、分片协议、生成器、测试、实施文档和可公开审计证据，均应在公开仓库 `https://github.com/WolfeOvO/minecraft-site-public` 实施和交付。**不是继续在旧私库开发，也不是只在服务器改完后上传静态产物。
@@ -14,7 +26,7 @@ WOLFE-47 现已 `done`；公开仓库初始化已完成，当前 `main` 为 `f7a
 
 下文 `156707c7…`、旧 PR #18 和 MC38 数据只标识此前实测基线，用于证明保全范围，不是 WOLFE-40 的代码交付仓库或公开新提交。源码文件对账与 manifest 身份对齐已完成，但并未执行新编译或新旧候选逐记录／DOM 语义验收；不能直接用私库历史 SHA 冒充公开仓库 commit。
 
-## 1. 首轮实测基线与后续交接
+## 1. 首轮实测基线与后续交接（历史，现行基线见上节）
 
 - 三个前置 WOLFE-27、WOLFE-25、WOLFE-32 当前均为人工 `done`，没有这些前置的活动运行。WOLFE-32 最后一份结果明确说未实施全量本地链；随后由人工置 `done`。因此状态只解除排队约束，**不构成 MC38 全量构建成功证据**。
 - 实际目标是 `38.76.197.147` / `ser263687748747`，不是 SSH 别名 `hk-a` 指向的旧主机。本机主控是 `WolfeHKServer`，不在主控执行全量构建。
@@ -25,7 +37,7 @@ WOLFE-47 现已 `done`；公开仓库初始化已完成，当前 `main` 为 `f7a
 - WOLFE-47 已完成公开迁移；本轮实读 `WolfeOvO/minecraft-site-public` 为 PUBLIC、`main` 有精确提交。旧私库删除为 WOLFE-47 的已交付范围，本任务不重新做删除或可见性操作；后续实现、分支和 PR 只进入公开仓库。
 - 目标机本次检查约 5557 MiB available、/data 约 41 GiB 可用、无 swap。诊断串行执行，持 build 锁和 publication 共享锁，无产品构建或发布。
 
-## 2. 本次真实测量的边界
+## 2. 首轮真实测量的边界（历史 105 项）
 
 已逐文件测量部署机 46 个 source-state JSON、7 个 canonical 平台文件、52 个 canonical payload，合计 105 个；清单记录字节数、SHA-256、集合数量、静态引用位置、一次解析墙钟及子进程峰值 RSS。每个文件由独立进程用现行 stdlib `json.load` 测量，绑定前后摘要；不是新的流式实现。
 
@@ -103,7 +115,7 @@ summary 保存原始／展示计数、UI 分组与顺序、导航媒体引用、
 
 ## 6. 共享 JSON 处理矩阵与实际消费者
 
-机器清单提供逐文件测量；本表给出主要处理策略。所有条目当前均为**待实施**。
+机器清单提供逐文件测量；本表的字节数来自首轮历史快照，现行 WOLFE-49 字节／摘要以 `w49-measured-files.csv` 为准。本表给出处理策略，全部仍为**待实施**。
 
 | 数据／现行 canonical 字节 | producer → consumer | 查询键与方案 |
 | --- | --- | --- |
@@ -124,6 +136,8 @@ summary 保存原始／展示计数、UI 分组与顺序、导航媒体引用、
 | release_identity_entries 1015490 | release_identity_refresh → directory_links／source audit | 平台＋原始身份；不按字符串近似并条目 |
 | latest-projections 708474 | contracts → model.newest／home | 平台＋分支的轻量引用；教育版／iOS 无包信息保留现行口径 |
 | search-projections 79156 | contracts → search_identity | route／canonical identity/aliases；小索引可保留有预算单片 |
+| repair-report（WOLFE-49：39975382） | repair pipeline → 冻结审计证据 | owner／记录 disposition；逐记录流式存储与核验，不进入渲染器 summary |
+| WOLFE-49 新增 metadata coverage/progress/status、mcdwei-coverage | 元数据／采集阶段 → 审计／断点 | 精确 namespace／stage／owner，显式大小预算；没有运行消费者也须在清单给出处理结论 |
 | 其余 52-payload 清单中的小配置／索引 | 各 producer → 清单 static_reference_sites | 按 namespace 显式登记预算与理由；未说明项阻止全量验收 |
 
 额外固定输入：仓库 `catalog/versions`、`catalog/editorial`、`catalog/compatibility`、Java 映射、Markdown headings、公开资产 manifest、导航徽标、BBK／星月 JSONC/XML 等必须加入相同清单。第三方来源文件保留原字节和锁定摘要；生产动态 fetch 路径不因构建内部分片而改写。
@@ -136,7 +150,7 @@ summary 保存原始／展示计数、UI 分组与顺序、导航媒体引用、
 2. Android 首个纵向切片：新增 grouping／streaming／spool 和 snapshot 容器；改 `pipeline.py`、`store.py`、`validate.py`、`history.py`、`compile.py`，同时接 `build.py`、`pages.py`、`views.py`、`contracts.py`、`audit.py`、`acceptance.py`、`ore/history_media.py`。以单版本／跨片 release／真实系列样本测有界性；不只写小文件。
 3. 七平台注册策略：Android 完成后迁 Java、iOS、Windows、两教育版及 Stardew；保留各自的 latest、UI 分组、排序、route/alias。Java 显式映射使用仓库既有 `java_versions.py` 和两份数据映射，不用通用正则替代审核。
 4. 所有共享载荷消费者：迁移上一节矩阵以及盘点新发现热点；同时覆盖 `resources.py`、`server.py`、`wikicontent.py`、`file_metadata.py`、`ore/update_timeline.py`、`cloud/replay_editorial.py`、`cloud/audit_catalog.py`、`cloud/seal_catalog.py`、`cloud/assemble_publication.py`，消除旧整份接口。
-5. MC38 实际 runner 补齐与基准：先验证委派 cgroup、精确 service user、固定源码／输入／base、公共 build 锁和 run-private 目录；当前缺失的 unit/alias 不得通过 `GITHUB_ACTIONS=true` 绕过。只针对 MC runner 配置，不启停网关或其它服务。
+5. MC38 实际 runner 与基准：WOLFE-49 已建立 unit/alias 并全量发布，本轮已核 LoadState／User／Delegate 和 alias。新构建入口仍须验证委派 cgroup、固定源码／输入／base、公共 build 锁和 run-private 目录，不能通过 `GITHUB_ACTIONS=true` 绕过。只复用当前 MC runner，不重复安装、启停网关或其它服务。
 6. 全量联合回归、两次独立生成及发布：使用相同冻结输入分别生成、逐层比语义与产物。以当前 publication manifest 做 CAS；受控原子切换，不依赖 Pages／Actions，也不恢复旧门禁。
 
 ## 8. 接口验收与失败回归
@@ -160,6 +174,6 @@ summary 保存原始／展示计数、UI 分组与顺序、导航媒体引用、
 
 ## 10. 本次审阅问题
 
-公开基线交接阻塞已解除；子任务 WOLFE-47 完成并不等于 WOLFE-40 的分片改造完成，也不代替本草案审阅。请确认采用本草案的 **JSON 分片＋磁盘临时索引、七平台独立分组、共享载荷定向查询、Android 首个纵向落地** 方案。确认后，下一设计交付为逐文件／接口／失败回归的详细实施计划并确认执行方式；在这两个审阅门槛前不改产品代码或启动全量构建／发布。
+公开基线交接与 WOLFE-49 前置已完成，按照 Wolfe 的后续操作指令推进到详细实施计划 `implementation-plan.md`。本设计及计划仍须最终审阅与执行方式确认，不能将条件唤醒或依赖 done 等同于新候选已通过。请确认计划中的 **Android 首个纵向落地→其余六平台→共享消费者清零→联合双构建与发布** 顺序及 Native／Subagent-driven 执行方式；确认前不写产品代码或启动全量构建／发布。
 
 设计与证据存放在公开仓库 `reports/wolfe-40/`，不放入供网站生成的 `docs/`，避免内部规格进入公开站点导航、搜索或 sitemap。设计 PR 只交付待审方案和基线交接证明，不能因该 PR 合并而关闭整个 WOLFE-40。
