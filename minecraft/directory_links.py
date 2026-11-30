@@ -132,9 +132,24 @@ def identity_index(platform, versions, entries):
 
 def compile_links(platform, document, metadata, identity_entries):
     bindings, observations = [], []
-    owner_cache, evidence_cache, tree_cache = {}, {}, {}
     index = identity_index(platform, document.get('versions', []), identity_entries)
-    for directory in document.get('directories', []):
+    for kind, row in iter_links(platform, document.get('directories', []), metadata, index):
+        (bindings if kind == 'binding' else observations).append(row)
+    bindings.sort(key=lambda row: row['id'])
+    observations.sort(key=digest)
+    result = {'schema': SCHEMA, 'rule': RULE, 'platform': platform,
+              'bindings': bindings, 'observations': observations}
+    result['semantic_sha256'] = digest(result)
+    return result
+
+
+def iter_links(platform, directories, metadata, index, *, tree_info=None):
+    """Yield exact associations with optional disk-backed identity/tree indices.
+
+    tree_info returns (validation_error, semantic_sha, files, empty), where files
+    is a one-pass iterator. No collection-sized cache is retained by this path.
+    """
+    for directory in directories:
         directory_sha = digest(directory)
         for original in directory.get('offers', []):
             if original.get('source') != 'spectro':
@@ -157,14 +172,16 @@ def compile_links(platform, document, metadata, identity_entries):
                 source_error = 'unsupported_variant'
             elif platform == 'android' and original.get('note') not in ('原版', '去验证版', '多架构版', '精简版', '中文译名修正', '完整'):
                 source_error = 'unsupported_variant'
-            if url not in tree_cache:
-                tree_cache[url] = (tree_error(entry), digest(entry.get('descendant_files', [])))
-            tree_problem, tree_sha = tree_cache[url]
-            if not entry.get('descendant_files'):
-                observations.append({'source': 'spectro', 'platform': platform, 'url': url,
-                                     'branch': directory.get('branch', ''),
-                                     'status': entry.get('status') or 'not_observed'})
-            for file in entry.get('descendant_files', []):
+            if tree_info is None:
+                files = entry.get('descendant_files', [])
+                tree_problem, tree_sha, empty = tree_error(entry), digest(files), not files
+            else:
+                tree_problem, tree_sha, files, empty = tree_info(url, entry)
+            if empty:
+                yield 'observation', {'source': 'spectro', 'platform': platform, 'url': url,
+                                      'branch': directory.get('branch', ''),
+                                      'status': entry.get('status') or 'not_observed'}
+            for file in files:
                 if file.get('type') != 'file':
                     continue
                 row = {'source': 'spectro', 'platform': platform, 'url': url,
@@ -173,7 +190,7 @@ def compile_links(platform, document, metadata, identity_entries):
                 parsed = parsed_file(platform, file)
                 if source_error or tree_problem or not parsed:
                     row['status'] = source_error or tree_problem or 'unsupported_filename'
-                    observations.append(row)
+                    yield 'observation', row
                     continue
                 version, channel = parsed
                 branch = str(directory.get('branch') or '')
@@ -181,25 +198,20 @@ def compile_links(platform, document, metadata, identity_entries):
                                       str(directory.get('release', '')) + ',' + str(directory.get('build', '')))
                 if not branch or not (version == branch or version.startswith(branch + '.') or version in declared):
                     row['status'] = 'branch_conflict'
-                    observations.append(row)
+                    yield 'observation', row
                     continue
                 if (file.get('identity_conflict') or entry.get('conflicts')
                         or file.get('package_version') not in (None, '', version)):
                     row['status'] = 'identity_conflict'
-                    observations.append(row)
+                    yield 'observation', row
                     continue
-                key = (version, channel)
-                if key not in owner_cache:
-                    owner_cache[key] = find_owners(platform, document.get('versions', []), version, channel, identity_entries, index)
-                owners, error = owner_cache[key]
+                owners, error = find_owners(platform, (), version, channel, (), index)
                 if error:
                     row['status'] = error
-                    observations.append(row)
+                    yield 'observation', row
                     continue
                 ids = []
                 for owner, proof, basis in owners:
-                    if owner['v'] not in evidence_cache:
-                        evidence_cache[owner['v']] = digest(owner_evidence(owner))
                     offer = deepcopy(original)
                     variant = original.get('note', '')
                     if variant:
@@ -211,27 +223,22 @@ def compile_links(platform, document, metadata, identity_entries):
                     offer.update(kind='directory', scope='directory', size=None, arch='',
                                  note='整分支目录（非单文件）', directory_match=match_info)
                     binding = {'source': 'spectro', 'platform': platform, 'owner': owner['v'],
-                               'owner_sha256': evidence_cache[owner['v']], 'channel': channel,
+                               'owner_sha256': digest(owner_evidence(owner)), 'channel': channel,
                                'rule': RULE, 'observation': deepcopy(file), 'offer': offer,
                                'identity_evidence': deepcopy(proof), 'directory_sha256': directory_sha,
                                'tree_sha256': tree_sha}
                     binding['id'] = digest(binding)
-                    bindings.append(binding)
+                    yield 'binding', binding
                     ids.append(binding['id'])
                 row.update(status='bound', owners=[v['v'] for v, _p, _b in owners], binding_ids=ids)
-                observations.append(row)
-    bindings.sort(key=lambda row: row['id'])
-    observations.sort(key=digest)
-    result = {'schema': SCHEMA, 'rule': RULE, 'platform': platform,
-              'bindings': bindings, 'observations': observations}
-    result['semantic_sha256'] = digest(result)
-    return result
+                yield 'observation', row
 
 
-def attach_links(platform, document, compiled):
+def attach_links(platform, document, compiled, *, owner_fingerprints=None):
     """Append only derived directory offers; never mutate saved raw records."""
     added = 0
-    targets_by_name, evidence = {}, {}
+    targets_by_name = {}
+    evidence = {} if owner_fingerprints is None else owner_fingerprints
     for version in document.get('versions', []):
         targets_by_name.setdefault(version.get('v'), []).append(version)
     for binding in compiled.get('bindings', []):

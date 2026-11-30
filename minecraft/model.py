@@ -480,7 +480,11 @@ def loads(name):
     catalog=os.environ.get('MINECRAFT_CATALOG')
     if catalog:
         from .catalog.store import CatalogStore
-        return CatalogStore(catalog).payload(name)
+        store=CatalogStore(catalog)
+        if store.manifest['schema_version']==2:
+            from .catalog.payload_views import document
+            return document(store,name)
+        return store.payload(name)
     path = DATA / name
     if not path.exists():
         return {}

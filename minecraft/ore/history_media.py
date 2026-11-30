@@ -3,8 +3,22 @@ from functools import lru_cache
 from urllib.parse import urlsplit
 from .logo_history import select
 
-@lru_cache(maxsize=6)
 def groups_for(dev):
+    from ..catalog.wiki_queries import bounded_store
+    store=bounded_store()
+    if store is not None:
+        from collections.abc import Mapping
+        class Groups(Mapping):
+            def __getitem__(self,key):return store.payload_item('history-media.'+dev+'.json',key)
+            def __iter__(self):
+                for key,_ in store.iter_payload('history-media.'+dev+'.json'):yield key
+            def __len__(self):return sum(1 for _ in self)
+        return Groups()
+    return _legacy_groups_for(dev)
+
+
+@lru_cache(maxsize=6)
+def _legacy_groups_for(dev):
     from ..model import load,major_for,major_slug,major_group,group_slug
     from ..catalog.views import CompiledReleaseView
     doc=load(dev,detached=False) or {};versions=doc.get('versions') or []
@@ -25,6 +39,8 @@ def groups_for(dev):
     for entry in groups.values():
         for role in ['wordmarks','app_icons']:entry[role].sort(key=lambda x:(min(x['history_indices']) if x['history_indices'] else 1000,x['file']))
     return groups
+
+setattr(groups_for,'cache_clear',_legacy_groups_for.cache_clear)
 
 def historical_entry(dev,href):
     path=urlsplit(href).path

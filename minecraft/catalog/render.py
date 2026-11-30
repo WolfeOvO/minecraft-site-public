@@ -3,6 +3,7 @@ from collections import OrderedDict
 from functools import lru_cache
 from html import escape
 import json
+import io
 from pathlib import Path
 import re
 
@@ -19,16 +20,21 @@ def _file_stamp(path):
 def _directory_table(objects):
     if not objects:
         return ''
-    files=[]
+    files=io.StringIO();count=0;size=0
     for obj in objects:
         cells=[obj.get('relative_path') or obj.get('name') or '',
                obj.get('size') if obj.get('size') is not None else '—',
                obj.get('modified') or '—',obj.get('created') or '—']
-        files.append('<tr>'+''.join('<td>'+_text(cell)+'</td>' for cell in cells)+'</tr>')
+        row='<tr>'+''.join('<td>'+_text(cell)+'</td>' for cell in cells)+'</tr>'
+        size+=len(row.encode('utf-8'))
+        if size>32*1024**2:
+            raise ValueError('Directory table exceeds page byte budget')
+        files.write(row);count+=1
+    if not count:return ''
     return ('<details class="mc-file-facts-disclosure"><summary>目录文件详情（已记录 '
-        +str(len(files))+' 项）</summary><table class="mc-file-facts-table"><thead><tr>'
+        +str(count)+' 项）</summary><table class="mc-file-facts-table"><thead><tr>'
         +''.join('<th>'+label+'</th>' for label in ['文件名','字节大小','修改时间','创建时间'])
-        +'</tr></thead><tbody>'+''.join(files)+'</tbody></table></details>')
+        +'</tr></thead><tbody>'+files.getvalue()+'</tbody></table></details>')
 
 
 @lru_cache(maxsize=16)
@@ -38,6 +44,15 @@ def _saved_directory_table(catalog,manifest_stamp,payload_stamp,reference):
     from .store import CatalogStore
     saved=CatalogStore(catalog).file_facts(json.loads(reference))
     return _directory_table(saved.get('descendant_files') or saved.get('files') or [])
+
+
+@lru_cache(maxsize=1)
+def _sharded_store(catalog,manifest_stamp):
+    from .store import CatalogStore
+    store=CatalogStore(catalog)
+    if store.manifest['schema_version']!=2:
+        raise ValueError('Bounded directory consumer requires snapshot v2')
+    return store
 
 
 def _facts(entry):
@@ -57,9 +72,16 @@ def _facts(entry):
         directory=''
         if facts.get('files_ref') and __import__('os').environ.get('MINECRAFT_CATALOG'):
             catalog=Path(__import__('os').environ['MINECRAFT_CATALOG']).resolve()
-            directory=_saved_directory_table(str(catalog),_file_stamp(catalog/'manifest.json'),
-                _file_stamp(catalog/'payloads/download_file_metadata.json'),
-                json.dumps(facts['files_ref'],sort_keys=True))
+            stamp=_file_stamp(catalog/'manifest.json')
+            from .store import CatalogStore
+            manifest=CatalogStore(catalog).manifest
+            if manifest['schema_version']==2:
+                saved=_sharded_store(str(catalog),stamp).file_facts(facts['files_ref'])
+                directory=_directory_table(saved.get('descendant_files') or saved.get('files') or [])
+            else:
+                directory=_saved_directory_table(str(catalog),stamp,
+                    _file_stamp(catalog/'payloads/download_file_metadata.json'),
+                    json.dumps(facts['files_ref'],sort_keys=True))
         if facts.get('files'):
             directory=_directory_table(facts['files'])
         if directory:

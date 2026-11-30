@@ -46,6 +46,59 @@ def load_history(root,*,platforms=PLATFORMS):
     return result
 
 
+def iter_history(root, *, platforms=PLATFORMS, spool):
+    """Yield validated history with file inventory and route uniqueness on disk."""
+    from .streaming import read_metadata, iter_array
+    root=Path(root)
+    registry=read_metadata(root/'source-registry.json',exclude=())['platform_sources']
+    class Seen:
+        def __contains__(self, key):
+            return spool.contains('history-seen-routes',key)
+        def add(self, key):
+            spool.put('history-seen-routes',key,True)
+    seen=Seen()
+    for platform in platforms:
+        if not re.fullmatch(r'[a-z][a-z0-9_]*',platform):
+            raise ValueError('Unsafe history namespace')
+        index_path=root/'versions'/(platform+'.json')
+        header=read_metadata(index_path,exclude=('files','versions'))
+        indexed=header.get('kind')=='version-download-index'
+        if indexed:
+            if header.get('schema_version')!=1 or header.get('platform')!=platform:
+                raise ValueError('Invalid version source index')
+            namespace='history-files:'+platform
+            for ordinal,name in enumerate(iter_array(index_path,('files',))):
+                if (not isinstance(name,str) or not name.startswith(platform+'/') or not name.endswith('.json')
+                        or any(part in ('','..','.') for part in name.split('/')) or '\\' in name):
+                    raise ValueError('Unsafe version source shard')
+                spool.put(namespace,name,ordinal)
+            present=0
+            for path in (root/'versions'/platform).rglob('*.json'):
+                name=path.relative_to(root/'versions').as_posix()
+                if path.is_symlink() or not spool.contains(namespace,name):
+                    raise ValueError('Unindexed version source shard')
+                present+=1
+            if present!=spool.count(namespace):
+                raise ValueError('Missing version source shard')
+            cursor=spool.connection.execute('SELECT key FROM records WHERE namespace=? '
+                                            'ORDER BY CAST(body AS INTEGER)',(namespace,))
+            paths=(root/'versions'/row[0] for row in cursor)
+        else:
+            paths=iter((index_path,))
+        for path in paths:
+            if any(parent.is_symlink() for parent in (path,*path.parents)):
+                raise ValueError('Version source must not be a symlink')
+            metadata=read_metadata(path,exclude=('versions',))
+            count=0
+            for version in iter_array(path,('versions',)):
+                count+=1
+                if indexed and (count!=1 or version.get('route')!='download/'+path.relative_to(root/'versions').as_posix()[:-5]+'/index.html'):
+                    raise ValueError('Version source route differs from shard path')
+                yield from _source_observations({**metadata,'versions':[version]},platform,registry,seen)
+            if indexed and count!=1:
+                raise ValueError('Version source shard must contain exactly one record')
+
+
 def _version_documents(root,platform):
     index=json.loads((root/'versions'/(platform+'.json')).read_text())
     if index.get('kind')!='version-download-index':return [index]

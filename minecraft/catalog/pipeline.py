@@ -14,6 +14,7 @@ from .views import attach_views
 from .delivery import attach_options,load_policy
 from .ancillary import compile_payloads
 from .facts import attach_facts
+from .bounded_pipeline import compile_snapshot_v2
 
 PLATFORMS=('java','android','ios','windows','edu_uwp','edu_win32','stardew')
 
