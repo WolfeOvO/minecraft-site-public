@@ -191,7 +191,9 @@ def render_downloads(version):
         parts=[]
         for row in node.get(None,[]):
             facts=_facts(row)
-            signature=json.dumps(row.get('file_facts') or [],sort_keys=True,ensure_ascii=False)
+            signature=json.dumps([[(i.get('name'),i.get('size'),i.get('modified'))
+                                    for i in [(f.get('item') or {})]] for f in (row.get('file_facts') or [])],
+                                  ensure_ascii=False)
             if facts and signature in seen_facts:facts=''
             seen_facts.add(signature)
             parts.append(_button(row)+facts)
