@@ -184,7 +184,16 @@ def render_downloads(version):
             node=node.setdefault(str(label),OrderedDict())
         node.setdefault(None,[]).append(entry)
     def render(node,path=(),depth=0):
-        own='\n\n'.join(_button(row)+_facts(row) for row in node.get(None,[]))
+        # The same file is often offered by several sources; print its facts once
+        # per tab block instead of repeating identical 文件信息 under every button.
+        seen=set();parts=[]
+        for row in node.get(None,[]):
+            facts=_facts(row)
+            signature=json.dumps(row.get('file_facts') or [],sort_keys=True,ensure_ascii=False)
+            if facts and signature in seen:facts=''
+            seen.add(signature)
+            parts.append(_button(row)+facts)
+        own='\n\n'.join(parts)
         children=[(label,render(child,path+(label,),depth+1)) for label,child in node.items() if label is not None]
         if not children:return own
         name='__catalog_'+digest([version['version_id'],path])[:20]
