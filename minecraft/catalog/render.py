@@ -30,6 +30,16 @@ def _directory_table(objects):
         +'</tr></thead><tbody>'+''.join(files)+'</tbody></table></details>')
 
 
+def _payload_stamp(catalog):
+    """Catalog payloads may be sharded (a directory), not a single .json file."""
+    base=Path(catalog)/'payloads'
+    for name in ('download_file_metadata.json','download_file_metadata/index.json'):
+        path=base/name
+        if path.exists():
+            return _file_stamp(path)
+    raise FileNotFoundError(str(base/'download_file_metadata'))
+
+
 @lru_cache(maxsize=16)
 def _saved_directory_table(catalog,manifest_stamp,payload_stamp,reference):
     # Cache the immutable rendered string, not a mutable/deepcopied directory
@@ -57,7 +67,7 @@ def _facts(entry):
         if facts.get('files_ref') and __import__('os').environ.get('MINECRAFT_CATALOG'):
             catalog=Path(__import__('os').environ['MINECRAFT_CATALOG']).resolve()
             directory=_saved_directory_table(str(catalog),_file_stamp(catalog/'manifest.json'),
-                _file_stamp(catalog/'payloads/download_file_metadata.json'),
+                _payload_stamp(catalog),
                 json.dumps(facts['files_ref'],sort_keys=True))
         if facts.get('files'):
             directory=_directory_table(facts['files'])
