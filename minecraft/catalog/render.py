@@ -120,6 +120,30 @@ def render_link(entry,label=None):
     return '<a '+' '.join(k+'="'+escape(str(v),quote=True)+'"' for k,v in attrs.items())+'>'+text+'</a>'
 
 
+def _first_entry(node):
+    """Representative download entry for a tab branch (used for its source icon)."""
+    own=node.get(None) or []
+    if own:return own[0]
+    for key,child in node.items():
+        if key is None:continue
+        found=_first_entry(child)
+        if found:return found
+    return {}
+
+
+def _tab_logo(source,label,depth):
+    """Source/网盘 icon for a tab label, same registry the legacy renderer used.
+
+    Only real sources (depth 0) and real netdisk names get an icon; architecture
+    and option tabs stay text-only so they never borrow a wrong logo.
+    """
+    from .. import logos
+    if depth==0:
+        return logos.source_logo(source)
+    key=logos.netdisk_key(label)
+    return logos.logo_img(key) if key else ''
+
+
 def render_downloads(version):
     plan=version.get('presentation')
     if not isinstance(plan,dict) or plan.get('version_id')!=version.get('version_id'):
@@ -130,16 +154,18 @@ def render_downloads(version):
         for label in entry['path']:
             node=node.setdefault(str(label),OrderedDict())
         node.setdefault(None,[]).append(entry)
-    def render(node,path=()):
+    def render(node,path=(),depth=0):
         own='\n\n'.join(_button(row)+_facts(row) for row in node.get(None,[]))
-        children=[(label,render(child,path+(label,))) for label,child in node.items() if label is not None]
+        children=[(label,render(child,path+(label,),depth+1)) for label,child in node.items() if label is not None]
         if not children:return own
         name='__catalog_'+digest([version['version_id'],path])[:20]
         inputs=[];labels=[];blocks=[]
         for index,(label,content) in enumerate(children,1):
             ident=name+'_'+str(index)
+            entry=_first_entry(node[label])
+            logo=_tab_logo(entry.get('source_id') or '',label,depth)
             inputs.append('<input type="radio" name="'+name+'" id="'+ident+'"'+(' checked="checked"' if index==1 else '')+'>')
-            labels.append('<label for="'+ident+'">'+''.join('&#'+str(ord(char))+';' for char in str(label))+'</label>')
+            labels.append('<label for="'+ident+'">'+logo+''.join('&#'+str(ord(char))+';' for char in str(label))+'</label>')
             blocks.append('<div class="tabbed-block">'+content+'</div>')
         nested=('<div class="tabbed-set tabbed-alternate">'+''.join(inputs)
                 +'<div class="tabbed-labels">'+''.join(labels)+'</div>'
