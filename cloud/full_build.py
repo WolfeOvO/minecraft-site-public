@@ -86,7 +86,7 @@ def build(catalog):
     clear_read_cache()
     import gc
     gc.collect()
-    os.environ.update(MINECRAFT_DATA=str(Path(catalog).resolve()/'payloads'),
+    os.environ.update(MINECRAFT_DATA=os.environ.get('MC_SOURCE_DATA') or str(Path(catalog).resolve()/'payloads'),
                       MINECRAFT_CATALOG=str(Path(catalog).resolve()),MINECRAFT_DOCS=str(docs),SITE_BASE='/gamelib',
                       MINECRAFT_COUNTS_DB=str(work / 'no-production-db'))
     # Module-level DATA bindings must see the sealed input before import.
