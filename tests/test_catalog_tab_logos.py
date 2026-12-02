@@ -73,6 +73,7 @@ class TabLogoTests(unittest.TestCase):
     def test_missing_manifest_falls_back_to_text(self):
         import minecraft.logos as logos
         logos.MANIFEST = Path(self.tmp.name) / 'absent.json'
+        (Path(self.tmp.name) / 'logos.json').unlink()
         logos._CACHE = None
         html = _render([_entry(['星月', '夸克网盘'], 'https://a.test/4')])
         self.assertNotIn('tab-logo', html)

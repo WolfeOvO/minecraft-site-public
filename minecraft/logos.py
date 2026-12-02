@@ -74,12 +74,23 @@ NETDISK_LOGO = (
 
 
 def _keys():
+    """来源图标清单：原始 state 文件优先，其次读分片 catalog 的 logos.json 载荷。
+
+    full_build 把 MINECRAFT_DATA 指向 catalog payloads，那里 logos 是分片目录，
+    没有 logos.json 文件；只读原始路径会得到空清单，所有页签图标都会消失。
+    """
     global _CACHE
     if _CACHE is None:
+        doc = {}
         try:
-            _CACHE = json.loads(MANIFEST.read_text(encoding="utf-8")).get("keys") or {}
+            doc = json.loads(MANIFEST.read_text(encoding="utf-8"))
         except (OSError, ValueError):
-            _CACHE = {}
+            try:
+                from .model import loads
+                doc = loads("logos.json") or {}
+            except Exception:
+                doc = {}
+        _CACHE = (doc or {}).get("keys") or {}
     return _CACHE
 
 
