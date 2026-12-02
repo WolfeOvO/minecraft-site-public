@@ -9,6 +9,20 @@ from unittest.mock import patch
 
 
 class ServerStageTests(unittest.TestCase):
+    def test_metrics_use_process_group_when_child_has_no_memory_controller(self):
+        from cloud.server_stage import _sample_group
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            group = root/'mc-stage-test'
+            group.mkdir()
+            (group/'cgroup.procs').write_text('')
+            (root/'memory.peak').write_text('1048576')
+            (root/'memory.swap.peak').write_text('0')
+            result = {}
+            _sample_group(group,result)
+            self.assertIsNone(result['cgroup_memory_peak_bytes'])
+            self.assertEqual(result['parent_memory_peak_bytes'],1048576)
+            self.assertEqual(result['parent_swap_peak_bytes'],0)
     def test_preflight_rejects_unwritable_delegation(self):
         from cloud.server_stage import require_delegation
         with tempfile.TemporaryDirectory() as folder:

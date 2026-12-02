@@ -73,7 +73,12 @@ def main():
     if args.catalog:
         from minecraft.catalog.store import CatalogStore
         store=CatalogStore(args.catalog)
-        documents=store.payload('editorial-content.json')['routes']
+        if store.manifest.get('schema_version')==2:
+            # Typed prose is one bounded record per route in the sharded
+            # snapshot; replay only this declared namespace.
+            documents=dict(store.iter_payload('editorial-content.json'))
+        else:
+            documents=store.payload('editorial-content.json')['routes']
         identity={'catalog_revision':store.revision}
     else:
         from minecraft.catalog.history import load_editorial

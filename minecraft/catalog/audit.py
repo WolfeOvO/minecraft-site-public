@@ -101,9 +101,35 @@ def audit_controls(text,controls):
             'extra':[list(row)+[count] for row,count in (actual-expected).items()]}
 
 
-def audit_site(catalog,site):
+def audit_site(catalog,site,*,output=None):
     store=CatalogStore(catalog);site=Path(site)
     rows=[];sources=set();verified=set()
+    if store.manifest.get('schema_version')==2:
+        import hashlib,json
+        from .page_stream import detail as bounded_detail
+        if output is None:raise ValueError('V2 platform audit requires an explicit JSONL output')
+        output=Path(output);output.parent.mkdir(parents=True,exist_ok=True)
+        pages=failed=0;sha=hashlib.sha256()
+        with output.open('xb') as stream:
+            for platform in store.manifest['platforms']:
+                if platform=='stardew':continue
+                for route,owner in store.iter_payload('routes.'+platform+'.json'):
+                    original=store.version(platform,owner['version_id'])
+                    version=bounded_detail(store,platform,original)
+                    if not version.get('presentation',{}).get('entries'):continue
+                    sources.update(row['source_id'] for row in version['presentation']['entries'])
+                    path=site/route
+                    if path.is_symlink():raise ValueError('Symlinked platform audit page')
+                    result=audit_page(path.read_text() if path.is_file() else '',version)
+                    body=(json.dumps({'platform':platform,'route':route,**result},
+                        ensure_ascii=False,separators=(',',':'))+'\n').encode('utf-8')
+                    stream.write(body);sha.update(body);pages+=1;failed+=not result['success']
+                    if result['success']:verified.update(row['source_id'] for row in version['presentation']['entries'])
+        return {'success':bool(pages) and not failed and sources==verified,
+                'scope':'all compiled platform leaf controls; ancillary scopes require separate namespace audit',
+                'revision':store.revision,'sources_expected':sorted(sources),
+                'sources_verified':sorted(verified),'pages_verified':pages,'failed_pages':failed,
+                'rows_file':output.name,'rows_sha256':sha.hexdigest()}
     from .migrate import raw_routes
     from .views import CompiledReleaseView
     for platform in store.manifest['platforms']:
@@ -130,9 +156,9 @@ if __name__=='__main__':
     parser.add_argument('--site',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args()
-    report=audit_site(args.catalog,args.site)
+    report=audit_site(args.catalog,args.site,output=args.output.with_suffix('.rows.jsonl'))
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(report,ensure_ascii=False,sort_keys=True,indent=2))
-    print('PLATFORM_DOM_AUDIT',report['success'],'pages',len(report['rows']),
-          'failed',sum(not row['success'] for row in report['rows']),flush=True)
+    print('PLATFORM_DOM_AUDIT',report['success'],'pages',report.get('pages_verified',len(report.get('rows',[]))),
+          'failed',report.get('failed_pages',sum(not row['success'] for row in report.get('rows',[]))),flush=True)
     raise SystemExit(0 if report['success'] else 1)

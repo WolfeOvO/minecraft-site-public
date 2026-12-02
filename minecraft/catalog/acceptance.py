@@ -221,7 +221,10 @@ def audit_published_routes(projected,baseline):
             'routes_expected':count,'missing_routes':sorted(missing)}
 
 
-def audit_all(store,projected,*,progress=None):
+def audit_all(store,projected,*,progress=None,output=None):
+    if store.manifest.get('schema_version')==2:
+        from .bounded_acceptance import audit_all as bounded_audit
+        return bounded_audit(store,projected,output=output,progress=progress)
     projected=Path(projected);contract=store.payload('render-contract.json')
     by_id=contract['controls'];routes=contract['routes']
     unowned=[];static=[];control_rows=[];visited=set();sources=set()

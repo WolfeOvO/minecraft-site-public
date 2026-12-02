@@ -69,7 +69,41 @@ def generate_platform(dev,catalog):
     import os
     from .catalog.store import CatalogStore,clear_read_cache
     from .catalog.route_aliases import alias_pages
-    doc=CatalogStore(os.environ['MINECRAFT_CATALOG']).platform(dev,detached=False)
+    store=CatalogStore(os.environ['MINECRAFT_CATALOG'])
+    if store.manifest['schema_version']==2:
+        import sqlite3,tempfile
+        from .catalog.page_stream import emit_indexes,emit_majors,emit_leaves,write_page
+        from scripts.markdown_style import normalize_page
+        DOCS.mkdir(parents=True,exist_ok=True)
+        pages=0
+        with tempfile.TemporaryDirectory(prefix='emitted-pages-',dir=DOCS.parent) as folder:
+            db=sqlite3.connect(Path(folder)/'routes.sqlite')
+            try:
+                db.execute('PRAGMA cache_size=-1024');db.execute('PRAGMA temp_store=FILE')
+                db.execute('CREATE TABLE emitted (route TEXT PRIMARY KEY) WITHOUT ROWID')
+                for emitter in (emit_indexes,emit_majors,emit_leaves):
+                    for receipt in emitter(dev,store,docs=DOCS):
+                        route=receipt['route'];path=DOCS/route
+                        text=path.read_text(encoding='utf-8')
+                        normalized=normalize_page(text,route)
+                        if normalized!=text:write_page(DOCS,route,normalized)
+                        db.execute('INSERT INTO emitted VALUES (?)',(route,));pages+=1
+                # The output inventory is on disk; neither page bodies nor an
+                # unbounded Python path set outlive the current page.
+                for parent,_,names in os.walk(DOCS/'download'/dev,topdown=False):
+                    for name in names:
+                        path=Path(parent)/name
+                        if path.suffix!='.md':continue
+                        route=path.relative_to(DOCS).as_posix()
+                        if not db.execute('SELECT 1 FROM emitted WHERE route=?',(route,)).fetchone():
+                            path.unlink()
+                    if not any(Path(parent).iterdir()):Path(parent).rmdir()
+            finally:db.close()
+        count=store.summary(dev)['count']
+        print(f'{dev}: {count} versions, {pages} streamed pages',flush=True)
+        clear_read_cache()
+        return count
+    doc=store.platform(dev,detached=False)
     page,major_pages=platform_page(dev,doc,catalog)
     major_pages=alias_pages(dev,major_pages,loads('route-aliases.json'))
     _write(PLATFORM_PATH[dev],page)

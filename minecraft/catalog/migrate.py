@@ -27,9 +27,10 @@ def raw_routes(document):
             for v in document['versions']}
 
 
-def merge_history(document,observations,registry,*,in_place=False):
+def merge_history(document,observations,registry,*,in_place=False,route_owners=None,contains_raw=None):
     """Return a detached document plus an explicit, fail-closed disposition ledger."""
-    result=document if in_place else deepcopy(document);platform=result['device'];routes=raw_routes(result)
+    result=document if in_place else deepcopy(document);platform=result['device']
+    routes=raw_routes(result) if route_owners is None else route_owners
     source_names={row['label']:name for name,row in registry.items()}
     if len(source_names)!=len(registry):
         raise ValueError('Source labels must identify a unique registry member')
@@ -47,7 +48,7 @@ def merge_history(document,observations,registry,*,in_place=False):
             if not raw or channel not in ('release','beta','preview','snapshot','old','special','unknown'):
                 receipt['unresolved'].append({'route':route,'reason':'historical_owner_unresolved'})
                 continue
-            if any(v['v']==raw for v in result['versions']):
+            if (contains_raw(raw) if contains_raw is not None else any(v['v']==raw for v in result['versions'])):
                 receipt['unresolved'].append({'route':route,'reason':'historical_route_identity_collision'})
                 continue
             version={'v':raw,'device':platform,'channel':channel,'channels':[channel],
