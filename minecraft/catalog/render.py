@@ -73,10 +73,29 @@ def _text(value):
     return re.sub(r'([\\\[\]_*`|])',lambda m:'&#'+str(ord(m[0]))+';',value)
 
 
+def _directory_caption(entry):
+    """目录分享必须能认出来：用真实文件夹名，没有就用「全版本目录」。
+
+    目录入口不是单文件，原来一律显示「下载」，同一页会出现几十个完全一样的按钮。
+    """
+    if str(entry.get('scope') or '') not in ('directory','folder'):
+        return str(entry.get('label') or '')
+    label=str(entry.get('label') or '').strip()
+    if label and label != '下载':
+        return label
+    for facts in entry.get('file_facts') or []:
+        item=facts.get('item') or {}
+        name=str(item.get('name') or '').strip()
+        if name:
+            return name
+    return '全版本目录'
+
+
 def _button(entry):
     """All identities and targets are supplied by the data compiler."""
     if entry.get('catalog_visible') is False:
         return '_此来源入口尚未确认；原始记录保留在目录中。_'
+    caption=_directory_caption(entry)
     attrs={'class':'md-button mc-button mc-has-dlc',
            'data-presentation-id':entry['presentation_id'],
            'data-offer-ids':' '.join(entry['offer_ids']),
@@ -92,12 +111,12 @@ def _button(entry):
         for option in options:
             row={**attrs,'href':option['url'],'class':'dl-opts__item md-button mc-button mc-has-dlc'}
             attr=' '.join(name+'="'+escape(str(value),quote=True)+'"' for name,value in row.items())
-            items.append('<a '+attr+'>'+_text(option['label'])+' '+counter+'</a>')
+            items.append('<a '+attr+'>'+_text(option['label'] or caption)+' '+counter+'</a>')
         return ('<div class="dl-opts dl-opts--wide" markdown="0" data-src="'+escape(entry['href'],quote=True)+'">'
                 '<button type="button" class="md-button mc-button dl-opts__btn">下载选项</button>'
                 '<div class="dl-opts__menu">'+''.join(items)+'</div></div>')
     attr=' '.join(name+'="'+escape(str(value),quote=True)+'"' for name,value in {**attrs,'href':entry['href']}.items())
-    return ('<p><a '+attr+'>'+_text(entry['label'])+' '
+    return ('<p><a '+attr+'>'+_text(caption)+' '
             +counter+'</a></p>')
 
 
