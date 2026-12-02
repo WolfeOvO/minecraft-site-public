@@ -482,8 +482,8 @@ def loads(name):
         from .catalog.store import CatalogStore
         store=CatalogStore(catalog)
         if store.manifest['schema_version']==2:
-            from .catalog.payload_views import document
-            return document(store,name)
+            from .catalog.payload_views import concrete
+            return concrete(store,name)
         return store.payload(name)
     path = DATA / name
     if not path.exists():

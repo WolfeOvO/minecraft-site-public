@@ -71,3 +71,30 @@ def document(store, name) -> Any:
         return collection
     if root_key in metadata:raise ValueError('Payload root key conflicts with metadata')
     return {**metadata, root_key: collection}
+
+
+def concrete(store, name):
+    """Detached document for pure renderers that still serialize whole values.
+
+    Every top-level record is detached under its own byte budget; callers must
+    not treat this as a bounded-read path for a whole large payload.
+    """
+    from .tree_payload import TreeMapping, TreeSequence, materialize
+
+    def freeze(item):
+        if isinstance(item, (TreeMapping, TreeSequence)):
+            return materialize(item, max_bytes=32*1024**2)
+        if isinstance(item, Mapping):
+            return {key: freeze(item[key]) for key in item}
+        if isinstance(item, Sequence) and not isinstance(item, (str, bytes, bytearray)):
+            return [freeze(child) for child in item]
+        return item
+
+    value = document(store, name)
+    if isinstance(value, (TreeMapping, TreeSequence)):
+        if isinstance(value, TreeMapping):
+            return {key: materialize(value[key], max_bytes=32*1024**2) for key in value}
+        return [materialize(child, max_bytes=32*1024**2) for child in value]
+    if isinstance(value, Mapping):
+        return {key: freeze(child) for key, child in value.items()}
+    return freeze(value)
