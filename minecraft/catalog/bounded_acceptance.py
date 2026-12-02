@@ -258,11 +258,12 @@ def audit_all(store, projected, *, output, progress=None):
                 if not db.execute('SELECT 1 FROM visited WHERE location=?', (location,)).fetchone():
                     missing[scope] += 1;emit('missing', {'scope': scope, 'route': location})
         coverage = _coverage(store, controls, sources, counts['unowned'], db)
+        registered = len(controls)
         published = audit_published_routes(projected, store.small_payload('published-routes.json'))
     return {
         'all-source-audit.json': {**coverage, 'success': coverage['success'] and not missing['controls']
                                  and not counts['unowned'] and not failures['controls'],
-                                 'registered_controls': len(controls), 'pages_verified': counts['controls'],
+                                 'registered_controls': registered, 'pages_verified': counts['controls'],
                                  'failed_pages': failures['controls'], 'rows_file': names['controls'],
                                  'missing_route_count': missing['controls'], 'missing_routes_file': names['missing'],
                                  'unowned_download_count': counts['unowned'], 'unowned_downloads_file': names['unowned']},
