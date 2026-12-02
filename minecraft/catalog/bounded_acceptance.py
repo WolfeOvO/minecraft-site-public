@@ -4,7 +4,7 @@ Per-page findings are JSONL artifacts, not arrays retained until the whole site
 finishes. Source/control counts retain the v1 verifier's evidence semantics;
 no upstream freshness or binary integrity claim is manufactured here.
 """
-from collections import Counter, defaultdict
+from collections import Counter, OrderedDict, defaultdict
 from contextlib import ExitStack
 from pathlib import Path
 import json
@@ -13,6 +13,7 @@ import sqlite3
 import tempfile
 from urllib.parse import urljoin, urlsplit, unquote
 from .payload_views import document
+from .tree_payload import materialize
 
 
 class _Ancestry:
@@ -147,11 +148,25 @@ def audit_all(store, projected, *, output, progress=None):
     if output is None:raise ValueError('V2 acceptance requires an explicit JSONL output directory')
     output = Path(output);output.mkdir(parents=True, exist_ok=True)
     projected = Path(projected)
-    contract = store.payload_view('render-contract.json')
+    # Lazy tree access: materializing the whole contract here cost tens of
+    # minutes before a single page was checked.
+    contract = document(store, 'render-contract.json')
     controls, routes = contract['controls'], contract['routes']
     compatibility = document(store, 'compatibility.json')['routes']
     editorial = document(store, 'editorial-content.json')['routes']
     counts = Counter();failures = Counter();sources = set()
+    materialized = OrderedDict()
+
+    def control(ident):
+        cached = materialized.get(ident)
+        if cached is not None:
+            materialized.move_to_end(ident)
+            return cached
+        row = materialize(controls[ident], max_bytes=2*1024**2)
+        materialized[ident] = row
+        if len(materialized) > 4096:
+            materialized.popitem(last=False)
+        return row
     names = {'controls': 'all-source-rows.jsonl', 'compatibility': 'compatibility-rows.jsonl',
              'content': 'content-rows.jsonl', 'static': 'static-missing-assets.jsonl',
              'unowned': 'unowned-downloads.jsonl', 'missing': 'missing-routes.jsonl'}
@@ -191,7 +206,7 @@ def audit_all(store, projected, *, output, progress=None):
                     if route.startswith(('spectrollay/', 'bbk/')):continue
                     expected = [];budget = 0
                     for ident in routes.get(location) or []:
-                        row = annotate(controls[ident])
+                        row = annotate(control(ident))
                         budget += len(json.dumps(row, ensure_ascii=False).encode('utf-8'))
                         if budget > 32*1024**2:raise ValueError('Page control working set exceeds byte budget')
                         expected.append(row)
