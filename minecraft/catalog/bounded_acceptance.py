@@ -142,39 +142,68 @@ def _coverage(store, controls, sources, unowned_count, db):
             'scope': 'frozen input and DOM consistency; not upstream freshness or binary verification'}
 
 
+class _ControlIndex:
+    """Disk-backed, sequentially built control index for page-at-a-time audits."""
+
+    def __init__(self, db):
+        self.db = db
+
+    def __len__(self):
+        return self.db.execute('SELECT COUNT(*) FROM control_rows').fetchone()[0]
+
+    def __iter__(self):
+        for (ident,) in self.db.execute('SELECT id FROM control_rows ORDER BY id'):
+            yield ident
+
+    def __getitem__(self, ident):
+        row = self.db.execute('SELECT body FROM control_rows WHERE id=?', (ident,)).fetchone()
+        if row is None:
+            raise KeyError(ident)
+        return json.loads(row[0])
+
+    def get(self, ident, default=None):
+        try:
+            return self[ident]
+        except KeyError:
+            return default
+
+    def values(self):
+        for (body,) in self.db.execute('SELECT body FROM control_rows ORDER BY id'):
+            yield json.loads(body)
+
+
 def audit_all(store, projected, *, output, progress=None):
     from .acceptance import (tree, audit_compatibility_page, audit_editorial_page,
                              audit_owned_controls, undeclared_downloads, audit_published_routes)
     if output is None:raise ValueError('V2 acceptance requires an explicit JSONL output directory')
     output = Path(output);output.mkdir(parents=True, exist_ok=True)
     projected = Path(projected)
-    # Lazy tree access: materializing the whole contract here cost tens of
-    # minutes before a single page was checked.
     contract = document(store, 'render-contract.json')
-    controls, routes = contract['controls'], contract['routes']
-    compatibility = document(store, 'compatibility.json')['routes']
-    editorial = document(store, 'editorial-content.json')['routes']
+    controls_tree, routes_tree = contract['controls'], contract['routes']
+    routes = {location: list(idents) for location, idents in routes_tree.items()}
+    compatibility = dict(document(store, 'compatibility.json')['routes'].items())
+    editorial = dict(document(store, 'editorial-content.json')['routes'].items())
     counts = Counter();failures = Counter();sources = set()
-    materialized = OrderedDict()
-
-    def control(ident):
-        cached = materialized.get(ident)
-        if cached is not None:
-            materialized.move_to_end(ident)
-            return cached
-        row = materialize(controls[ident], max_bytes=2*1024**2)
-        materialized[ident] = row
-        if len(materialized) > 4096:
-            materialized.popitem(last=False)
-        return row
     names = {'controls': 'all-source-rows.jsonl', 'compatibility': 'compatibility-rows.jsonl',
              'content': 'content-rows.jsonl', 'static': 'static-missing-assets.jsonl',
              'unowned': 'unowned-downloads.jsonl', 'missing': 'missing-routes.jsonl'}
     with tempfile.TemporaryDirectory(prefix='acceptance-', dir=output) as folder, ExitStack() as stack:
         db = sqlite3.connect(str(Path(folder)/'state.sqlite'))
         stack.callback(db.close)
-        db.execute('PRAGMA cache_size=-2048');db.execute('PRAGMA temp_store=FILE')
+        db.execute('PRAGMA cache_size=-32768');db.execute('PRAGMA temp_store=FILE')
         db.execute('CREATE TABLE visited (location TEXT PRIMARY KEY) WITHOUT ROWID')
+        # Materialize every control once, in shard order, so page checks never
+        # re-read a 16 MiB part for one identity.
+        db.execute('CREATE TABLE control_rows (id TEXT PRIMARY KEY, body TEXT NOT NULL) WITHOUT ROWID')
+        batch = []
+        for ident in controls_tree:
+            batch.append((ident, json.dumps(materialize(controls_tree[ident], max_bytes=2*1024**2),
+                                            ensure_ascii=False, separators=(',', ':'))))
+            if len(batch) >= 500:
+                db.executemany('INSERT INTO control_rows VALUES (?,?)', batch);db.commit();batch.clear()
+        if batch:
+            db.executemany('INSERT INTO control_rows VALUES (?,?)', batch);db.commit()
+        controls = _ControlIndex(db)
         streams = {kind: stack.enter_context((output/name).open('x', encoding='utf-8'))
                    for kind, name in names.items()}
         def emit(kind, row):
@@ -206,7 +235,7 @@ def audit_all(store, projected, *, output, progress=None):
                     if route.startswith(('spectrollay/', 'bbk/')):continue
                     expected = [];budget = 0
                     for ident in routes.get(location) or []:
-                        row = annotate(control(ident))
+                        row = annotate(controls[ident])
                         budget += len(json.dumps(row, ensure_ascii=False).encode('utf-8'))
                         if budget > 32*1024**2:raise ValueError('Page control working set exceeds byte budget')
                         expected.append(row)
