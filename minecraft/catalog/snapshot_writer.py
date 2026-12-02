@@ -10,10 +10,15 @@ import json
 import os
 import sqlite3
 import re
+import stat
 
 from .compile import digest, revision_for
 from .grouping import POLICIES, group_for
-from .snapshot_io import INDEX_LIMIT, PART_LIMIT, canonical_bytes, safe_relative
+from .snapshot_io import (INDEX_LIMIT, PART_LIMIT, atomic_install_bound,
+                          canonical_bytes, directory_identity, entry_exists_bound,
+                          open_bound, open_bound_writer, replace_bound,
+                          safe_relative, remove_empty_directory_bound,
+                          discard_pending_manifest)
 from .validate import validate_document
 
 
@@ -23,7 +28,7 @@ class SnapshotWriter:
         if (self.root.is_symlink() or self.root.exists() and any(self.root.iterdir())
                 or not 0 < target_bytes <= hard_bytes <= PART_LIMIT):
             raise ValueError('Fresh snapshot and valid part byte budgets required')
-        self.root.mkdir(parents=True, exist_ok=True)
+        self._root_identity = directory_identity(self.root, create=True)
         self.spool = spool
         self.target_bytes = target_bytes
         self.hard_bytes = hard_bytes
@@ -39,6 +44,9 @@ class SnapshotWriter:
             CREATE INDEX IF NOT EXISTS assignment_hash ON shard_assignment(namespace,hash);
             CREATE TABLE IF NOT EXISTS shard_offer_ids (
                 namespace TEXT, id TEXT, PRIMARY KEY(namespace,id)) WITHOUT ROWID;
+            CREATE TABLE IF NOT EXISTS shard_members (
+                namespace TEXT NOT NULL, id TEXT NOT NULL, member_id TEXT NOT NULL,
+                PRIMARY KEY(namespace,id,member_id)) WITHOUT ROWID;
             CREATE TABLE IF NOT EXISTS shard_written_files (
                 path TEXT PRIMARY KEY, sha TEXT, bytes INTEGER) WITHOUT ROWID;
         ''')
@@ -47,6 +55,11 @@ class SnapshotWriter:
         body = canonical_bytes(value)
         if len(body) > limit:
             raise ValueError('Snapshot index exceeds byte budget: ' + relative)
+        if relative == 'manifest.json':
+            atomic_install_bound(self.root, relative, body,
+                                 expected_root=self._root_identity)
+            return {'file':relative, 'bytes':len(body),
+                    'sha256':hashlib.sha256(body).hexdigest()}
         return self._bytes(relative, body)
 
     def _inventory_identity(self):
@@ -59,11 +72,13 @@ class SnapshotWriter:
 
     def checkpoint(self):
         """Persist a namespace-complete, root-bound checkpoint in the private spool."""
-        if self.failed or self.committed or (self.root/'manifest.json').exists():
+        if self.failed or self.committed or entry_exists_bound(self.root, 'manifest.json'):
             raise ValueError('Only a successful uncommitted writer can checkpoint')
         self._verify_written_files()
-        stat = self.root.stat(follow_symlinks=False)
-        state = {'root': str(self.root.absolute()), 'device': stat.st_dev, 'inode': stat.st_ino,
+        root_identity = directory_identity(self.root)
+        if root_identity != self._root_identity:
+            raise ValueError('Snapshot root identity changed')
+        state = {'root': str(self.root.absolute()), 'device': root_identity[0], 'inode': root_identity[1],
                  'target_bytes': self.target_bytes, 'hard_bytes': self.hard_bytes,
                  'platforms': self.platforms, 'payloads': self.payloads,
                  'inventory_sha256': self._inventory_identity()}
@@ -80,7 +95,7 @@ class SnapshotWriter:
     def resume(cls, root, spool):
         """Resume only the exact namespace checkpoint; partial attempts stay rejected."""
         root = Path(root)
-        if not root.is_dir() or root.is_symlink() or (root/'manifest.json').exists():
+        if not root.is_dir() or root.is_symlink():
             raise ValueError('Uncommitted snapshot root required for resume')
         try:
             row = spool.connection.execute('SELECT body FROM shard_writer_checkpoint WHERE id=1').fetchone()
@@ -88,36 +103,74 @@ class SnapshotWriter:
             raise ValueError('Writer checkpoint is absent') from error
         if row is None or len(row[0].encode('utf-8')) > INDEX_LIMIT:
             raise ValueError('Writer checkpoint is absent or oversized')
-        state = json.loads(row[0]);stat = root.stat(follow_symlinks=False)
-        if (state['root'] != str(root.absolute()) or state['device'] != stat.st_dev
-                or state['inode'] != stat.st_ino
+        state = json.loads(row[0])
+        root_identity = directory_identity(root)
+        if (state['root'] != str(root.absolute()) or (state['device'],state['inode']) != root_identity
                 or not 0 < state['target_bytes'] <= state['hard_bytes'] <= PART_LIMIT):
             raise ValueError('Writer checkpoint belongs to another root or budget')
+        discard_pending_manifest(root, expected_root=root_identity)
         writer = cls.__new__(cls)
         writer.root, writer.spool = root, spool
+        writer._root_identity = (state['device'], state['inode'])
         writer.target_bytes, writer.hard_bytes = state['target_bytes'], state['hard_bytes']
         writer.platforms, writer.payloads = state['platforms'], state['payloads']
         writer.failed = writer.committed = False
+        if entry_exists_bound(root, 'manifest.json'):
+            raise ValueError('Committed snapshot cannot resume writing')
         if writer._inventory_identity() != state['inventory_sha256']:
             raise ValueError('Uncheckpointed namespace output differs')
         writer._verify_written_files()
         return writer
 
+    @staticmethod
+    def verify_committed(root, spool, manifest):
+        """Bind a durable manifest to its checkpoint and verify every sealed file."""
+        root = Path(root)
+        try:
+            row = spool.connection.execute(
+                'SELECT body FROM shard_writer_checkpoint WHERE id=1').fetchone()
+        except sqlite3.OperationalError as error:
+            raise ValueError('Committed snapshot has no writer checkpoint') from error
+        if row is None or len(row[0].encode('utf-8')) > INDEX_LIMIT:
+            raise ValueError('Committed snapshot checkpoint is absent or oversized')
+        state = json.loads(row[0])
+        identity = directory_identity(root)
+        if (state.get('root') != str(root.absolute())
+                or (state.get('device'), state.get('inode')) != identity
+                or state.get('platforms') != manifest.get('platforms')
+                or state.get('payloads') != manifest.get('payloads')):
+            raise ValueError('Committed manifest differs from its root-bound checkpoint')
+        sha = hashlib.sha256()
+        for item in spool.connection.execute(
+                'SELECT path,sha,bytes FROM shard_written_files ORDER BY path'):
+            sha.update(canonical_bytes(item))
+        if state.get('inventory_sha256') != sha.hexdigest():
+            raise ValueError('Committed shard inventory differs from its checkpoint')
+        from .store import CatalogStore
+        store = CatalogStore(root)
+        verification = store.verify_all()
+        if not verification.get('success') or store.manifest != manifest:
+            raise ValueError('Committed snapshot failed full verification')
+        if directory_identity(root) != identity:
+            raise ValueError('Snapshot root identity changed during verification')
+        return store
+
     def _bytes(self, relative, body):
         safe_relative(relative)
-        path = self.root/relative
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open('xb') as stream:
+        with open_bound_writer(self.root, relative, expected_root=self._root_identity) as stream:
             stream.write(body)
         self.spool.connection.execute('INSERT INTO shard_written_files VALUES (?,?,?)',
                                       (relative,hashlib.sha256(body).hexdigest(),len(body)))
         return {'file':relative, 'bytes':len(body), 'sha256':hashlib.sha256(body).hexdigest()}
 
     def _descriptor(self, relative):
-        path = self.root/relative
-        with path.open('rb') as stream:
-            sha = hashlib.file_digest(stream, 'sha256').hexdigest()
-        return {'file':relative, 'bytes':path.stat().st_size, 'sha256':sha}
+        with open_bound(self.root, relative, expected_root=self._root_identity) as (_directory, leaf, _chain):
+            file_stat = os.fstat(leaf)
+            if not stat.S_ISREG(file_stat.st_mode):
+                raise ValueError('Snapshot descriptor is not a regular file')
+            with os.fdopen(leaf, 'rb', closefd=False) as stream:
+                sha = hashlib.file_digest(stream, 'sha256').hexdigest()
+        return {'file':relative, 'bytes':file_stat.st_size, 'sha256':sha}
 
     def _lookups(self, namespace, prefix, base):
         """Build one bounded hash bucket; recurse before materializing a big one."""
@@ -182,6 +235,9 @@ class SnapshotWriter:
                     db.execute('INSERT INTO shard_offer_ids VALUES (?,?)',(namespace,offer['offer_id']))
                 except sqlite3.IntegrityError as error:
                     raise ValueError('Duplicate offer identity across records') from error
+            for member_id in dict.fromkeys((row.get('catalog_view') or {}).get('member_ids') or ()):
+                db.execute('INSERT INTO shard_members VALUES (?,?,?)',
+                           (namespace,key,member_id))
             count += 1
         parts = []
         series_rows = []
@@ -300,8 +356,8 @@ class SnapshotWriter:
                     initial=header(part_no)
                     if len(initial)+len(body)+3>self.hard_bytes:
                         raise ValueError('Payload record byte budget exceeded (key and envelope included)')
-                    relative=f'{base}/part-{part_no:04}.json';path=self.root/relative
-                    path.parent.mkdir(parents=True,exist_ok=True);stream=path.open('xb')
+                    relative=f'{base}/part-{part_no:04}.json'
+                    stream=open_bound_writer(self.root, relative, expected_root=self._root_identity)
                     stream.write(initial);size=len(initial)
                 if size+len(body)+(1 if count else 0)+3>self.hard_bytes:
                     raise ValueError('Payload part byte budget exceeded')
@@ -319,6 +375,32 @@ class SnapshotWriter:
             'collection_type':collection_type,'meta':meta})
         self.payloads[namespace]=index
         return index
+
+    def validate_platform_members(self, platform):
+        """Seal release membership before the platform records can be reclaimed."""
+        namespace = 'platform:' + platform
+        db = self.spool.connection
+        if not db.execute('SELECT 1 FROM shard_assignment WHERE namespace=? LIMIT 1',
+                          (namespace,)).fetchone():
+            if self.spool.count(namespace):
+                raise ValueError('Platform shard assignments are absent')
+            return {'platform': platform, 'members': 0}
+        if db.execute('''
+                SELECT m.id,m.member_id FROM shard_members AS m
+                LEFT JOIN shard_assignment AS a
+                  ON a.namespace=m.namespace AND a.id=m.member_id
+                WHERE m.namespace=? AND a.id IS NULL LIMIT 1
+                ''', (namespace,)).fetchone() is not None:
+            raise ValueError('Dangling release member identity')
+        for key,row in self.spool.iter_items(namespace):
+            expected = tuple(dict.fromkeys((row.get('catalog_view') or {}).get('member_ids') or ()))
+            actual = tuple(member for member, in db.execute(
+                'SELECT member_id FROM shard_members WHERE namespace=? AND id=? ORDER BY member_id',
+                (namespace,key)))
+            if tuple(sorted(expected)) != actual:
+                raise ValueError('Release membership seal differs from source row')
+        return {'platform': platform, 'members': db.execute(
+            'SELECT COUNT(*) FROM shard_members WHERE namespace=?', (namespace,)).fetchone()[0]}
 
     def _platform_series(self, platform, series):
         namespace = 'platform:'+platform
@@ -356,9 +438,8 @@ class SnapshotWriter:
                               +str(number)+',"series":'+json.dumps(series)+',"versions":[').encode()
                     if len(header)+len(body)+3 > self.hard_bytes:
                         raise ValueError('Platform record exceeds part byte budget')
-                    path = self.root/relative
-                    path.parent.mkdir(parents=True,exist_ok=True)
-                    stream = path.open('xb')
+                    stream = open_bound_writer(self.root, relative,
+                                               expected_root=self._root_identity)
                     stream.write(header)
                     size = len(header)
                     part_count = 0
@@ -378,8 +459,9 @@ class SnapshotWriter:
             if len(result) == 1:
                 previous = result[0]['file']
                 final = base+'.json'
-                os.replace(self.root/previous,self.root/final)
-                (self.root/previous).parent.rmdir()
+                replace_bound(self.root, previous, final, expected_root=self._root_identity)
+                remove_empty_directory_bound(self.root, str(Path(previous).parent),
+                                             expected_root=self._root_identity)
                 result[0]['file'] = final
                 db.execute('UPDATE shard_written_files SET path=? WHERE path=?',(final,previous))
                 db.execute('UPDATE shard_assignment SET part=? WHERE namespace=? AND series=?',
@@ -417,11 +499,13 @@ class SnapshotWriter:
         db = self.spool.connection
         for platform in self.platforms:
             namespace = 'platform:'+platform
-            for _key,row in self.spool.iter_items(namespace):
-                for ident in (row.get('catalog_view') or {}).get('member_ids') or []:
-                    if db.execute('SELECT 1 FROM shard_assignment WHERE namespace=? AND id=?',
-                                  (namespace,ident)).fetchone() is None:
-                        raise ValueError('Dangling release member identity')
+            if db.execute('''
+                    SELECT m.id,m.member_id FROM shard_members AS m
+                    LEFT JOIN shard_assignment AS a
+                      ON a.namespace=m.namespace AND a.id=m.member_id
+                    WHERE m.namespace=? AND a.id IS NULL LIMIT 1
+                    ''', (namespace,)).fetchone() is not None:
+                raise ValueError('Dangling release member identity')
         self._verify_written_files()
         manifest = {'schema_version':2,'kind':'canonical-catalog-snapshot',
                     'platforms':dict(sorted(self.platforms.items())),

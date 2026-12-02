@@ -164,8 +164,19 @@ class CatalogStore:
             raise ValueError('Unregistered file facts reference')
         if self._sharded is not None:
             index=self._sharded.payload_metadata(reference['payload'])
+            url=reference.get('url')
             if index.get('layout')=='literal-tree-v1':
-                return self.payload_view(reference['payload'])['entries'].get(reference.get('url')) or {}
+                # Exact bounded node read. Expanding the whole literal tree per
+                # download fact made one version page parse the same namespace
+                # dozens of times.
+                from .tree_payload import TreeAccess,materialize
+                if not isinstance(url,str) or not url:
+                    return {}
+                try:
+                    return materialize(TreeAccess(self._sharded,reference['payload'])
+                                       .value(('entries',url)),max_bytes=2*1024**2)
+                except KeyError:
+                    return {}
             try:
                 return self.payload_item(reference['payload'],reference.get('url'))
             except KeyError:

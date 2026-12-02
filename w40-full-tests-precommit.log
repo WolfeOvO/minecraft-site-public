@@ -1,0 +1,43 @@
+.............................................................................................................................CATALOG_STAGE ios prepare
+CATALOG_STAGE ios records 1
+CATALOG_STAGE ios validated
+.CATALOG_STAGE ios prepare
+CATALOG_STAGE ios records 1
+CATALOG_STAGE ios validated
+........................................................................................................................................................................................................................DURABLE_TRANSACTION_RESTORED public-state-123 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+DURABLE_TRANSACTION_RESTORED public-state-123 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+.DURABLE_TRANSACTION_RESTORED public-state-123 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+.....................FROZEN_SOURCE_RESTORED_NO_REFRESH
+......................................................android: 1 versions, 3 streamed pages
+.......................To /tmp/multica-task-3326481946/tmpju_1dvuq/remote.git
+ + 08b3757...532a2a1 532a2a123fc9cf0ee2359a0ba5e6404794b826e7 -> pages-release (forced update)
+.From file:///tmp/multica-task-3326481946/tmpgaxhxogj/remote
+ * branch            3adf67985a5e57016bbb0d0cac56b07fb9e93915 -> FETCH_HEAD
+To file:///tmp/multica-task-3326481946/tmpgaxhxogj/remote.git
+ + 4a344c2...3adf679 3adf67985a5e57016bbb0d0cac56b07fb9e93915 -> pages-release (forced update)
+...............DURABLE_TRANSACTION_RESTORED public-state-123 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+...............SERVER_STAGE compile-json
+....SERVER_STAGE compile-json
+....[2026-12-02 05:22:28] bungeecord: 8 个构建（最新 2111，上游共 1 个成功构建）
+.[2026-12-02 05:22:28] fabric: 1/1 个版本（loader 0.18.1 / installer 1.1.0）
+.[2026-12-02 05:22:28] getbukkit: 1 个清单声明构建（不探测安装包）
+.[2026-12-02 05:22:28] bds: 1 条官方直链
+.[2026-12-02 05:22:28] 保留上一份数据里其它来源的 1 条下载
+[2026-12-02 05:22:28] 写出 /tmp/multica-task-3326481946/tmpdmseb9wy/server.json：1 个核心 / 1 条版本 / 2 条下载链接
+....s.............s...................................[wiki-content] 待抓 1（已有 1）
+[wiki-content] 完成：成功 0 · 无内容 1 · 缓存 1
+[wiki-content] 待抓 0（已有 1）
+[wiki-content] 完成：成功 0 · 无内容 0 · 缓存 1
+...[wiki-content] 待抓 1（已有 2）
+[wiki-content] 完成：成功 1 · 无内容 0 · 缓存 2
+...........[2026-12-02 05:24:16] xiaobu_bds: 3 versions, 5 offers
+.[2026-12-02 05:24:16] xiaobu_bds: 3 versions, 5 offers
+.[2026-12-02 05:24:16] xiaobu_bds: 0 versions, 0 offers
+.[2026-12-02 05:24:16] xiaobu_bds: 3 versions, 5 offers
+.[2026-12-02 05:24:16] xiaobu_bds: 3 versions, 5 offers
+.[2026-12-02 05:24:16] xiaobu_bds: api/data 失败 network down
+.
+----------------------------------------------------------------------
+Ran 558 tests in 547.004s
+
+OK (skipped=2)

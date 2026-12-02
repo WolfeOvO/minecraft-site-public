@@ -65,10 +65,10 @@ def compile_snapshot_v2(data,destination,*,project,platforms=PLATFORMS):
             job.initialize()
             for platform in platforms:job.compile_platform(platform)
             job.compile_shared()
-            for platform in platforms:job.write_platform(platform)
             job.prepare_contracts()
             for name in job.source_names:job.write_shared(name)
             job.write_derived()
+            for platform in platforms:job.write_platform(platform)
             return job.finish()
 
 
@@ -116,6 +116,8 @@ class V2Compilation:
         return SnapshotWriter(self.destination,self.spool)
 
     def initialize(self):
+        if self.spool.contains('compilation-complete','initialize'):
+            return self.spool.get('compilation-complete','initialize')
         self._begin('initialize');names=[]
         for path in sorted(self.data.glob('*.json')):
             if path.stem in PLATFORMS:continue
@@ -127,7 +129,15 @@ class V2Compilation:
 
     def compile_platform(self,platform):
         if platform not in self.platforms:raise ValueError('Platform outside compilation scope')
-        stage='compile:'+platform;self._begin(stage);self._require('initialize')
+        stage='compile:'+platform
+        if self.spool.contains('compilation-complete',stage):
+            receipt=self.spool.get('compilation-complete',stage)
+            self._release_compiled_platform(platform)
+            if all(self.spool.contains('compilation-complete','compile:'+item)
+                   for item in self.platforms):
+                self._release_compilation_inputs()
+            return receipt
+        self._begin(stage);self._require('initialize')
         route_inputs=(prepare_route_inputs(self.project/'catalog',self.data,self.spool,platforms=(platform,))
                       if platform!='stardew' and (self.project/'catalog/compatibility'/(platform+'.json')).is_file() else {})
         history=(iter_history(self.project/'catalog',platforms=(platform,),spool=self.spool)
@@ -140,9 +150,46 @@ class V2Compilation:
             meta=self.spool.get('platform-meta',platform);meta['grouping_evidence']=groups
             self.spool.replace('platform-meta',platform,meta)
         self._done(stage,receipt)
+        self._release_compiled_platform(platform)
+        if all(self.spool.contains('compilation-complete','compile:'+item)
+               for item in self.platforms):
+            self._release_compilation_inputs()
         return receipt
 
+    def _release_compiled_platform(self,platform):
+        namespaces=('source-versions:'+platform, 'directory-base:'+platform,
+                    'directory-fingerprints:'+platform, 'mcdwei-catalog:'+{
+                        'android':'mcbe','windows':'mcpc'}.get(platform,platform))
+        prefixes=('source-alias:'+platform, 'raw-attachment-plans:'+platform,
+                  'compiled-name:'+platform, 'folded-build:'+platform,
+                  'release-group:'+platform, 'history-files:'+platform)
+        if platform=='android':prefixes+=('mirror-targets:',)
+        self.spool.release_namespaces(namespaces,namespace_prefixes=prefixes,
+                                      receipt_key='compile:'+platform+':raw-released')
+        self.spool.release_platform_indices(platform,tables=(
+            'compile_order','compile_donors','directory_identity'),
+            receipt_key='compile:'+platform+':indices-released')
+        if platform=='android':
+            self.spool.release_global_indices(('compile_mcarc_sources','compile_mirrors'),
+                                               receipt_key='compile:android:mirror-indices-released')
+
+    def _release_compilation_inputs(self):
+        # Directory ancestry tables point into this shared JSON tree. They no
+        # longer have consumers after every platform compiler has completed.
+        self.spool.release_global_indices(
+            ('directory_tree_rows','directory_tree_checked','directory_tree_visit'),
+            receipt_key='compile:directory-tree-indices-released')
+        self.spool.release_namespaces(
+            ('wiki-input','history-seen-routes','mcdwei-details'),
+            json_namespaces=('input:download_file_metadata.json',),
+            receipt_key='compile:shared-inputs-released')
+
     def compile_shared(self):
+        if self.spool.contains('compilation-complete','shared'):
+            self.spool.release_namespaces(('ancillary-controls',), receipt_key='shared:controls-released')
+            self.spool.release_global_indices(('fcl_release_owners',),
+                                               receipt_key='shared:fcl-index-released')
+            return
         self._begin('shared');self._require('initialize')
         for platform in self.platforms:self._require('compile:'+platform)
         names=self.source_names
@@ -185,18 +232,97 @@ class V2Compilation:
         for row in links['records']:
             if 'catalog_control' in row:observe(row['catalog_control'])
         self._done('shared')
+        self.spool.release_namespaces(('ancillary-controls',), receipt_key='shared:controls-released')
+        self.spool.release_global_indices(('fcl_release_owners',),
+                                           receipt_key='shared:fcl-index-released')
 
     def write_platform(self,platform):
-        stage='write:'+platform;self._begin(stage);self._require('shared','compile:'+platform)
-        writer=self._writer();writer.write_platform(platform)
-        write_routes(platform,self.spool,writer,aliases=self.spool.get('compilation-config','route-aliases.json'))
-        write_listings(platform,self.spool,writer);write_platform_evidence(platform,self.spool,writer)
-        write_history_media(platform,self.spool,writer)
-        writer.checkpoint();self._done(stage)
+        if platform not in self.platforms:raise ValueError('Platform outside compilation scope')
+        stage='write:'+platform
+        if self.spool.contains('compilation-complete',stage):
+            self._release_written_platform(platform)
+            return
+        self._begin(stage);self._require('shared','compile:'+platform,'contracts','derived')
+        writer=self._writer()
+        if platform not in writer.platforms:
+            writer.write_platform(platform)
+            write_routes(platform,self.spool,writer,aliases=self.spool.get('compilation-config','route-aliases.json'))
+            write_listings(platform,self.spool,writer);write_platform_evidence(platform,self.spool,writer)
+            write_history_media(platform,self.spool,writer)
+        cleanup_key='platform:'+platform+':sealed'
+        if not self._cleanup_started(cleanup_key):
+            writer.validate_platform_members(platform)
+        writer.checkpoint()
+        self._release_written_platform(platform)
+        self._done(stage)
+
+    def _cleanup_started(self, key):
+        return (self.spool.contains('cleanup-state',key) or bool(self.spool.connection.execute(
+            'SELECT 1 FROM cleanup_progress WHERE receipt_key=? LIMIT 1',(key,)).fetchone()))
+
+    def _release_written_platform(self,platform):
+        if (not self._cleanup_started('platform-evidence:all-sealed')
+                and not self.spool.contains('platform-evidence-sealed',platform)):
+            self.spool.put('platform-evidence-sealed',platform,{
+                'source_directories':self.spool.count('source-directories:'+platform),
+                'source_records':self.spool.count('source-records:'+platform),
+                'directory_bindings':self.spool.count('directory-bindings:'+platform),
+                'directory_observations':self.spool.count('directory-observations:'+platform),
+            })
+        self.spool.release_namespaces(
+            ('source-directories:'+platform, 'source-records:'+platform,
+             'directory-bindings:'+platform, 'directory-observations:'+platform),
+            receipt_key='platform:'+platform+':evidence-released')
+        self._release_platform_records(platform)
+        self.spool.release_platform_indices(
+            platform,tables=('compile_routes','compile_order','compile_donors','directory_identity',
+                             'display_candidates','display_listing','display_seen','display_summary',
+                             'media_seen','projected_routes','shard_offer_ids'),
+            receipt_key='platform:'+platform+':indices-released')
+        self._release_global_tree_indices_if_ready()
+
+    def _release_platform_records(self,platform):
+        self.spool.release_namespaces(
+            ('platform:'+platform,'history-media:'+platform,
+             'payload:routes.'+platform+'.json','payload:listings.'+platform+'.json',
+             'payload:platform-evidence.'+platform+'.json','payload:history-media.'+platform+'.json'),
+            json_namespaces=('platform-evidence:'+platform,),
+                                      receipt_key='platform:'+platform+':sealed')
+
+    def _release_global_tree_indices_if_ready(self):
+        key='platform-evidence:all-sealed'
+        if not self._cleanup_started(key) and any(
+                not self.spool.contains('platform-evidence-sealed',platform) for platform in self.platforms):
+            return
+        self.spool.release_global_indices(
+            ('directory_tree_rows','directory_tree_checked','directory_tree_visit'),
+            receipt_key='directory-tree:indices-released')
+        self.spool.release_namespaces(('platform-evidence-sealed',),
+                                      receipt_key=key)
 
     def prepare_contracts(self):
+        if self.spool.contains('compilation-complete','contracts'):
+            return
         self._begin('contracts')
-        for platform in self.platforms:self._require('write:'+platform)
+        self._require('shared')
+        for platform in self.platforms:self._require('compile:'+platform)
+        db=self.spool.connection
+        # contracts is one deterministic namespace stage. If the process died
+        # before its completion receipt, discard only its derived working rows
+        # and rerun from the still-retained canonical platform records.
+        db.execute('DROP TABLE IF EXISTS temp.contract_seen_groups')
+        db.execute('DROP TABLE IF EXISTS temp.selected_listing')
+        for table in ('contract_route_controls','display_summary','display_listing',
+                      'display_candidates','display_seen'):
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
+                          (table,)).fetchone():
+                db.execute('DELETE FROM '+table)
+        db.execute("DELETE FROM records WHERE namespace IN ('contract-controls','contract-routes',"
+                   "'latest-projections','search-projections')")
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
+                       ('contract_route_controls',)).fetchone():
+            db.execute('DELETE FROM contract_route_controls')
+        self.spool.checkpoint()
         index=(self.tree.value(self.tree.at('source:latest_releases.json'),max_bytes=2*1024**2)
                if 'latest_releases.json' in self.source_names else {})
         result=prepare_contracts(self.platforms,self.spool,index=index,
@@ -206,30 +332,52 @@ class V2Compilation:
 
     def write_shared(self,name):
         if name not in self.source_names:raise ValueError('Shared namespace outside compilation scope')
-        stage='payload:'+name;self._begin(stage);self._require('contracts')
-        writer=self._writer();node=self.tree.at('source:'+name)
-        if name in SMALL_NAMES:
-            value=self.tree.value(node,max_bytes=2*1024**2)
-            if name=='catalog.json':
-                for platform in self.platforms:
-                    count=self.spool.count('platform:'+platform)
-                    display=self.spool.connection.execute('SELECT COUNT(*) FROM display_listing WHERE platform=?',(platform,)).fetchone()[0]
-                    value.setdefault('devices',{}).setdefault(platform,{}).update(count=count,display_count=display)
-            writer.write_small_payload(name,value)
-        else:writer.write_tree_payload(name,self.tree,node)
-        if name in ('wiki_content.json','wiki_changelog.json','wiki_version_images.json'):
-            owners=self.tree.child(node,'pages') if name=='wiki_version_images.json' else node
-            for key,_ in self.tree.children(owners):
-                token=json.dumps([name,' '.join(key.replace('_',' ').split())],ensure_ascii=False,separators=(',',':'))
-                if self.spool.contains('wiki-normalized-owner',token):
-                    if name=='wiki_version_images.json':self.spool.replace('wiki-normalized-owner',token,key)
-                else:self.spool.put('wiki-normalized-owner',token,key)
-        writer.checkpoint();self._done(stage)
+        self._require('contracts')
+        stage='payload:'+name
+        if self.spool.contains('compilation-complete',stage):
+            self._release_shared_tree(name)
+            return
+        self._begin(stage)
+        writer=self._writer()
+        if name not in writer.payloads:
+            node=self.tree.at('source:'+name)
+            if name in SMALL_NAMES:
+                value=self.tree.value(node,max_bytes=2*1024**2)
+                if name=='catalog.json':
+                    for platform in self.platforms:
+                        count=self.spool.count('platform:'+platform)
+                        display=self.spool.connection.execute('SELECT COUNT(*) FROM display_listing WHERE platform=?',(platform,)).fetchone()[0]
+                        value.setdefault('devices',{}).setdefault(platform,{}).update(count=count,display_count=display)
+                writer.write_small_payload(name,value)
+            else:writer.write_tree_payload(name,self.tree,node)
+            # The payload descriptor and normalized owners commit together. Once
+            # checkpointed, replay cleanup without rereading a partial tree.
+            if name in ('wiki_content.json','wiki_changelog.json','wiki_version_images.json'):
+                owners=self.tree.child(node,'pages') if name=='wiki_version_images.json' else node
+                for key,_ in self.tree.children(owners):
+                    token=json.dumps([name,' '.join(key.replace('_',' ').split())],ensure_ascii=False,separators=(',',':'))
+                    if self.spool.contains('wiki-normalized-owner',token):
+                        if name=='wiki_version_images.json':self.spool.replace('wiki-normalized-owner',token,key)
+                    else:self.spool.put('wiki-normalized-owner',token,key)
+            writer.checkpoint()
+        self._release_shared_tree(name);self._done(stage)
+
+    def _release_shared_tree(self,name):
+        self.spool.release_namespaces(('payload:'+name,),json_namespaces=('source:'+name,),
+                                      receipt_key='payload:'+name+':source-released')
 
     def write_derived(self):
+        if self.spool.contains('compilation-complete','derived'):
+            self._release_derived_records()
+            return
         self._begin('derived');self._require('contracts')
         for name in self.source_names:self._require('payload:'+name)
         writer=self._writer()
+        # A killed worker may have committed all namespace output/checkpoint
+        # but not yet the stage marker. Never write a second copy on recovery.
+        if 'render-contract.json' in writer.payloads and 'ancillary-catalog.json' in writer.payloads:
+            self._done('derived');self._release_derived_records()
+            return
         if any(name in self.source_names for name in ('wiki_content.json','wiki_changelog.json','wiki_version_images.json')):
             writer.write_payload_records('wiki-lookup.json',self.spool.iter_items('wiki-normalized-owner'),metadata={})
         if self.spool.contains('shared-effective','launchers-effective.json'):
@@ -248,10 +396,48 @@ class V2Compilation:
             ('controls','ancillary-observations','array')],metadata={'schema_version':1,'kind':'ancillary-download-controls',
                                                              'source_registry':self.declared.get('ancillary_sources') or {}})
         writer.checkpoint();self._done('derived')
+        self._release_derived_records()
+
+    def _release_derived_records(self):
+        self.spool.release_namespaces(
+            ('contract-controls','contract-routes','latest-projections','search-projections',
+             'wiki-normalized-owner','ancillary-observations','shared-effective',
+             'compatibility-input','editorial-input'),
+            namespace_prefixes=('payload:',),
+            json_namespace_prefixes=('derived:',),
+            receipt_key='derived:records-released')
+        self.spool.release_global_indices(('contract_route_controls',),
+                                           receipt_key='derived:route-control-index-released')
 
     def finish(self):
+        if self.spool.contains('compilation-complete','finished'):
+            result=self.spool.get('compilation-complete','finished')
+            from .store import CatalogStore
+            store=CatalogStore(self.destination)
+            if store.revision!=result.get('revision'):
+                raise ValueError('Finished snapshot revision differs from its durable receipt')
+            SnapshotWriter.verify_committed(self.destination,self.spool,store.manifest)
+            return result
         self._begin('finished');self._require('derived')
-        writer=self._writer();manifest=writer.commit()
+        for platform in self.platforms:self._require('write:'+platform)
+        manifest_path=self.destination/'manifest.json'
+        if manifest_path.is_file() and not manifest_path.is_symlink():
+            # Recover a process death in the narrow window after manifest-last
+            # commit but before the durable compiler-complete receipt.
+            from .store import CatalogStore
+            store=CatalogStore(self.destination)
+            manifest=store.manifest
+            checkpoint=self.spool.connection.execute(
+                'SELECT body FROM shard_writer_checkpoint WHERE id=1').fetchone()
+            if checkpoint is None:
+                raise ValueError('Committed snapshot has no writer checkpoint')
+            state=json.loads(checkpoint[0])
+            if (manifest.get('platforms')!=state.get('platforms')
+                    or manifest.get('payloads')!=state.get('payloads')):
+                raise ValueError('Committed manifest differs from its writer checkpoint')
+            SnapshotWriter.verify_committed(self.destination,self.spool,manifest)
+        else:
+            writer=self._writer();manifest=writer.commit()
         result={'success':True,'revision':manifest['revision'],
                 'platforms':{p:self.spool.get('compilation-complete','compile:'+p) for p in self.platforms},
                 'phase':'v2-compiled-not-published','scope':'opt-in migration compiler; production acceptance required'}

@@ -66,6 +66,13 @@ def prepare_listings(platform, spool):
         return (a>b)-(a<b)
     db.create_collation('PYTHON_KEY',compare)
     db.executescript('''
+        CREATE TABLE IF NOT EXISTS display_summary (
+            platform TEXT PRIMARY KEY, body TEXT NOT NULL) WITHOUT ROWID;
+    ''')
+    cached=db.execute('SELECT body FROM display_summary WHERE platform=?',(platform,)).fetchone()
+    if cached is not None:
+        return json.loads(cached[0])
+    db.executescript('''
         CREATE TABLE IF NOT EXISTS display_candidates (
             platform TEXT, owner TEXT, raw TEXT, group_id TEXT, representative TEXT,
             major TEXT, raw_sort TEXT, display_sort TEXT, PRIMARY KEY(platform,owner)) WITHOUT ROWID;
@@ -127,8 +134,11 @@ def prepare_listings(platform, spool):
     majors.sort(key=lambda m:key(m['id']),reverse=True)
     majors.sort(key=lambda m:m['id'].startswith(('快照','远古','特殊','其他')))
     db.execute('DROP TABLE selected_listing')
-    return {'device':platform,'majors':majors,
-            'display_count':db.execute('SELECT COUNT(*) FROM display_listing WHERE platform=?',(platform,)).fetchone()[0]}
+    summary={'device':platform,'majors':majors,
+             'display_count':db.execute('SELECT COUNT(*) FROM display_listing WHERE platform=?',(platform,)).fetchone()[0]}
+    db.execute('INSERT INTO display_summary VALUES (?,?)',
+               (platform,json.dumps(summary,ensure_ascii=False,separators=(',',':'))))
+    return summary
 
 
 def write_listings(platform, spool, writer):

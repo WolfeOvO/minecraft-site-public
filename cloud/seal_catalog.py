@@ -35,8 +35,13 @@ def seal(root,catalog,*,commit,run_id,base):
     for name in REQUIRED_AUDITS:
         if json.loads((build/name).read_text()).get('sites_sha256')!=digest(maps):
             raise ValueError('Audits do not cover the final candidate: '+name)
-    for name in store.manifest['platforms']:store.platform(name,detached=False)
-    for name in store.manifest.get('payloads',{}):store.payload(name)
+    if store.manifest.get('schema_version')==2:
+        # The sharded reader proves every declared part and the manifest chain
+        # without materializing a platform or payload document.
+        store.verify_all()
+    else:
+        for name in store.manifest['platforms']:store.platform(name,detached=False)
+        for name in store.manifest.get('payloads',{}):store.payload(name)
     clear_read_cache()
     if not (build/'source-state.tar.gz').is_file():raise ValueError('Sealed source transaction missing')
     # Validate the complete new transaction in a private staging directory first.

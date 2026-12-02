@@ -1,8 +1,12 @@
 """V2 snapshot queries: bounded index/part reads, with no platform reassembly."""
 from copy import deepcopy
+from collections import OrderedDict
 from pathlib import Path
 import hashlib
 import json
+
+PAYLOAD_CACHE_LIMIT = 64 * 1024**2
+INDEX_CACHE_LIMIT = 8 * 1024**2
 
 from .compile import digest, revision_for
 from .grouping import POLICIES, group_for
@@ -36,6 +40,8 @@ class ShardedReader:
         self._cached_part=None
         self._cached_indexes={}
         self._cached_index_bytes=0
+        self._payload_cache=OrderedDict()
+        self._payload_cache_bytes=0
         self._identities=BoundIdentities()
         path = self.root/'manifest.json'
         body = manifest_bytes if manifest_bytes is not None else path.read_bytes()
@@ -44,9 +50,32 @@ class ShardedReader:
         self.marker = {'file':'manifest.json','bytes':len(body),'sha256':hashlib.sha256(body).hexdigest()}
         self._identities.read(self.root,self.marker,max_bytes=INDEX_LIMIT,stats=self.stats)
 
-    def _read(self, descriptor, *, part=False):
+    def _read(self, descriptor, *, part=False, payload=False):
         self._identities.read(self.root,self.marker,max_bytes=INDEX_LIMIT,stats=self.stats,allow_cached=True)
         key=(descriptor['file'],descriptor['bytes'],descriptor['sha256'])
+        if part and payload:
+            # Shared payload parts are queried by many independent keys per
+            # page. Keep a byte-budgeted LRU so one version page does not
+            # re-parse the same 16 MiB part for every download fact.
+            cached=self._payload_cache.get(key)
+            if cached is not None:
+                self._payload_cache.move_to_end(key)
+                self.stats['cache_hits']+=1
+                return cached[1]
+            body=self._identities.read(self.root,descriptor,max_bytes=PART_LIMIT,stats=self.stats,
+                                       allow_cached=False)
+            assert body is not None
+            self.stats['json_parses']+=1
+            self.stats['detail_parts_opened']+=1
+            value=strict_json(body)
+            records=value.get('records') if isinstance(value,dict) else None
+            mapping={row[0]:row[1] for row in records} if isinstance(records,list) else {}
+            self._payload_cache[key]=(len(body),value,mapping)
+            self._payload_cache_bytes+=len(body)
+            while self._payload_cache_bytes>PAYLOAD_CACHE_LIMIT and len(self._payload_cache)>1:
+                _,evicted=self._payload_cache.popitem(last=False)
+                self._payload_cache_bytes-=evicted[0]
+            return value
         cached=(part and self._cached_part is not None and self._cached_part[0]==key) or (not part and key in self._cached_indexes)
         body=self._identities.read(self.root,descriptor,max_bytes=PART_LIMIT if part else INDEX_LIMIT,
                                    stats=self.stats,allow_cached=cached)
@@ -71,7 +100,7 @@ class ShardedReader:
             self._cached_part=(key,value)
             self.stats['cached_part_bytes']=len(body)
         elif len(body)<=INDEX_LIMIT:
-            if self._cached_index_bytes+len(body)>INDEX_LIMIT:
+            if self._cached_index_bytes+len(body)>INDEX_CACHE_LIMIT:
                 self._cached_indexes.clear();self._cached_index_bytes=0
             self._cached_indexes[key]=value
             self._cached_index_bytes+=len(body)
@@ -189,7 +218,7 @@ class ShardedReader:
         try:
             if self.stats['resident_parts']>2 or self.stats['resident_bytes']>2*PART_LIMIT:
                 raise ValueError('Payload part working-set byte budget exceeded')
-            part=self._read(descriptor,part=True)
+            part=self._read(descriptor,part=True,payload=True)
             if (part.get('kind')!='payload-part' or part.get('namespace')!=namespace
                     or part.get('part')!=descriptor['part']
                     or not isinstance(part.get('records'),list)
@@ -221,6 +250,9 @@ class ShardedReader:
         if descriptor is None:
             raise ValueError('Payload lookup points to an undeclared part')
         for part in self._payload_part(namespace,descriptor):
+            keyed=self._payload_cache.get((descriptor['file'],descriptor['bytes'],descriptor['sha256']))
+            if keyed is not None and key in keyed[2]:
+                return deepcopy(keyed[2][key])
             for row in part['records']:
                 if not isinstance(row,list) or len(row)!=2:
                     raise ValueError('Invalid payload record')
