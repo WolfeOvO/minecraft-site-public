@@ -58,6 +58,28 @@ def require_catalog(build,revision):
     from minecraft.catalog.compile import digest
     build=Path(build);path=build/'catalog-manifest.json'
     manifest=json.loads(path.read_text());body=dict(manifest);sealed=body.pop('revision',None)
+    if manifest.get('schema_version')==2:
+        if (manifest.get('kind')!='canonical-catalog-snapshot' or sealed!=revision
+                or digest(body)!=sealed or not isinstance(manifest.get('platforms'),dict)
+                or not manifest['platforms'] or not isinstance(manifest.get('payloads'),dict)):
+            raise ValueError('Catalog manifest revision mismatch')
+        import tarfile,tempfile
+        from minecraft.catalog.store import CatalogStore
+        with tempfile.TemporaryDirectory(prefix='catalog-check-') as folder:
+            destination=Path(folder)
+            with tarfile.open(build/'catalog-state.tar.gz',mode='r|gz') as archive:
+                for member in archive:
+                    target=(destination/member.name).resolve()
+                    if not target.is_relative_to(destination.resolve()) or not member.isfile():
+                        raise ValueError('Unexpected archive member: '+member.name)
+            with tarfile.open(build/'catalog-state.tar.gz') as archive:
+                archive.extractall(destination,filter='data')
+            if hashlib.sha256((destination/'manifest.json').read_bytes()).hexdigest()!=sha(path):
+                raise ValueError('Catalog manifest archive differs')
+            store=CatalogStore(destination)
+            if store.revision!=revision or store.verify_all().get('success') is not True:
+                raise ValueError('Catalog archive failed verification')
+        return manifest
     if (manifest.get('schema_version')!=1 or manifest.get('kind')!='canonical-catalog-snapshot'
             or sealed!=revision or digest(body)!=sealed):
         raise ValueError('Catalog manifest revision mismatch')
