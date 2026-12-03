@@ -85,7 +85,7 @@ class TabLogoTests(unittest.TestCase):
         html = _render([_entry(['星月', '夸克网盘'], 'https://a.test/4'),
                         _entry(['NullAtom', '夸克网盘'], 'https://a.test/6', source='null')])
         self.assertNotIn('tab-logo', html)
-        self.assertIn('&#22840;&#20811;&#32593;&#30424;', html)
+        self.assertIn('&#26143;&#26376;', html)
 
 
 if __name__ == '__main__':
