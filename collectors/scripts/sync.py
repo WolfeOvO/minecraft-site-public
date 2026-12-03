@@ -1323,62 +1323,55 @@ def sync_stardew():
 # ---------------------------------------------------------------- 小布 xbu
 XBU_CACHE = "xiaobu/data.json"
 XBU_SITE = "https://mcdl.xbu.hk"
-# 浏览器跨域请求只发 origin，防盗链白名单一旦放行本站，CDN 收到的 Referer 就是这个
-XBU_REF = "https://gamelib.wolfeovo.top/"
+# 上游 /api/data 自 2026-10 起只发 label、不发 url，且下载要先过其站内 Turnstile，
+# 服务端按「版本+架构+包体」签发一次性令牌，没有可推导的直链。真正解析出来的
+# CDN 直链由人工过验证换得，落在下面的侧车文件里；没有条目的版本继续只给源站入口。
+XBU_DIRECT_FILE = BASE.parent / "data" / "xiaobu_direct.json"
 
 
-def xiaobu_direct_ok(url):
-    """带本站 Referer 试取 64 字节：直链防盗链放行本站 → True。
+def load_xiaobu_direct():
+    """读直链侧车：{"versions": {raw: {v7a|v8a: {label: url}}}}。
 
-    123 云盘直链的「防盗链」是 Referer 白名单，不是 auth_key 签名：
-    小布只放行 https://mcdl.xbu.hk/，其它来源 403 {"code":1032}。
-    站长把小站加进白名单（或关掉防盗链）后，这里会自动转成直链模式，
-    不需要改代码——每轮同步探一次即可。
+    结构不合法、文件缺失、URL 不是 http(s) 一律丢弃并退回源站入口——
+    宁可少一条直链，也不把坏 URL 写进页面。
     """
-    import subprocess
     try:
-        r = subprocess.run(["curl", "-sS", "-m", "20", "-A", UA,
-                            "-H", f"Referer: {XBU_REF}", "-r", "0-63",
-                            "-o", "/dev/null", "-w", "%{http_code}", str(url)],
-                           capture_output=True, text=True, timeout=30)
-        return r.stdout.strip() in ("200", "206")
-    except Exception as e:  # noqa: BLE001
-        log(f"xiaobu: probe fail {str(e)[:80]}")
-        return False
+        payload = json.loads(XBU_DIRECT_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for raw, arches in (payload.get("versions") or {}).items():
+        if not isinstance(arches, dict):
+            continue
+        per_arch = {}
+        for arch, labels in arches.items():
+            if not isinstance(labels, dict):
+                continue
+            clean = {}
+            for label, url in labels.items():
+                if isinstance(url, str) and url.startswith(("https://", "http://")):
+                    clean[str(label)] = url
+            if clean:
+                per_arch[str(arch)] = clean
+        if per_arch:
+            out[str(raw)] = per_arch
+    return out
 
 
 def sync_xiaobu():
     """小布のMC版本库 /api/data: stable+beta Bedrock versions.
 
-    2026-10-26 起上游 123 云盘直链开了 Referer 防盗链：只有 Referer 为
-    https://mcdl.xbu.hk/ 才回 206，其它来源（含本站页面/裸请求）一律
-    403 {"code":1032,"message":"非法访问"}；下载还要先在其站过 Cloudflare
-    Turnstile。浏览器无法伪造跨域 Referer，所以白名单没放行本站之前，
-    这里只写「源站页面」入口（kind=site），由源站自己发链接；
-    一旦白名单放行（xiaobu_direct_ok 探测通过）就恢复存 CDN 直链。
+    上游只发版本清单与包体 label（v7aFiles/v8aFiles/winFiles 里没有 url），
+    下载要过其站内 Turnstile，令牌绑定「版本+架构+包体」且一次性。所以：
+    - 侧车 `data/xiaobu_direct.json` 里有的 (版本, 架构, 包体) → kind=direct 真直链；
+    - 其余 → kind=site 源站入口，访客到源站自己过验证。
+    侧车是逐版本补的，缺条目只影响那一条，不会让整个来源掉档。
     """
     log("xiaobu: api/data")
     j = http_json(f"{XBU_SITE}/api/data", cache_key=XBU_CACHE, max_age=1800)
     buckets = j.get("versions") or {}
-
-    probe = ""
-    for bucket in ("stable", "beta"):
-        for it in buckets.get(bucket) or []:
-            for key, single in (("v8aFiles", "v8a"), ("v7aFiles", "v7a"), ("winFiles", "win")):
-                for f in it.get(key) or []:
-                    if (f or {}).get("url"):
-                        probe = f["url"]
-                        break
-                if not probe and it.get(single):
-                    probe = it[single]
-                if probe:
-                    break
-            if probe:
-                break
-        if probe:
-            break
-    direct = bool(probe) and xiaobu_direct_ok(probe)
-    log(f"xiaobu: direct={'yes' if direct else 'no (Referer 防盗链未放行本站)'}")
+    direct_map = load_xiaobu_direct()
+    log(f"xiaobu: 直链侧车覆盖 {len(direct_map)} 个版本")
 
     stores = {"android": {}, "ios": {}, "windows": {}}
     count = 0
@@ -1402,30 +1395,30 @@ def sync_xiaobu():
             wiki = it.get("wiki") or ""
             avail = it.get("avail") or {}
 
-            def emit(device, arch, labels, direct_pairs, ver=ver, ch=ch, released=released,
-                     raw=raw, wiki=wiki, page=page):
+            def emit(device, arch, labels, direct_pairs=None, ver=ver, ch=ch,
+                     released=released, raw=raw, wiki=wiki, page=page):
                 """一个 (设备, 架构) 组合 → 每个包体变体一条入口。
 
-                小布的下载入口是「版本级」的人机验证通道（gate 令牌由服务端按 meta 签发），
-                没有按包体区分的独立 URL；所以变体只能体现在 provider 的通道名与架构维度上，
-                真实链接统一指向该版本在小布的源站页，由访客在源站选包。
+                侧车里有直链的包体写 kind=direct（点开即下、不过验证），
+                没有的写 kind=site 指向源站页，由访客在源站选包。
+                两种入口可以同页共存：侧车是逐版本补的，缺一条不影响其它条。
                 """
                 nonlocal count
                 v = merge_version(stores[device], device, ver, ch, released, "xiaobu",
                                   meta={"raw": raw, "wiki": wiki})
-                if direct and direct_pairs:
-                    for label, url in direct_pairs:
+                direct_pairs = direct_pairs or {}
+                for label in labels:
+                    url = direct_pairs.get(label)
+                    if url:
                         prov = "小布 · 123云盘直链" + (f" · {label}" if label else "")
                         add_offer(v, offer("xiaobu", prov, url, kind="direct", arch=arch,
                                            scope="file", note="小布 CDN 直链"))
-                        count += 1
-                    return
-                for label in labels:
-                    # provider 用 `来源 · 通道` 两段：split_provider 会拆成
-                    # (网盘=小布, 变体=通道)，架构层再叠加 arch。
-                    prov = "小布 · " + (label or "源站下载")
-                    add_offer(v, offer("xiaobu", prov, page, kind="site", arch=arch,
-                                       scope="file", note="去小布源站下载"))
+                    else:
+                        # provider 用 `来源 · 通道` 两段：split_provider 会拆成
+                        # (网盘=小布, 变体=通道)，架构层再叠加 arch。
+                        prov = "小布 · " + (label or "源站下载")
+                        add_offer(v, offer("xiaobu", prov, page, kind="site", arch=arch,
+                                           scope="file", note="去小布源站下载"))
                     count += 1
 
             # —— Android：ARMv7 / ARMv8 各自按包体变体出条目 ——
@@ -1436,20 +1429,18 @@ def sync_xiaobu():
                     continue
                 labels = [str((f or {}).get("label") or "").strip() for f in files]
                 labels = [x for x in labels if x] or [""]
-                pairs = [((f.get("label") or "").strip(), f["url"]) for f in files if f.get("url")]
-                emit("android", arch, labels, pairs)
+                emit("android", arch, labels, direct_map.get(raw, {}).get(flag))
 
             # —— iOS：小布只在 avail.ios 为真的版本提供 ipa 入口 ——
             if avail.get("ios"):
-                emit("ios", "", ["源站下载"], [])
+                emit("ios", "", ["源站下载"])
 
             # —— Windows：小布按 winFiles 的包体变体区分（如 Microsoft MinecraftUWP …） ——
             wfiles = [f for f in (it.get("winFiles") or []) if isinstance(f, dict)]
             if avail.get("win") or wfiles or it.get("win"):
                 labels = [str((f or {}).get("label") or "").strip() for f in wfiles]
                 labels = [x for x in labels if x] or [""]
-                pairs = [((f.get("label") or "").strip(), f["url"]) for f in wfiles if f.get("url")]
-                emit("windows", "", labels, pairs)
+                emit("windows", "", labels)
 
     log(f"xiaobu: {sum(len(v) for v in stores.values())} versions, {count} offers")
     return "xiaobu", stores
