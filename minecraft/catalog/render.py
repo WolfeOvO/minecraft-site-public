@@ -40,12 +40,23 @@ def _payload_stamp(catalog):
     raise FileNotFoundError(str(base/'download_file_metadata'))
 
 
-@lru_cache(maxsize=16)
+@lru_cache(maxsize=8)
+def _catalog_store(catalog):
+    from .store import CatalogStore
+    return CatalogStore(catalog)
+
+
+@lru_cache(maxsize=4096)
+def _facts_document(catalog,revision,reference):
+    """One deepcopy per distinct directory reference, not per rendered entry."""
+    return _catalog_store(catalog).file_facts(json.loads(reference))
+
+
+@lru_cache(maxsize=4096)
 def _saved_directory_table(catalog,manifest_stamp,payload_stamp,reference):
     # Cache the immutable rendered string, not a mutable/deepcopied directory
     # tree per offer. File identity is checked again before every cache hit.
-    from .store import CatalogStore
-    saved=CatalogStore(catalog).file_facts(json.loads(reference))
+    saved=_facts_document(catalog,_catalog_store(catalog).revision,reference)
     return _directory_table(saved.get('descendant_files') or saved.get('files') or [])
 
 
