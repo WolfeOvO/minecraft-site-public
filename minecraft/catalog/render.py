@@ -112,11 +112,25 @@ def _directory_caption(entry):
     return '全版本目录'
 
 
-def _button(entry):
+def _variant_token(entry):
+    """Short distinguisher for files that share one caption (clone/compressed/arch)."""
+    import re
+    for facts in entry.get('file_facts') or []:
+        name=str((facts.get('item') or {}).get('name') or '')
+        if not name:continue
+        stem=name.rsplit('.',1)[0]
+        stem=re.sub(r'^minecraft[- ]*','',stem,flags=re.I)
+        stem=re.sub(r'^\d+(?:\.\d+)+[-_ ]*','',stem)
+        stem=re.sub(r'^(?:PEB|PE)[-_ ]*\d+(?:\.\d+)*[-_ ]*','',stem,flags=re.I)
+        return stem.strip('-_ ')
+    return ''
+
+
+def _button(entry,caption=None):
     """All identities and targets are supplied by the data compiler."""
     if entry.get('catalog_visible') is False:
         return '_此来源入口尚未确认；原始记录保留在目录中。_'
-    caption=_directory_caption(entry)
+    caption=caption or _directory_caption(entry)
     attrs={'class':'md-button mc-button mc-has-dlc',
            'data-presentation-id':entry['presentation_id'],
            'data-offer-ids':' '.join(entry['offer_ids']),
@@ -200,14 +214,20 @@ def render_downloads(version):
         # The same file is offered by several sources; print its 文件信息 once per
         # version page instead of repeating it under every button.
         parts=[]
-        for row in node.get(None,[]):
+        leaf=list(node.get(None,[]))
+        base=[_directory_caption(row) for row in leaf]
+        counts={c:base.count(c) for c in set(base)}
+        for row,caption in zip(leaf,base):
+            token=_variant_token(row) if counts.get(caption,0)>1 else ''
+            if token and token not in caption:
+                caption=caption+' · '+token
             facts=_facts(row)
             signature=json.dumps([[(i.get('name'),i.get('size'))
                                     for i in [(f.get('item') or {})]] for f in (row.get('file_facts') or [])],
                                   ensure_ascii=False)
             if facts and signature in seen_facts:facts=''
             seen_facts.add(signature)
-            parts.append(_button(row)+facts)
+            parts.append(_button(row,caption)+facts)
         own='\n\n'.join(parts)
         children=[(label,render(child,path+(label,),depth+1)) for label,child in node.items() if label is not None]
         if not children:return own
