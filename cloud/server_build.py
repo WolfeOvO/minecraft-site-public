@@ -63,7 +63,7 @@ def build(args):
         raise RuntimeError('Insufficient /data headroom for two clean builds and rollback')
     sources = run / 'sources'
     env = dict(os.environ, MC_SERVER_SOURCES=str(sources), MINECRAFT_DATA=str(sources / 'data'),
-               GITHUB_REPOSITORY='WolfeOvO/minecraft-site-public', ORE_WORKERS='1', RAYON_NUM_THREADS='1',
+               GITHUB_REPOSITORY='WolfeOvO/minecraft-site-public', ORE_WORKERS=os.environ.get('ORE_WORKERS','1'), RAYON_NUM_THREADS='1',
                PYTHONUNBUFFERED='1', TMPDIR=str(SERVER_ROOT / 'tmp'))
     with (SERVER_ROOT / 'build.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

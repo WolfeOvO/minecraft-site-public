@@ -5,7 +5,10 @@ from multiprocessing import get_context
 import os
 
 def worker_count():
- return max(1,min(2,int(os.environ.get('ORE_WORKERS','2'))))
+ # The host has 8 vCPU: allow up to cores-1 workers instead of a hard cap of 2.
+ # Each worker forks the immutable manifest, so memory stays bounded per worker.
+ cores=max(1,(os.cpu_count() or 2)-1)
+ return max(1,min(cores,int(os.environ.get('ORE_WORKERS','2'))))
 
 def iter_jobs(fn,items,initializer,initargs):
  count=worker_count()
