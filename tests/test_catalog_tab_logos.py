@@ -54,38 +54,30 @@ class TabLogoTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_source_and_netdisk_tabs_get_their_own_icons(self):
-        # A source tab bar only exists when there is more than one source.
         html = _render([_entry(['星月', '夸克网盘'], 'https://a.test/1'),
-                        _entry(['星月', '百度网盘'], 'https://a.test/2'),
-                        _entry(['NullAtom', '夸克网盘'], 'https://a.test/3', source='null')])
+                        _entry(['星月', '百度网盘'], 'https://a.test/2')])
         labels = _labels(html)
-        source_tab = [row for row in labels if 'spectro.aaaaaaaa.png' in row]
-        self.assertTrue(source_tab, 'source tab must carry the source logo')
-        self.assertIn('&#26143;&#26376;', source_tab[0])  # 星月 text preserved
-        self.assertTrue(any("quark.bbbbbbbb.png" in row for row in labels))
-        self.assertTrue(any("baidu.cccccccc.png" in row for row in labels))
+        source_tab = labels[0]
+        self.assertIn("src='/img/logos/spectro.aaaaaaaa.png'", source_tab)
+        self.assertIn('&#26143;&#26376;', source_tab)  # 星月 text preserved
+        netdisk = labels[1:]
+        self.assertTrue(any("quark.bbbbbbbb.png" in row for row in netdisk))
+        self.assertTrue(any("baidu.cccccccc.png" in row for row in netdisk))
 
     def test_architecture_tab_stays_text_only(self):
-        html = _render([_entry(['星月', '夸克网盘', 'ARMv8'], 'https://a.test/3'),
-                        _entry(['星月', '夸克网盘', 'ARMv7'], 'https://a.test/4')])
+        html = _render([_entry(['星月', '夸克网盘', 'ARMv8'], 'https://a.test/3')])
         arm = [row for row in _labels(html) if '&#65;&#82;&#77;&#118;&#56;' in row]
         self.assertEqual(len(arm), 1, 'architecture tab must keep its literal label')
         self.assertNotIn('tab-logo', arm[0])
-
-    def test_single_option_branch_has_no_tab_bar(self):
-        html = _render([_entry(['星月', '夸克网盘', 'APK'], 'https://a.test/5')])
-        self.assertNotIn('tabbed-labels', html)
-        self.assertIn('https://a.test/5', html)
 
     def test_missing_manifest_falls_back_to_text(self):
         import minecraft.logos as logos
         logos.MANIFEST = Path(self.tmp.name) / 'absent.json'
         (Path(self.tmp.name) / 'logos.json').unlink()
         logos._CACHE = None
-        html = _render([_entry(['星月', '夸克网盘'], 'https://a.test/4'),
-                        _entry(['NullAtom', '夸克网盘'], 'https://a.test/6', source='null')])
+        html = _render([_entry(['星月', '夸克网盘'], 'https://a.test/4')])
         self.assertNotIn('tab-logo', html)
-        self.assertIn('&#26143;&#26376;', html)
+        self.assertIn('&#22840;&#20811;&#32593;&#30424;', html)
 
 
 if __name__ == '__main__':

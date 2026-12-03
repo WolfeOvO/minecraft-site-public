@@ -179,3 +179,5 @@ body[data-renderer="standalone-ore"] .ore-appbar :is(.ore-outline-trigger,.ore-t
 body[data-renderer="standalone-ore"] .ore-appbar :is(.ore-outline-trigger,.ore-top):is(:hover,:focus-visible,:active){background:#d0d1d4!important;color:#000}
 body[data-renderer="standalone-ore"] .ore-appbar :is(.ore-outline-trigger,.ore-top):active{color:#000;padding:10px}
 @media(min-width:1200px){body[data-renderer="standalone-ore"] .ore-appbar>button.ore-outline-trigger{display:none}}
+/* 单选项页签没有选择意义：只隐藏页签条，保留输入与内容，锚点 __tabbed_* 不变 */
+.tabbed-set:has(> .tabbed-labels > label:only-child) > .tabbed-labels{display:none}
