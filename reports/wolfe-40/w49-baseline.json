@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "issue": "WOLFE-40",
+  "scope": "WOLFE-49 planning baseline, not a sharded candidate",
+  "repository": "WolfeOvO/minecraft-site-public",
+  "source_branch": "issue/wolfe-49-upstream-sync",
+  "source_handoff_commit": "dbabe941cf48ef52e106f97eb3bdf90f012d3cff",
+  "producer_commit": "8d2f2522caed7a9c9ec580e553c9d25bb710c4ad",
+  "producer_run": "20261129170549",
+  "release_tag": "upstream-verified-20261129-wolfe49",
+  "catalog_revision": "e77b4aee62ecb7b86c25aeed9af2a63959c2421e7d15d42b5cecf478998cb822",
+  "catalog_manifest_sha256": "1ccd643cde5aa38fa7033de5d16c5cd9b967487f950ba1e6df6565e2994cdf4a",
+  "publication_manifest_sha256": "4f023f6a909335a7090e0376632c12511aafc997b9dbd8f7cd2b0dde6f7241f9",
+  "diagnostic_source_sha256": "d114adec65174e722c91b9a41cccc07b6a23096a0721ffbcfef7227217635678",
+  "captured_at": "2026-11-29T17:10:53.220602+00:00",
+  "target": {
+    "host": "ser263687748747",
+    "fqdn": "ser263687748747.local",
+    "build_unit": "minecraft-build@20261129170549.service",
+    "unit_load_state": "loaded",
+    "unit_active_state": "inactive",
+    "unit_user": "hermes",
+    "unit_delegate": "yes",
+    "service_template_probe": "systemctl list-unit-files minecraft-build@.service plus systemctl show minecraft-build@20261129170549.service; an earlier template-name show error was not evidence of a missing unit",
+    "aliases_exist": true,
+    "publication_pointer_exactly_read_back": true,
+    "source_tracked_clean": true,
+    "build_lock_observation": "available for shared read at preflight"
+  },
+  "measurements": {
+    "files": 115,
+    "source_state": 51,
+    "canonical_platforms": 7,
+    "canonical_payloads": 57,
+    "repetitions": 1,
+    "raw_read_count": null,
+    "discovery_complete": false,
+    "platform_versions": {
+      "java": 1133,
+      "android": 1388,
+      "ios": 267,
+      "windows": 1202,
+      "edu_uwp": 67,
+      "edu_win32": 87,
+      "stardew": 98
+    },
+    "old_105_file_matrix": "historical; not current benchmark",
+    "known_new_large_namespace": {
+      "name": "repair-report.json",
+      "bytes": 39975382,
+      "policy": "stream evidence by record/owner, never embed in renderer summary"
+    }
+  },
+  "source_state": {
+    "bytes": 249233999,
+    "sha256": "18bb2c19e28e5137fbf8a00b8c14f4592a75580b28747cd02bfbb51344fcf427"
+  },
+  "catalog_state": {
+    "bytes": 172573295,
+    "sha256": "74aca512bdd4c53646f39ddae6168e5c02b4c4ef899a2487e83af7f7e3e96101"
+  },
+  "measurement_limits": [
+    "Entire-child ru_maxrss includes process startup/high-water floor; small files may share a floor.",
+    "Single-file legacy JSON parse is not compile/Markdown/Ore/audit/assembly before-after baseline.",
+    "Runtime repeat reads not measured; static literal references omit dynamic filename consumers.",
+    "Repository JSON/JSONC/XML and cache/repairs still need complete classified inventory.",
+    "WOLFE-49 completion is not proof of WOLFE-40 implementation, new deterministic builds or new publication."
+  ],
+  "implementation_started": false,
+  "new_production_build": false,
+  "published": false
+}

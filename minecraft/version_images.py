@@ -44,10 +44,15 @@ def render_version_images(version,wiki_url,metadata=None):
     # identity for MCPELIFE's Android 0.17.0 package. Do not borrow its art.
     if (version.get('device'),version.get('v'),title)==('android','0.17.0','携带版1.0.0'):
         return ''
-    data=metadata if metadata is not None else load_metadata()
-    pages=data.get('_normalized_pages')
-    if pages is None:pages={norm(k):v for k,v in data.get('pages',{}).items()}
-    page=pages.get(title) or {}
+    from .catalog.wiki_queries import bounded_store
+    store=bounded_store() if metadata is None else None
+    if store is not None:
+        page=(store.payload_view('wiki_version_images.json').get('pages') or {}).get(title) or {}
+    else:
+        data=metadata if metadata is not None else load_metadata()
+        pages=data.get('_normalized_pages')
+        if pages is None:pages={norm(k):v for k,v in data.get('pages',{}).items()}
+        page=pages.get(title) or {}
     if page.get('status') not in ('found','partial'):return ''
     figures=[];seen=set()
     for asset in page.get('images',[]):

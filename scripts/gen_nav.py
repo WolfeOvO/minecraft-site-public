@@ -138,6 +138,13 @@ def _catalog_versions(dev):
     expected = None
     if catalog.is_dir() and (catalog / "manifest.json").is_file():
         manifest = json.loads((catalog / "manifest.json").read_text(encoding="utf-8"))
+        if manifest.get('schema_version') == 2:
+            # Sharded snapshots have no per-platform file; stream the declared
+            # version records through the bounded store instead.
+            from minecraft.catalog.store import CatalogStore
+            store = CatalogStore(catalog)
+            return [{"v": row.get("v"), "meta": row.get("meta") or {}}
+                    for row in store.iter_versions(dev)]
         entry = manifest.get("platforms", {}).get(dev)
         if not entry or entry.get("file") != f"{dev}.json":
             raise ValueError(f"Catalog platform is absent: {dev}")

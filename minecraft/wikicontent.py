@@ -112,6 +112,14 @@ def _keys(version: dict, url: str):
 
 
 def entry(version: dict, url: str = "") -> dict | None:
+    from .catalog.wiki_queries import bounded_store,lookup
+    store=bounded_store()
+    if store is not None:
+        for key in _keys(version,url):
+            if key:
+                hit=lookup(store,'wiki_changelog.json',key)
+                if hit:return hit
+        return None
     global _cache_norm
     data = _load()
     if _cache_norm is None:
@@ -124,6 +132,14 @@ def entry(version: dict, url: str = "") -> dict | None:
 
 
 def article(version: dict, url: str = "") -> dict | None:
+    from .catalog.wiki_queries import bounded_store,lookup
+    store=bounded_store()
+    if store is not None:
+        for key in _keys(version,url):
+            if key:
+                hit=lookup(store,'wiki_content.json',key)
+                if hit:return hit
+        return None
     global _content_norm
     data = _content()
     if _content_norm is None:

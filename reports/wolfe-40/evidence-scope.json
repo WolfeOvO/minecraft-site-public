@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "issue": "WOLFE-40",
+  "status": "design-awaiting-review; implementation-not-started",
+  "measurement_run": {
+    "captured_at": "2026-11-29T04:52:20.664534+00:00",
+    "host": "ser263687748747",
+    "catalog_revision": "93858b4d50b67d1300810e46e46313e626d1f5df5843197950f32d933e12185c",
+    "manifest_sha256": "6801d8a1450b935774c40e788165131ad3081e1597f9670abab089ab15d8f94e",
+    "source_commit": "156707c77840da9d6077f1e3a432007c84d34ada",
+    "publication_sha256": "49147cef2deb96ac857117205549b4839a1fb1e4ac6093eacd723ea79ae3d030",
+    "diagnostic_source_sha256": "cc2c68c1ebef14a2623153b72bb2603770f1af2369fc7b8ae77feecbf8669112",
+    "file_count": 105,
+    "namespace_counts": {
+      "source-state": 46,
+      "canonical-platform": 7,
+      "canonical-payload": 52
+    },
+    "measurement_repetitions": 1,
+    "discovery_complete": false,
+    "caveats": [
+      "RSS is whole-child ru_maxrss (KiB), not incremental JSON allocation; startup/high-water floor included.",
+      "One sample per file; no throughput, acceleration or completion-time claim.",
+      "No production compiler, reader, full build, publication or public acceptance was executed.",
+      "Top-level counts for mixed payloads are explicitly not proven logical-record counts.",
+      "Proposed caps and layouts are design choices, not measured sharded-output results."
+    ],
+    "pending_scopes": [
+      "repository version/editorial/compatibility and all static JSON/JSONC/XML inputs",
+      "source-state cache/repairs JSON with producer/query classification",
+      "dynamic filename consumers and actual repeated reads per build stage",
+      "complete compile/Markdown/Ore/audit/assembly baseline on the accepted input"
+    ]
+  },
+  "handoff_run": {
+    "public_commit": "f7ae308d6b25ca8141c8095f6f26c32d33bf1aea",
+    "source_comparison_complete": true,
+    "release_manifest_download_complete": true,
+    "large_archives_reverified": false,
+    "product_code_changed": false,
+    "production_rebuilt": false,
+    "published": false
+  }
+}

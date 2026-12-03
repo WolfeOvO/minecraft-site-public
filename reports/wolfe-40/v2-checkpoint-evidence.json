@@ -1,0 +1,793 @@
+{
+  "acceptance_complete": false,
+  "active_w40_units": [],
+  "baseline_revision": "e77b4aee62ecb7b86c25aeed9af2a63959c2421e7d15d42b5cecf478998cb822",
+  "benchmark_notes": [
+    "metrics are measured stage scopes, not whole-chain wall time",
+    "read counters are reader physical opens/bytes/parses, not OS read syscall counts",
+    "cgroup memory includes file cache; tree RSS is separate",
+    "source hashing and service startup/gaps are excluded from stage wall sum"
+  ],
+  "corrected_contract_probe": {
+    "candidate_revision": "f15ce4a18afbb9065965a419bea80d23e46182f398606787abf1945e84a3411e",
+    "fields": {
+      "controls": {
+        "different": 0,
+        "extra": 0,
+        "missing": 0,
+        "same": 125568,
+        "success": true
+      },
+      "routes": {
+        "different": 0,
+        "extra": 0,
+        "missing": 0,
+        "same": 4438,
+        "success": true
+      }
+    },
+    "scope": "corrected contracts compiled from existing immutable records; not a new snapshot",
+    "success": true
+  },
+  "corrected_contract_profile": {
+    "dependency_sha256": "1cb8f5382e1ad9d2335ddc2ffaf4bae7eb442ce89400a4eb13de4e089f6d09ef",
+    "identity": {
+      "candidate_manifest": "cc1fe765ea62c672c9e526c80cc547463184af0f9bd8558a0ef9877cda67da35",
+      "checkpoint": "e7e7cbe925a1b2284c4dfd9b539c61b21837d6157d5bfb6b1fd813b3fb7e20a5",
+      "corrected_module": "d59332ba30570b3a861087ada95dfcaf2e0ada9f0714fd172e11db449e16169e",
+      "publication": "4f023f6a909335a7090e0376632c12511aafc997b9dbd8f7cd2b0dde6f7241f9",
+      "runner": "63b90992869984cd7cfa7c426a7e87b435f228fa5bec0f655085dd89e08c2c71",
+      "source_manifest": "8666ea00e63e635dc624feceff85f3174eb68c6f78711aa703967a64bce83442"
+    },
+    "metrics": {
+      "cgroup_memory_peak_bytes": 912429056,
+      "cgroup_swap_peak_bytes": 0,
+      "parent_memory_peak_bytes": 1528401920,
+      "parent_swap_peak_bytes": 0,
+      "sampled_read_bytes_peak": 393838592,
+      "tree_peak_rss_kib": 79188,
+      "tree_peak_swap_kib": 0
+    },
+    "returncode": 0,
+    "schema": 1,
+    "success": true,
+    "wall_seconds": 98.048416
+  },
+  "integrity": {
+    "declared_unique_parts": 346,
+    "duplicates": 0,
+    "extra": [],
+    "missing": [],
+    "read_stats": {
+      "bytes_read": 924087005,
+      "cache_hits": 53,
+      "cached_part_bytes": 4382293,
+      "detail_parts_opened": 346,
+      "json_parses": 668,
+      "max_resident_bytes": 16777203,
+      "max_resident_parts": 1,
+      "physical_opens": 1443,
+      "resident_bytes": 0,
+      "resident_parts": 0,
+      "unrelated_parts_parsed": 0,
+      "validated_byte_cache_hits": 769
+    },
+    "success": true,
+    "verified_unique_parts": 346
+  },
+  "issue": "WOLFE-40",
+  "local_regression": {
+    "log_sha256": "9b8a10ed13240db3c2029230ceb6dda8eaaabb309e5742aee45055392215f7f8",
+    "skips": 2,
+    "source_manifest_sha256": "9fa14c92de4f463c2ddffff079e827f3ac7eae68a7d95a4958bcbfc9aab7b5f4",
+    "success": true,
+    "tests": 541,
+    "wall_seconds": 131.497
+  },
+  "manifest_sha256": "cc1fe765ea62c672c9e526c80cc547463184af0f9bd8558a0ef9877cda67da35",
+  "not_covered": [
+    "corrected full snapshot",
+    "platform envelopes and external evidence",
+    "all shared consumers and upstream refresh",
+    "new-chain Markdown/Ore/DOM/assembly",
+    "two independent full generations",
+    "full before/after read metrics",
+    "independent final code review",
+    "production publication and public browser acceptance"
+  ],
+  "payload_equal_count": 56,
+  "payload_failed": [
+    "render-contract.json"
+  ],
+  "payloads": {
+    "ancillary-catalog.json": {
+      "after": "92a5d670ad7d9d1c6ac01ea8d9f0789d9f777aefef0b7d805024a6d26e84e9f9",
+      "before": "92a5d670ad7d9d1c6ac01ea8d9f0789d9f777aefef0b7d805024a6d26e84e9f9",
+      "success": true
+    },
+    "atomlib.json": {
+      "after": "5ff3c7161a9f71c68f9fb9100d5f97cb1613b01d355c8e8dda8d8b4d1aa8ff6d",
+      "before": "5ff3c7161a9f71c68f9fb9100d5f97cb1613b01d355c8e8dda8d8b4d1aa8ff6d",
+      "success": true
+    },
+    "catalog-policy.json": {
+      "after": "5fc34f9b70920d5fa847cad77a3171a724e56186094dd6875cdee6f48b5a1129",
+      "before": "5fc34f9b70920d5fa847cad77a3171a724e56186094dd6875cdee6f48b5a1129",
+      "success": true
+    },
+    "catalog.json": {
+      "after": "369fff288c7f2c5b7189781a49c99f1827e362fc72596051ffb0b3628ed77d22",
+      "before": "369fff288c7f2c5b7189781a49c99f1827e362fc72596051ffb0b3628ed77d22",
+      "success": true
+    },
+    "catpan_stats.json": {
+      "after": "1c70444929a61a16f96fc22f569cbe799ade923c9c9af782c3ceb81245247e5a",
+      "before": "1c70444929a61a16f96fc22f569cbe799ade923c9c9af782c3ceb81245247e5a",
+      "success": true
+    },
+    "compatibility.json": {
+      "after": "d09889eec384e9997bb669d086c409a046b0b2d5a1e4916d8c05d881d75581fe",
+      "before": "d09889eec384e9997bb669d086c409a046b0b2d5a1e4916d8c05d881d75581fe",
+      "success": true
+    },
+    "download_file_metadata.coverage.json": {
+      "after": "ccd35a6e8596b783833406dfc9842865bad086607e97a50ad241b0e04b39adc4",
+      "before": "ccd35a6e8596b783833406dfc9842865bad086607e97a50ad241b0e04b39adc4",
+      "success": true
+    },
+    "download_file_metadata.json": {
+      "after": "3ca38d83fefdf317a8a30a64279dc584242f375f12fb87fba37ef32bdf475a15",
+      "before": "3ca38d83fefdf317a8a30a64279dc584242f375f12fb87fba37ef32bdf475a15",
+      "success": true
+    },
+    "download_file_metadata.progress.json": {
+      "after": "2aa264bdc5ae6fefc70c50855d6ab79a5c4f4a001f151a0bb6961839c93ee6f6",
+      "before": "2aa264bdc5ae6fefc70c50855d6ab79a5c4f4a001f151a0bb6961839c93ee6f6",
+      "success": true
+    },
+    "download_file_metadata.status.json": {
+      "after": "a55dff91feda79fbf98d5717bc1e9abc5102c85961c00e231654ed14737745bc",
+      "before": "a55dff91feda79fbf98d5717bc1e9abc5102c85961c00e231654ed14737745bc",
+      "success": true
+    },
+    "editorial-content.json": {
+      "after": "4c48f3a9b53a82e42c2eb17483812648e3738b48f6ac0b6269577c6dc94999f0",
+      "before": "4c48f3a9b53a82e42c2eb17483812648e3738b48f6ac0b6269577c6dc94999f0",
+      "success": true
+    },
+    "editorial-links.json": {
+      "after": "a14a4e151a0a811a617d8814c58610715b3eb107f6470802bfa84ad4eea9659b",
+      "before": "a14a4e151a0a811a617d8814c58610715b3eb107f6470802bfa84ad4eea9659b",
+      "success": true
+    },
+    "editorial-templates.json": {
+      "after": "2046bebd2471b3ec08c33a88540b34ced82411db676a1c2c91ebba97a8bd079e",
+      "before": "2046bebd2471b3ec08c33a88540b34ced82411db676a1c2c91ebba97a8bd079e",
+      "success": true
+    },
+    "game_history.json": {
+      "after": "ac31370d56d41ab06c7442b13de6a2f5614de16ec0dc97540f374b566ef59f61",
+      "before": "ac31370d56d41ab06c7442b13de6a2f5614de16ec0dc97540f374b566ef59f61",
+      "success": true
+    },
+    "java_archive_groups.json": {
+      "after": "1d18731877301c7ab1b8fa09092986342ecbc8285ee97fd146cff2f92dab157f",
+      "before": "1d18731877301c7ab1b8fa09092986342ecbc8285ee97fd146cff2f92dab157f",
+      "success": true
+    },
+    "latest-projections.json": {
+      "after": "529b3f1707f91d7db3de2f02484b337caaa8234e4cb26836f76c3db77386a411",
+      "before": "529b3f1707f91d7db3de2f02484b337caaa8234e4cb26836f76c3db77386a411",
+      "success": true
+    },
+    "latest_releases.json": {
+      "after": "8448a44a0e3a2cb5e6b09dd52be6b31c82f8a7a09b3a12be00d60540672cd22a",
+      "before": "8448a44a0e3a2cb5e6b09dd52be6b31c82f8a7a09b3a12be00d60540672cd22a",
+      "success": true
+    },
+    "launchers-effective.json": {
+      "after": "3d5eaf7b28b3703e1f9b973eeecf6a841517851deab0a1be2d77c288659a6406",
+      "before": "3d5eaf7b28b3703e1f9b973eeecf6a841517851deab0a1be2d77c288659a6406",
+      "success": true
+    },
+    "launchers.json": {
+      "after": "90ac884f49938a27a0d5770d0b6d7a247b009e0ba05665b84c0b73c4d38aeb60",
+      "before": "90ac884f49938a27a0d5770d0b6d7a247b009e0ba05665b84c0b73c4d38aeb60",
+      "success": true
+    },
+    "launchers_extra.json": {
+      "after": "f33339e17b83dd46550ed143e01ec3f0a0a407cb096c35d19c462cf9707c09cb",
+      "before": "f33339e17b83dd46550ed143e01ec3f0a0a407cb096c35d19c462cf9707c09cb",
+      "success": true
+    },
+    "launchers_policy.json": {
+      "after": "b867f2eb561a42b92b430cc76e152dc0bf20461eab2fb0370a4015762bf068be",
+      "before": "b867f2eb561a42b92b430cc76e152dc0bf20461eab2fb0370a4015762bf068be",
+      "success": true
+    },
+    "legacy_download_routes.json": {
+      "after": "a08333b5075d9eeaf5f1549ba1fe90b5febf6f5720f4af9873118d8eb096429e",
+      "before": "a08333b5075d9eeaf5f1549ba1fe90b5febf6f5720f4af9873118d8eb096429e",
+      "success": true
+    },
+    "logos.json": {
+      "after": "8483e02508cb3ec5538e003d9c2799becba08cc5777993a85a072c5d2dc6b079",
+      "before": "8483e02508cb3ec5538e003d9c2799becba08cc5777993a85a072c5d2dc6b079",
+      "success": true
+    },
+    "mcappx_landing.json": {
+      "after": "87ef6b7ef3d3c1c3b3ac3fec6d27e3550e3c7c398d6770a8414349ed68d92331",
+      "before": "87ef6b7ef3d3c1c3b3ac3fec6d27e3550e3c7c398d6770a8414349ed68d92331",
+      "success": true
+    },
+    "mcdl_file_identities.json": {
+      "after": "1c428f7d5da67d6a02361bfbb92e83cb9007f823209e3779006bf1774b362b43",
+      "before": "1c428f7d5da67d6a02361bfbb92e83cb9007f823209e3779006bf1774b362b43",
+      "success": true
+    },
+    "mcdwei-coverage.json": {
+      "after": "feeeb47b7b4c2a1af17001735ea158eb8f81976f1aecec51c467656b53b27068",
+      "before": "feeeb47b7b4c2a1af17001735ea158eb8f81976f1aecec51c467656b53b27068",
+      "success": true
+    },
+    "mcdwei.json": {
+      "after": "ca4fc375863b1ed7c234fd5dc78977a68ab2c9a61864106625eff230f15f47bd",
+      "before": "ca4fc375863b1ed7c234fd5dc78977a68ab2c9a61864106625eff230f15f47bd",
+      "success": true
+    },
+    "published-routes.json": {
+      "after": "b7eae8a27ad64f02216f62e7127d397da223fccc52130f0cacbc401574f7b1e2",
+      "before": "b7eae8a27ad64f02216f62e7127d397da223fccc52130f0cacbc401574f7b1e2",
+      "success": true
+    },
+    "release_identity_entries.json": {
+      "after": "cdc369fa0e76f99263a184500eeb167fff520f219c9e022fb0e9be5eda1c2e90",
+      "before": "cdc369fa0e76f99263a184500eeb167fff520f219c9e022fb0e9be5eda1c2e90",
+      "success": true
+    },
+    "release_relations.json": {
+      "after": "e8b6ca00f540b75155b5c9ff851ab790dcabef70473b3a120774d9c96a054be5",
+      "before": "e8b6ca00f540b75155b5c9ff851ab790dcabef70473b3a120774d9c96a054be5",
+      "success": true
+    },
+    "render-contract.json": {
+      "after": "3c83262e95467e16c04392d3e136b2dbb6fee711addbc8341428229a87e60988",
+      "before": "8eeb34538d9f9c584304d8618603d58d93d21552bcd2baae217751a8afcbd23f",
+      "success": false
+    },
+    "repair-report.json": {
+      "after": "80b4fb0c69674c7533d96a5c875e1a21569b255f4d65e8d73ea5c82c05f2f133",
+      "before": "80b4fb0c69674c7533d96a5c875e1a21569b255f4d65e8d73ea5c82c05f2f133",
+      "success": true
+    },
+    "resources.json": {
+      "after": "f5eac93c86e35298443fbee0d4e8f93582c9bd899c0e63bc409faa766734188c",
+      "before": "f5eac93c86e35298443fbee0d4e8f93582c9bd899c0e63bc409faa766734188c",
+      "success": true
+    },
+    "route-aliases.json": {
+      "after": "2442f9b3dfd93fef80c695817dfd46966aa957fb0c07b04d24df7f2d594e41c9",
+      "before": "2442f9b3dfd93fef80c695817dfd46966aa957fb0c07b04d24df7f2d594e41c9",
+      "success": true
+    },
+    "search-projections.json": {
+      "after": "6aafddcc7e75b3672e22318ad1345156d1eaa3e30aaefe1c265a3231e970bde5",
+      "before": "6aafddcc7e75b3672e22318ad1345156d1eaa3e30aaefe1c265a3231e970bde5",
+      "success": true
+    },
+    "server.json": {
+      "after": "4c1e82cc208d44ac2b9d0c38dc110593ebfb4003b7811ce9a0e5f9a34e903a5a",
+      "before": "4c1e82cc208d44ac2b9d0c38dc110593ebfb4003b7811ce9a0e5f9a34e903a5a",
+      "success": true
+    },
+    "source-registry.json": {
+      "after": "6d0db0a87d4baf18cfc478649f5cdf611a91f4db3e2ba5bc0a7d649d4cd117be",
+      "before": "6d0db0a87d4baf18cfc478649f5cdf611a91f4db3e2ba5bc0a7d649d4cd117be",
+      "success": true
+    },
+    "source_contract.json": {
+      "after": "3efd865cea4be7f4b8764b283e01a28177eb2d1bd47a24c446babbcf60f7ccb7",
+      "before": "3efd865cea4be7f4b8764b283e01a28177eb2d1bd47a24c446babbcf60f7ccb7",
+      "success": true
+    },
+    "spectro_platforms.json": {
+      "after": "066a25626f19ca1bc7f4163e8c28b978ee986988a5fcb9e191df0aa0465c34c8",
+      "before": "066a25626f19ca1bc7f4163e8c28b978ee986988a5fcb9e191df0aa0465c34c8",
+      "success": true
+    },
+    "update_names.json": {
+      "after": "02bc06a1a0df6d754aae20a4da22604243790a13c6431809ffed055a13a64029",
+      "before": "02bc06a1a0df6d754aae20a4da22604243790a13c6431809ffed055a13a64029",
+      "success": true
+    },
+    "wiki_article_bindings.json": {
+      "after": "f7c7dce9b4b5caa04d47f9e8864c1bf1ebd2a72f1cc0fdae9f50cc42091fb046",
+      "before": "f7c7dce9b4b5caa04d47f9e8864c1bf1ebd2a72f1cc0fdae9f50cc42091fb046",
+      "success": true
+    },
+    "wiki_artwork.json": {
+      "after": "957bd16d9511ae98a84ddf247ebfa1b6e15fe4818af18b7e2bec011ad6d55e72",
+      "before": "957bd16d9511ae98a84ddf247ebfa1b6e15fe4818af18b7e2bec011ad6d55e72",
+      "success": true
+    },
+    "wiki_changelog.json": {
+      "after": "198ac8eb12cc8796e8e53b9b3de1e2e3b4e8b2bb6d51a4a511b93f4db599460b",
+      "before": "198ac8eb12cc8796e8e53b9b3de1e2e3b4e8b2bb6d51a4a511b93f4db599460b",
+      "success": true
+    },
+    "wiki_channels.json": {
+      "after": "cda98e8ab17b573d299c3e8cd23c82ec6b10399e3310d6db57cbd0dde0fd8230",
+      "before": "cda98e8ab17b573d299c3e8cd23c82ec6b10399e3310d6db57cbd0dde0fd8230",
+      "success": true
+    },
+    "wiki_content.json": {
+      "after": "ef3d1748c9724a39e392646b128f637f6052d013a621764255b0d20abff8851a",
+      "before": "ef3d1748c9724a39e392646b128f637f6052d013a621764255b0d20abff8851a",
+      "success": true
+    },
+    "wiki_content_retry.json": {
+      "after": "874479651d4f3daf25cfe7bbdda9440dd897b86cc6f8acfc986ee284c7551551",
+      "before": "874479651d4f3daf25cfe7bbdda9440dd897b86cc6f8acfc986ee284c7551551",
+      "success": true
+    },
+    "wiki_dates.json": {
+      "after": "f44e1be8e82a1d2e51a7f113f3f84c62abda31b7119b3c6aed46f5719191c925",
+      "before": "f44e1be8e82a1d2e51a7f113f3f84c62abda31b7119b3c6aed46f5719191c925",
+      "success": true
+    },
+    "wiki_dev.json": {
+      "after": "92ba359aabf25519ac77aacabac1ebe0c24f26567fa23745b95491650ccede7e",
+      "before": "92ba359aabf25519ac77aacabac1ebe0c24f26567fa23745b95491650ccede7e",
+      "success": true
+    },
+    "wiki_history.json": {
+      "after": "7e16020e6b5d471eb7efb10521cbde9ddc9fe92036d4d66b317658fa5c2c3c59",
+      "before": "7e16020e6b5d471eb7efb10521cbde9ddc9fe92036d4d66b317658fa5c2c3c59",
+      "success": true
+    },
+    "wiki_identity_bindings.json": {
+      "after": "1b1dac7a01339817451847b4eef768656e670a02f0afdbd92eb63fee4be2699e",
+      "before": "1b1dac7a01339817451847b4eef768656e670a02f0afdbd92eb63fee4be2699e",
+      "success": true
+    },
+    "wiki_identity_provenance.json": {
+      "after": "bd557fdeb407886be58f5df7f0781100ea687799abfb384c259e7a9902459c86",
+      "before": "bd557fdeb407886be58f5df7f0781100ea687799abfb384c259e7a9902459c86",
+      "success": true
+    },
+    "wiki_pages.json": {
+      "after": "b3f5599aa13261973dd24566d39f902ed1eff7df09bd05080755a9de5920093d",
+      "before": "b3f5599aa13261973dd24566d39f902ed1eff7df09bd05080755a9de5920093d",
+      "success": true
+    },
+    "wiki_record_dates.json": {
+      "after": "503526b1847af38e8be521628158cd0a96c55104bdc97001f47350b396afebb9",
+      "before": "503526b1847af38e8be521628158cd0a96c55104bdc97001f47350b396afebb9",
+      "success": true
+    },
+    "wiki_release_builds.json": {
+      "after": "67987c70bbcfa757e132b7b3672ec362ce8fe56bbc65cb9937e59bdee70edbe8",
+      "before": "67987c70bbcfa757e132b7b3672ec362ce8fe56bbc65cb9937e59bdee70edbe8",
+      "success": true
+    },
+    "wiki_update_links.json": {
+      "after": "501da0f9d77563f64b8067c1c666e9da17d4c6ae87ef70519260371100e3f957",
+      "before": "501da0f9d77563f64b8067c1c666e9da17d4c6ae87ef70519260371100e3f957",
+      "success": true
+    },
+    "wiki_version_images.json": {
+      "after": "c7a118b1def6bf52eb226d8eabf3b7f38dc28910fd9e10943a9f407a0848995e",
+      "before": "c7a118b1def6bf52eb226d8eabf3b7f38dc28910fd9e10943a9f407a0848995e",
+      "success": true
+    },
+    "wolfe_mirrors.json": {
+      "after": "4929d201771635933d354103184a398d1750d8b59f79c7ba2d3435fe8a3b89eb",
+      "before": "4929d201771635933d354103184a398d1750d8b59f79c7ba2d3435fe8a3b89eb",
+      "success": true
+    }
+  },
+  "platform_record_count": 4242,
+  "platforms": {
+    "android": {
+      "count": 1388,
+      "different": 0,
+      "extra": 0,
+      "missing": 0,
+      "success": true
+    },
+    "edu_uwp": {
+      "count": 67,
+      "different": 0,
+      "extra": 0,
+      "missing": 0,
+      "success": true
+    },
+    "edu_win32": {
+      "count": 87,
+      "different": 0,
+      "extra": 0,
+      "missing": 0,
+      "success": true
+    },
+    "ios": {
+      "count": 267,
+      "different": 0,
+      "extra": 0,
+      "missing": 0,
+      "success": true
+    },
+    "java": {
+      "count": 1133,
+      "different": 0,
+      "extra": 0,
+      "missing": 0,
+      "success": true
+    },
+    "stardew": {
+      "count": 98,
+      "different": 0,
+      "extra": 0,
+      "missing": 0,
+      "success": true
+    },
+    "windows": {
+      "count": 1202,
+      "different": 0,
+      "extra": 0,
+      "missing": 0,
+      "success": true
+    }
+  },
+  "profiles": [
+    {
+      "metrics": {
+        "cgroup_memory_peak_bytes": 1040986112,
+        "cgroup_swap_peak_bytes": 0,
+        "parent_memory_peak_bytes": 1054408704,
+        "parent_swap_peak_bytes": 0,
+        "sampled_read_bytes_peak": 20471808,
+        "tree_peak_rss_kib": 94188,
+        "tree_peak_swap_kib": 0
+      },
+      "phase": "compile:android",
+      "receipt_sha256": "5f1c4007f3ed292ce830a4450d51010ea2590ceaf2e13478e9809d3982d8696b",
+      "returncode": 0,
+      "success": true,
+      "wall_seconds": 291.593606
+    },
+    {
+      "metrics": {
+        "cgroup_memory_peak_bytes": 43012096,
+        "cgroup_swap_peak_bytes": 0,
+        "parent_memory_peak_bytes": 56279040,
+        "parent_swap_peak_bytes": 0,
+        "sampled_read_bytes_peak": 1921024,
+        "tree_peak_rss_kib": 48292,
+        "tree_peak_swap_kib": 0
+      },
+      "phase": "compile:edu_uwp",
+      "receipt_sha256": "5445a87639342c6a1a7b3baead883a6c8bc87a8100cbb24e094f5a7f64a7be92",
+      "returncode": 0,
+      "success": true,
+      "wall_seconds": 2.775757
+    },
+    {
+      "metrics": {
+        "cgroup_memory_peak_bytes": 40235008,
+        "cgroup_swap_peak_bytes": 0,
+        "parent_memory_peak_bytes": 53538816,
+        "parent_swap_peak_bytes": 0,
+        "sampled_read_bytes_peak": 3751936,
+        "tree_peak_rss_kib": 45920,
+        "tree_peak_swap_kib": 0
+      },
+      "phase": "compile:edu_win32",
+      "receipt_sha256": "fca575b87a41ca22011f9ace2f7943beea435c1e94c7d20e41d1616bcff60c97",
+      "returncode": 0,
+      "success": true,
+      "wall_seconds": 2.938452
+    },
+    {
+      "metrics": {
+        "cgroup_memory_peak_bytes": 103186432,
+        "cgroup_swap_peak_bytes": 0,
+        "parent_memory_peak_bytes": 115150848,
+        "parent_swap_peak_bytes": 0,
+        "sampled_read_bytes_peak": 2916352,
+        "tree_peak_rss_kib": 72936,
+        "tree_peak_swap_kib": 0
+      },
+      "phase": "compile:ios",
+      "receipt_sha256": "d9cf15f0e2204c986e1ec0c03d0c1d77120fd74f602ac2aaf8949066dae3bfca",
+      "returncode": 0,
+      "success": true,
+      "wall_seconds": 14.527308
+    },
+    {
+      "metrics": {
+        "cgroup_memory_peak_bytes": 198557696,
+        "cgroup_swap_peak_bytes": 0,
+        "parent_memory_peak_bytes": 212668416,
+        "parent_swap_peak_bytes": 0,
+        "sampled_read_bytes_peak": 38649856,
+        "tree_peak_rss_kib": 77632,
+        "tree_peak_swap_kib": 0
+      },
+      "phase": "compile:java",
+      "receipt_sha256": "678551f4c22e4bcae3092b9516105fc08b59d5661bec53f162701f246733e312",
+      "returncode": 0,
+      "success": true,
+      "wall_seconds": 39.384391
+    },
+    {
+      "metrics": {
+        "cgroup_memory_peak_bytes": 27734016,
+        "cgroup_swap_peak_bytes": 0,
+        "parent_memory_peak_bytes": 39698432,
+        "parent_swap_peak_bytes": 0,
+        "sampled_read_bytes_peak": 0,
+        "tree_peak_rss_kib": 38656,
+        "tree_peak_swap_kib": 0
+      },
+      "phase": "compile:stardew",
+      "receipt_sha256": "0ba17781c2e926cd9b40de12529ffa9fc20e781b2285eceffce21397f3800852",
+      "returncode": 0,
+      "success": true,
+      "wall_seconds": 1.197986
+    },
+    {
+      "metrics": {
+        "cgroup_memory_peak_bytes": 399568896,
+        "cgroup_swap_peak_bytes": 0,
+        "parent_memory_peak_bytes": 411529216,
+        "parent_swap_peak_bytes": 0,
+        "sampled_read_bytes_peak": 47890432,
+        "tree_peak_rss_kib": 80012,
+        "tree_peak_swap_kib": 0
+      },
+      "phase": "compile:windows",
+      "receipt_sha256": "db6af9076e8bebf1d33f66651838cd5e10d5fb77176d511a02d8632d6833b552",
+      "returncode": 0,
+      "success": true,
+      "wall_seconds": 78.767233
+    },
+    {
+      "metrics": {
+        "cgroup_memory_peak_bytes": 722190336,
+        "cgroup_swap_peak_bytes": 0,
+        "parent_memory_peak_bytes": 734146560,
+        "parent_swap_peak_bytes": 0,
+        "sampled_read_bytes_peak": 344948736,
+        "tree_peak_rss_kib": 86468,
+        "tree_peak_swap_kib": 0
+      },
+      "phase": "contracts",
+      "receipt_sha256": "8888db18c3239eea76a080a341e41f02569c273a3f00ff0a75968a7166e74215",
+      "returncode": 0,
+      "success": true,
+      "wall_seconds": 58.599513
+    },
+    {
+      "metrics": {
+        "cgroup_memory_peak_bytes": 2159407104,
+        "cgroup_swap_peak_bytes": 0,
+        "parent_memory_peak_bytes": 2171416576,
+        "parent_swap_peak_bytes": 0,
+        "sampled_read_bytes_peak": 701583360,
+        "tree_peak_rss_kib": 71692,
+        "tree_peak_swap_kib": 0
+      },
+      "phase": "derived",
+      "receipt_sha256": "817f8532b585ae73120cdb2e28a53d34e17c72578fe232db2e6effc006eb5b79",
+      "returncode": 0,
+      "success": true,
+      "wall_seconds": 218.075356
+    },
+    {
+      "metrics": {
+        "cgroup_memory_peak_bytes": 486125568,
+        "cgroup_swap_peak_bytes": 0,
+        "parent_memory_peak_bytes": 651423744,
+        "parent_swap_peak_bytes": 0,
+        "sampled_read_bytes_peak": 462565376,
+        "tree_peak_rss_kib": 39404,
+        "tree_peak_swap_kib": 0
+      },
+      "phase": "finish",
+      "receipt_sha256": "c8f5652d1831630c58bb5cdf92043f4c9f2360b6499ef2191b851659c0a68204",
+      "returncode": 0,
+      "success": true,
+      "wall_seconds": 12.232026
+    },
+    {
+      "metrics": {
+        "cgroup_memory_peak_bytes": 891056128,
+        "cgroup_swap_peak_bytes": 0,
+        "parent_memory_peak_bytes": 906502144,
+        "parent_swap_peak_bytes": 0,
+        "sampled_read_bytes_peak": 290816,
+        "tree_peak_rss_kib": 70296,
+        "tree_peak_swap_kib": 0
+      },
+      "phase": "initialize",
+      "receipt_sha256": "cbd914c720b56c9c41dbf11fac0a0b93411577c9a69a673890a42c9d78c5cf31",
+      "returncode": 0,
+      "success": true,
+      "wall_seconds": 71.842278
+    },
+    {
+      "metrics": {
+        "cgroup_memory_peak_bytes": 1433550848,
+        "cgroup_swap_peak_bytes": 0,
+        "parent_memory_peak_bytes": 1445781504,
+        "parent_swap_peak_bytes": 0,
+        "sampled_read_bytes_peak": 1080320000,
+        "tree_peak_rss_kib": 70872,
+        "tree_peak_swap_kib": 0
+      },
+      "phase": "payloads",
+      "receipt_sha256": "053669782b66576cb3c2a3a3a8c04e7eb878a80723ccb34f0289e69793a76c2f",
+      "returncode": 0,
+      "success": true,
+      "wall_seconds": 146.099695
+    },
+    {
+      "metrics": {
+        "cgroup_memory_peak_bytes": 549355520,
+        "cgroup_swap_peak_bytes": 0,
+        "parent_memory_peak_bytes": 561319936,
+        "parent_swap_peak_bytes": 0,
+        "sampled_read_bytes_peak": 239525888,
+        "tree_peak_rss_kib": 77292,
+        "tree_peak_swap_kib": 0
+      },
+      "phase": "shared",
+      "receipt_sha256": "bdfb7d9e2889713145c814a677a8e3b78f8db6b8c3b543d8c35a23885653ad72",
+      "returncode": 0,
+      "success": true,
+      "wall_seconds": 41.573442
+    },
+    {
+      "metrics": {
+        "cgroup_memory_peak_bytes": 375062528,
+        "cgroup_swap_peak_bytes": 0,
+        "parent_memory_peak_bytes": 425119744,
+        "parent_swap_peak_bytes": 0,
+        "sampled_read_bytes_peak": 3989504,
+        "tree_peak_rss_kib": 337320,
+        "tree_peak_swap_kib": 0
+      },
+      "phase": "verify",
+      "receipt_sha256": "2c6c27bee61cc9c2f3aa3acc2d945a529f08e16ecb89f08944e08b0fad206a59",
+      "returncode": 0,
+      "success": true,
+      "wall_seconds": 81.597737
+    },
+    {
+      "metrics": {
+        "cgroup_memory_peak_bytes": 509472768,
+        "cgroup_swap_peak_bytes": 0,
+        "parent_memory_peak_bytes": 522485760,
+        "parent_swap_peak_bytes": 0,
+        "sampled_read_bytes_peak": 51355648,
+        "tree_peak_rss_kib": 129800,
+        "tree_peak_swap_kib": 0
+      },
+      "phase": "write:android",
+      "receipt_sha256": "49bb2ca129413da6cf804f62c83c4c2d33552b3e3436b7d8a6af2582e5c4e2ec",
+      "returncode": 0,
+      "success": true,
+      "wall_seconds": 81.978554
+    },
+    {
+      "metrics": {
+        "cgroup_memory_peak_bytes": 36188160,
+        "cgroup_swap_peak_bytes": 0,
+        "parent_memory_peak_bytes": 48156672,
+        "parent_swap_peak_bytes": 0,
+        "sampled_read_bytes_peak": 2887680,
+        "tree_peak_rss_kib": 45464,
+        "tree_peak_swap_kib": 0
+      },
+      "phase": "write:edu_uwp",
+      "receipt_sha256": "78b581c33658774df9f48b04f3ca9b8e61a27568e214ad7acc81e7830642ea50",
+      "returncode": 0,
+      "success": true,
+      "wall_seconds": 1.811374
+    },
+    {
+      "metrics": {
+        "cgroup_memory_peak_bytes": 33193984,
+        "cgroup_swap_peak_bytes": 0,
+        "parent_memory_peak_bytes": 45166592,
+        "parent_swap_peak_bytes": 0,
+        "sampled_read_bytes_peak": 2068480,
+        "tree_peak_rss_kib": 43828,
+        "tree_peak_swap_kib": 0
+      },
+      "phase": "write:edu_win32",
+      "receipt_sha256": "db2d628e6a1272f85b3276b6f1bde8a1fbb49fe8cf55fe0de472f2a70b99de70",
+      "returncode": 0,
+      "success": true,
+      "wall_seconds": 1.706293
+    },
+    {
+      "metrics": {
+        "cgroup_memory_peak_bytes": 81059840,
+        "cgroup_swap_peak_bytes": 0,
+        "parent_memory_peak_bytes": 92983296,
+        "parent_swap_peak_bytes": 0,
+        "sampled_read_bytes_peak": 2412544,
+        "tree_peak_rss_kib": 70392,
+        "tree_peak_swap_kib": 0
+      },
+      "phase": "write:ios",
+      "receipt_sha256": "427b46880435c4f628825d1878674e943bd220eec66427ed6e4e65fca87b8a2f",
+      "returncode": 0,
+      "success": true,
+      "wall_seconds": 5.418286
+    },
+    {
+      "metrics": {
+        "cgroup_memory_peak_bytes": 126152704,
+        "cgroup_swap_peak_bytes": 0,
+        "parent_memory_peak_bytes": 138375168,
+        "parent_swap_peak_bytes": 0,
+        "sampled_read_bytes_peak": 27074560,
+        "tree_peak_rss_kib": 78128,
+        "tree_peak_swap_kib": 0
+      },
+      "phase": "write:java",
+      "receipt_sha256": "0e6101695c496241f81e16bb4b033905595e3865618c358d302f89471a645cf5",
+      "returncode": 0,
+      "success": true,
+      "wall_seconds": 9.851858
+    },
+    {
+      "metrics": {
+        "cgroup_memory_peak_bytes": 26820608,
+        "cgroup_swap_peak_bytes": 0,
+        "parent_memory_peak_bytes": 38785024,
+        "parent_swap_peak_bytes": 0,
+        "sampled_read_bytes_peak": 847872,
+        "tree_peak_rss_kib": 39832,
+        "tree_peak_swap_kib": 0
+      },
+      "phase": "write:stardew",
+      "receipt_sha256": "7794ee2dcf544f22309643451b140ac2cce1504e7fffd35544003d9aba1d532b",
+      "returncode": 0,
+      "success": true,
+      "wall_seconds": 1.537685
+    },
+    {
+      "metrics": {
+        "cgroup_memory_peak_bytes": 279191552,
+        "cgroup_swap_peak_bytes": 0,
+        "parent_memory_peak_bytes": 290902016,
+        "parent_swap_peak_bytes": 0,
+        "sampled_read_bytes_peak": 102903808,
+        "tree_peak_rss_kib": 111064,
+        "tree_peak_swap_kib": 0
+      },
+      "phase": "write:windows",
+      "receipt_sha256": "c025067a557e374d7bf273f050b96105ce859f055e86f7924518a55df94bfdde",
+      "returncode": 0,
+      "success": true,
+      "wall_seconds": 26.588112
+    }
+  ],
+  "publication_unchanged": true,
+  "resource_blocker": {
+    "free_bytes": 3342340096,
+    "fresh_runner_required_bytes": 7516192768,
+    "generation_reserve_bytes": 5368709120,
+    "no_cleanup_performed": true,
+    "private_spool_bytes": 5283205120
+  },
+  "revision": "f15ce4a18afbb9065965a419bea80d23e46182f398606787abf1945e84a3411e",
+  "run": "20261130003846",
+  "schema": 1,
+  "scope": "candidate integrity and semantic checkpoints only; not publication acceptance",
+  "source_manifest_sha256": "8666ea00e63e635dc624feceff85f3174eb68c6f78711aa703967a64bce83442",
+  "status": "partial; original snapshot rejected for contract ordering, correction probe passed, no promotion"
+}

@@ -9,6 +9,20 @@ from unittest.mock import patch
 
 
 class ServerExecutionTests(unittest.TestCase):
+    def test_build_stage_persists_opt_in_metrics_before_failure(self):
+        from cloud.server_build import run_build_stage
+        def fail(command, **kwargs):
+            kwargs['metrics'].update(tree_peak_rss_kib=2048, cgroup_memory_peak_bytes=8192)
+            return 124
+        with tempfile.TemporaryDirectory() as folder:
+            run = Path(folder)
+            with patch('cloud.server_build.run_stage', side_effect=fail):
+                with self.assertRaises(subprocess.CalledProcessError):
+                    run_build_stage('compile-json', ['fake.py'], run, {}, [], run, timeout=1)
+            row = json.loads((run/'stages.json').read_text())[0]
+            self.assertFalse(row['success'])
+            self.assertEqual(row['metrics']['tree_peak_rss_kib'], 2048)
+
     def test_timed_out_build_stage_records_failure_before_raising(self):
         from cloud.server_build import run_build_stage
         with tempfile.TemporaryDirectory() as folder:

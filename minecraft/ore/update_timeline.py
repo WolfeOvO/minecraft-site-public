@@ -42,7 +42,10 @@ def compile_updates(updates, dates, content, artwork):
 @lru_cache(maxsize=1)
 def update_records():
     from minecraft.model import loads
-    return compile_updates(loads('wiki_update_links.json') or {},loads('wiki_dates.json') or {},loads('wiki_content.json') or {},loads('wiki_artwork.json') or {})
+    from ..catalog.wiki_queries import bounded_store
+    store=bounded_store()
+    content=store.payload_view('wiki_content.json') if store is not None else loads('wiki_content.json') or {}
+    return compile_updates(loads('wiki_update_links.json') or {},loads('wiki_dates.json') or {},content,loads('wiki_artwork.json') or {})
 
 
 def present_timeline(soup,page,*,records=None,public=False):

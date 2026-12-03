@@ -4,12 +4,19 @@ from ..config import GAMES,PLATFORM_PATH,SHORT_LABEL
 from ..model import grouped_majors,major_slug,group_slug,load,ordered_majors
 
 def build_navigation(manifest,config_path=None):
+ from ..catalog.wiki_queries import bounded_store
+ store=bounded_store()
  pages=manifest.by_source;nodes=[NavNode('MC 仓库',manifest.base+'/minecraft/')]
  for dev in GAMES['minecraft']['devices']:
   majors={p.source_rel.split('/')[2]:p for p in manifest.pages if p.platform==dev and p.kind=='major'}
   # Existing generation supplies the real major names in page titles.
-  versions=(load(dev,detached=False) or {}).get('versions') or []
-  names={major_slug(v):v for v in ordered_majors(dev,versions) if major_slug(v) in majors}
+  if store is not None:
+   values=([row['id'] for row in store.payload_metadata('listings.'+dev+'.json')['majors']]
+           if dev in store.manifest['platforms'] else [])
+  else:
+   versions=(load(dev,detached=False) or {}).get('versions') or []
+   values=ordered_majors(dev,versions)
+  names={major_slug(v):v for v in values if major_slug(v) in majors}
   grouped=grouped_majors(dev,list(names.values()));children=[]
   for group,values in grouped.items():
    ms=[]

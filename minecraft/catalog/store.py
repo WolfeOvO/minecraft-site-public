@@ -72,10 +72,24 @@ def write_snapshot(root,platforms,*,payloads=None):
 
 class CatalogStore:
     def __init__(self,root):
-        self.root=Path(root).resolve()
+        self.root=Path(root).absolute()
         path=self.root/'manifest.json'
         if path.is_symlink() or not path.is_file():
             raise ValueError('Catalog snapshot manifest missing or symlinked')
+        self._sharded=None
+        if path.stat().st_size>2*1024**2:
+            raise ValueError('Catalog manifest exceeds index byte budget')
+        from .snapshot_reader import ShardedReader,strict_json
+        marker_bytes=path.read_bytes()
+        document=strict_json(marker_bytes)
+        if document.get('schema_version')==2:
+            body=dict(document);revision=body.pop('revision',None)
+            if body.get('kind')!='canonical-catalog-snapshot' or revision!=digest(body):
+                raise ValueError('Catalog snapshot manifest is not valid')
+            self.manifest=document
+            self.revision=revision
+            self._sharded=ShardedReader(self.root,document,manifest_bytes=marker_bytes)
+            return
         stat=path.stat()
         self.manifest=deepcopy(_manifest_document(str(path),stat.st_dev,stat.st_ino,
             stat.st_size,stat.st_mtime_ns,stat.st_ctime_ns,_content_identity(path)))
@@ -87,6 +101,8 @@ class CatalogStore:
         Semantic validation remains mandatory when a platform is consumed and
         again at the final audit. This preflight proves only file integrity.
         """
+        if self._sharded is not None:
+            return self._sharded.verify_all()
         expected={'manifest.json'}
         for namespace in ('platforms','payloads'):
             for name,entry in self.manifest.get(namespace,{}).items():
@@ -109,6 +125,8 @@ class CatalogStore:
 
     def platform(self,name,*,detached=True):
         """Return detached data by default; render-only callers may borrow it."""
+        if self._sharded is not None:
+            raise ValueError('Use bounded iter_versions/version queries for snapshot v2')
         entry=self.manifest['platforms'].get(name)
         if entry is None:
             raise ValueError('Catalog platform is absent: '+str(name))
@@ -126,6 +144,8 @@ class CatalogStore:
         return deepcopy(document) if detached else document
 
     def payload(self,name):
+        if self._sharded is not None:
+            raise ValueError('Use bounded payload_item/iter_payload queries for snapshot v2')
         if not re.fullmatch(r'[a-zA-Z0-9_.-]+\.json',name):
             raise ValueError('Unsafe catalog payload')
         entry=self.manifest.get('payloads',{}).get(name)
@@ -142,6 +162,25 @@ class CatalogStore:
     def file_facts(self,reference):
         if reference.get('payload')!='download_file_metadata.json':
             raise ValueError('Unregistered file facts reference')
+        if self._sharded is not None:
+            index=self._sharded.payload_metadata(reference['payload'])
+            url=reference.get('url')
+            if index.get('layout')=='literal-tree-v1':
+                # Exact bounded node read. Expanding the whole literal tree per
+                # download fact made one version page parse the same namespace
+                # dozens of times.
+                from .tree_payload import TreeAccess,materialize
+                if not isinstance(url,str) or not url:
+                    return {}
+                try:
+                    return materialize(TreeAccess(self._sharded,reference['payload'])
+                                       .value(('entries',url)),max_bytes=2*1024**2)
+                except KeyError:
+                    return {}
+            try:
+                return self.payload_item(reference['payload'],reference.get('url'))
+            except KeyError:
+                return {}
         entry=self.manifest.get('payloads',{}).get(reference['payload'])
         if entry is None:raise ValueError('File facts are absent from the sealed catalog')
         path=self.root/entry['file']
@@ -153,6 +192,9 @@ class CatalogStore:
         return deepcopy(document.get('entries',{}).get(reference.get('url')) or {})
 
     def compatibility(self,route):
+        if self._sharded is not None:
+            try:return self.payload_item('compatibility.json',route)
+            except KeyError:return None
         entry=self.manifest.get('payloads',{}).get('compatibility.json')
         if entry is None:raise ValueError('Compatibility input is absent from the catalog')
         path=self.root/entry['file']
@@ -161,6 +203,54 @@ class CatalogStore:
         if stat.st_size!=entry['bytes']:
             raise ValueError('Compatibility data differs from sealed manifest')
         return deepcopy(_compatibility_route(str(path),entry['sha256'],entry['bytes'],stat.st_mtime_ns,stat.st_ctime_ns,_content_identity(path),route))
+
+    def _v2(self):
+        if self._sharded is None:
+            raise ValueError('Bounded query interface requires a v2 snapshot')
+        return self._sharded
+
+    def summary(self,platform):
+        return self._v2().summary(platform)
+
+    def list_series(self,platform):
+        return self._v2().list_series(platform)
+
+    def iter_versions(self,platform,*,series=None):
+        yield from self._v2().iter_versions(platform,series=series)
+
+    def version(self,platform,version_id):
+        return self._v2().version(platform,version_id)
+
+    def resolve_route(self,platform,route):
+        owner=self._v2().payload_item('routes.'+platform+'.json',route)
+        return self._v2().version(platform,owner['version_id'])
+
+    def verify_all(self):
+        return self._v2().verify_all()
+
+    def read_stats(self):
+        return dict(self._v2().stats)
+
+    def payload_item(self,namespace,key):
+        return self._v2().payload_item(namespace,key)
+
+    def payload_metadata(self,namespace):
+        return self._v2().payload_metadata(namespace)
+
+    def small_payload(self,namespace):
+        return self._v2().small_payload(namespace)
+
+    def payload_view(self,namespace):
+        from .tree_payload import TreeAccess
+        reader=self._v2()
+        if reader.payload_metadata(namespace).get('layout')!='literal-tree-v1':
+            raise ValueError('Payload does not declare a nested bounded view')
+        return TreeAccess(reader,namespace).value(())
+
+    def iter_payload(self,namespace,*,partition=None):
+        if partition is not None:
+            raise ValueError('Payload partitions are declared parts, not arbitrary aliases')
+        yield from self._v2().iter_payload(namespace)
 
 
 @lru_cache(maxsize=2)
