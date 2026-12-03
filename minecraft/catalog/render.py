@@ -211,6 +211,11 @@ def render_downloads(version):
         own='\n\n'.join(parts)
         children=[(label,render(child,path+(label,),depth+1)) for label,child in node.items() if label is not None]
         if not children:return own
+        if len(children)==1:
+            # One option is not a choice: render its content without a tab bar.
+            # Nested source→arch→netdisk→variant layers were producing dozens of
+            # single-option tab rows on one version page.
+            return own+children[0][1]
         name='__catalog_'+digest([version['version_id'],path])[:20]
         inputs=[];labels=[];blocks=[]
         for index,(label,content) in enumerate(children,1):
