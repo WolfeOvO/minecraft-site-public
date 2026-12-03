@@ -41,6 +41,12 @@ def display_major(version: dict) -> str:
         return row['display_major']
     if is_special(version):
         return '特殊版本'
+    # Weekly snapshots are their own year major (the platform page lists 快照 · 20XX
+    # and each year needs its own index); only contract-bound archive rows above
+    # override this.
+    weekly = re.fullmatch(r'(\d{2})w\d{2}[a-z](?:-.*)?', name)
+    if weekly:
+        return f'快照 · 20{weekly[1]}'
     # Early RC/Beta-1.9 development records precede general legacy handling.
     known = _groups()['development'].get(name)
     if known:
