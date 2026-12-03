@@ -228,7 +228,7 @@ def render_downloads(version):
             if facts and signature in seen_facts:facts=''
             seen_facts.add(signature)
             parts.append(_button(row,caption)+facts)
-        own='\n\n'.join(parts)
+        own='\n'.join(parts)
         children=[(label,render(child,path+(label,),depth+1)) for label,child in node.items() if label is not None]
         if not children:return own
         name='__catalog_'+digest([version['version_id'],path])[:20]
@@ -247,5 +247,6 @@ def render_downloads(version):
     body=render(tree) if tree else '_暂无可用下载链接。_'
     # A block wrapper makes the revision/version identity available to an
     # independent DOM verifier without inventing another renderer-owned catalog.
+    body=re.sub(r'\n\s*\n+','\n',body).strip()
     return ('<div class="mc-catalog-downloads" data-catalog-version="'+escape(version['version_id'],quote=True)+
             '">\n'+body+'\n</div>')
