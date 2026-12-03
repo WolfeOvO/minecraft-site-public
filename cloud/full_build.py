@@ -86,7 +86,7 @@ def build(catalog):
     clear_read_cache()
     import gc
     gc.collect()
-    os.environ.update(MINECRAFT_DATA=os.environ.get('MC_SOURCE_DATA') or str(Path(catalog).resolve()/'payloads'),
+    os.environ.update(MINECRAFT_DATA=str(Path(catalog).resolve()/'payloads'),
                       MINECRAFT_CATALOG=str(Path(catalog).resolve()),MINECRAFT_DOCS=str(docs),SITE_BASE='/gamelib',
                       MINECRAFT_COUNTS_DB=str(work / 'no-production-db'))
     # Module-level DATA bindings must see the sealed input before import.
@@ -109,7 +109,8 @@ def build(catalog):
             temporary.write_text(json.dumps(stages,indent=2)+'\n')
             os.replace(temporary,work/'stages.json')
         print('CLOUD_STAGE_DONE', round(time.monotonic() - started, 3), *args, flush=True)
-    for invocation in document_commands():command(*invocation,timeout=3600)
+    document_timeout=int(os.environ.get('MC_BUILD_DOC_TIMEOUT') or 3600)
+    for invocation in document_commands():command(*invocation,timeout=document_timeout)
     command('scripts/apply_tags.py', timeout=900)
     command('scripts/gen_nav.py', timeout=900)
     return render_documents(work,docs,command,store.revision)
