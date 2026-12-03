@@ -109,10 +109,15 @@ def _img(key):
 
 
 def netdisk_key(name):
-    """网盘名 → 图标 key；认不出返回空串（用于只给真正的网盘页签加图标）。"""
+    """网盘名 → 图标 key；认不出返回空串（用于只给真正的网盘页签加图标）。
+
+    标签里常带空格（「123 云盘」「UC 网盘」），比较前统一去空格。
+    """
     low = (name or "").lower()
+    compact = "".join(low.split())
     for pattern, key in NETDISK_LOGO:
-        if pattern.lower() in low:
+        needle = pattern.lower()
+        if needle in low or "".join(needle.split()) in compact:
             return key
     return ""
 
