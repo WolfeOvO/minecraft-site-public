@@ -197,6 +197,36 @@
             ],
             "label": "1.26.66.1 0"
           }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yA8JPAhjAKnw",
+          "count_key": "eb13dc7770cfe5a2",
+          "publication_evidence": {
+            "commit": "8af87352f17c49557fa5e8f9b9cbf3376c1d421f",
+            "sha256": "4e34f84ed48d2c256f54d968f88ca6712f06a5346c05d02385c1124e4d04d006",
+            "route": "download/android/26-x/26-66-1/index.html"
+          },
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": ["MCDownload", "ARMv8", "移动云盘", "本站解析页"],
+            "label": "下载 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yA8HXwt0iL85",
+          "count_key": "9d4b5736f169c492",
+          "publication_evidence": {
+            "commit": "8af87352f17c49557fa5e8f9b9cbf3376c1d421f",
+            "sha256": "4e34f84ed48d2c256f54d968f88ca6712f06a5346c05d02385c1124e4d04d006",
+            "route": "download/android/26-x/26-66-1/index.html"
+          },
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": ["MCDownload", "ARMv7", "移动云盘", "本站解析页"],
+            "label": "下载 0"
+          }
         }
       ]
     }

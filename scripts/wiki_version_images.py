@@ -175,6 +175,16 @@ def preserve_verified(assembled,previous):
     return result
 
 
+def source_document(data, device):
+    """Read a collector input explicitly; renderer load() stays sealed-only."""
+    import json
+    from pathlib import Path
+    document = json.loads((Path(data) / (device + '.json')).read_text())
+    if document.get('device') != device or not isinstance(document.get('versions'), list):
+        raise ValueError('Invalid raw image collector input: ' + device)
+    return document
+
+
 def main():
     import argparse,fcntl,gzip,hashlib,json,os,sys,time,urllib.parse,urllib.request
     from collections import Counter
@@ -184,13 +194,14 @@ def main():
     p.add_argument('--project-root',default='/data/minecraft-site')
     p.add_argument('--cache-dir',default='/data/minecraft-sources/cache/wiki-version-images')
     p.add_argument('--output',default='/data/minecraft-sources/data/wiki_version_images.json')
+    p.add_argument('--data-dir',default='/data/minecraft-sources/data')
     p.add_argument('--limit',type=int,default=0,help='Maximum stale/new article requests; 0 means full inventory')
     p.add_argument('--force',action='store_true')
     a = p.parse_args()
     root = Path(a.project_root); cache = Path(a.cache_dir); cache.mkdir(parents=True,exist_ok=True)
     sys.path.insert(0,str(root))
     from minecraft import cards,wikicontent
-    from minecraft.model import load,major_for,major_slug,version_slug,loads
+    from minecraft.model import major_for,major_slug,version_slug
     from minecraft.release_identity import ReleaseView
     def read(path):
         try:return json.loads(path.read_text())
@@ -220,9 +231,9 @@ def main():
     with (cache/'refresh.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
         inventory = []
-        mapping = loads('release_relations.json')
+        mapping = read(Path(a.data_dir) / 'release_relations.json')
         for dev in ['java','android','ios','windows','edu_uwp','edu_win32']:
-            doc = load(dev) or {}; versions = doc.get('versions') or [];view = ReleaseView(dev,versions,mapping)
+            doc = source_document(a.data_dir, dev); versions = doc['versions'];view = ReleaseView(dev,versions,mapping)
             for original in versions:
                 ver = view.detail(original); url,_ = cards._wiki_link(ver)
                 title = wikicontent.title_from_url(url) if urllib.parse.urlsplit(url).hostname == 'zh.minecraft.wiki' else ''

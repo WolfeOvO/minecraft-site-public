@@ -49,13 +49,13 @@ def stages(mode):
         # `sync.py --only all` 在 hosted runner 上跑不完（实测 1503s 撞预算被 SIGTERM，
         # 数据回滚成上一轮而流水线照绿）。按来源拆成独立阶段：每个源各自落盘
         # （sync.py 的 merge_previous 会保留本轮没跑到的来源），慢的源只影响自己。
-        rows += [[base + '/sync.py', '--only', n] for n in SYNC_SOURCES]
+        rows += [[base + '/sync.py', '--only', n, '--defer-repair'] for n in SYNC_SOURCES]
         rows += [[base + '/' + n] for n in ('mcappx_reconcile.py', 'data_cleanup.py', 'mcdwei_refresh.py',
                                          'catpan_sync.py', 'wiki_resolve.py', 'wiki_dates.py',
                                          'sync_server.py', 'sync_atomlib.py', 'fetch_launchers.py', 'wiki_game_history.py')]
         rows += [[str(ROOT / 'scripts' / n)] for n in ('wiki_update_names.py', 'wiki_update_links.py', 'fetch_logos.py')]
     elif mode == 'hot':
-        rows += [[base + '/sync.py', '--only', name] for name in ('mcapks', 'xiaobu', 'mcarc', 'mcpelife', 'ganquan', 'spectro')]
+        rows += [[base + '/sync.py', '--only', name, '--defer-repair'] for name in ('mcapks', 'xiaobu', 'mcarc', 'mcpelife', 'ganquan', 'spectro')]
         rows += [[base + '/' + n] for n in ('data_cleanup.py', 'mcdwei_refresh.py', 'catpan_sync.py', 'wiki_resolve.py', 'wiki_dates.py')]
     if mode != 'offline':
         rows += [[str(ROOT / 'scripts/wiki_content.py'), 'backfill', '--missing-only', '--limit', '24', '--workers', '2', '--retry-after', '86400'],

@@ -45,11 +45,22 @@ _CACHE = {}
 
 
 def load() -> dict:
+    """Game history document: raw source-state file, else the sealed catalog payload.
+
+    Sharded catalogs expose it as payload `game_history.json`; reading only the
+    raw path silently yields no documents and drops every history page.
+    """
     if "doc" not in _CACHE:
+        doc = {}
         try:
-            _CACHE["doc"] = json.loads(FILE.read_text(encoding="utf-8"))
+            doc = json.loads(FILE.read_text(encoding="utf-8"))
         except (OSError, ValueError):
-            _CACHE["doc"] = {}
+            try:
+                from .model import loads
+                doc = loads("game_history.json") or {}
+            except Exception:
+                doc = {}
+        _CACHE["doc"] = doc if isinstance(doc, dict) else {}
     return _CACHE["doc"]
 
 

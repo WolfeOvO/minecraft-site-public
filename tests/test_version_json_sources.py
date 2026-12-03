@@ -59,6 +59,20 @@ class VersionSourceTests(unittest.TestCase):
             self.assertEqual([r['route']for r in rows],[v['route']for v in document['versions']])
             self.assertEqual(rows[0]['channels'],rows[1]['channels'])
 
+    def test_additional_offer_preserves_its_own_publication_evidence(self):
+        from minecraft.catalog.history import _source_observations
+        from minecraft.catalog.migrate import merge_history
+        document=self.document();offer=document['versions'][0]['offers'][0]
+        proof={'commit':'c'*40,'sha256':'d'*64,'route':document['versions'][0]['route']}
+        offer['publication_evidence']=proof
+        registry={'mcappx':{'label':'MCAPPX'}}
+        history=_source_observations(document,'ios',registry,set())
+        self.assertEqual(history[0]['channels'][0]['publication_evidence'],proof)
+        merged,_=merge_history({'device':'ios','versions':[]},history,registry)
+        self.assertEqual(merged['versions'][0]['offers'][0]['historical_observations'][0]['publication_sha256'],'d'*64)
+        offer['publication_evidence']['route']='download/android/26-x/26-60/index.html'
+        with self.assertRaises(ValueError):_source_observations(document,'ios',registry,set())
+
     def test_small_per_version_json_shards_are_the_only_authoritative_records(self):
         from minecraft.catalog.history import load_history
         with tempfile.TemporaryDirectory() as folder:

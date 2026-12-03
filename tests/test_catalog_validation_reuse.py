@@ -59,6 +59,29 @@ class CatalogValidationReuseTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'differs'):
                 api.platform('ios')
 
+    def test_same_stat_timestamps_do_not_authorize_changed_platform_bytes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            doc=compile_document({'device':'ios','versions':[{'v':'1.0','offers':[]}]},{})
+            store.write_snapshot(root,{'ios':doc})
+            api=store.CatalogStore(root);api.platform('ios')
+            path=root/'ios.json';prior=path.stat()
+            path.write_bytes(path.read_bytes().replace(b'1.0',b'2.0'))
+            original_stat=Path.stat
+            def unchanged_stat(candidate,*args,**kwargs):
+                return prior if candidate==path else original_stat(candidate,*args,**kwargs)
+            with patch.object(Path,'stat',unchanged_stat):
+                with self.assertRaisesRegex(ValueError,'differs'):
+                    api.platform('ios')
+
+    def test_unchanged_content_identity_is_not_rehashed_per_download(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'payload.json';path.write_text('{"large":"payload"}')
+            with patch.object(store.hashlib,'file_digest',wraps=store.hashlib.file_digest) as hashed:
+                identities=[store._content_identity(path) for _ in range(3)]
+            self.assertEqual(len(set(identities)),1)
+            self.assertEqual(hashed.call_count,1)
+
 
 if __name__ == '__main__':
     unittest.main()

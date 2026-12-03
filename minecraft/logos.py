@@ -54,6 +54,8 @@ SOURCE_LOGO = {
     "nullatom": "nullatom",
     "mcarc_static": "mcarc",
     "spectro": "spectro",
+    "effently_archive": "archive",
+    "github_mcpe_archive": "github",
     "stardew": "spectro",
 }
 
@@ -72,16 +74,27 @@ NETDISK_LOGO = (
 
 
 def _keys():
+    """来源图标清单：原始 state 文件优先，其次读分片 catalog 的 logos.json 载荷。
+
+    full_build 把 MINECRAFT_DATA 指向 catalog payloads，那里 logos 是分片目录，
+    没有 logos.json 文件；只读原始路径会得到空清单，所有页签图标都会消失。
+    """
     global _CACHE
     if _CACHE is None:
+        doc = {}
         try:
-            _CACHE = json.loads(MANIFEST.read_text(encoding="utf-8")).get("keys") or {}
+            doc = json.loads(MANIFEST.read_text(encoding="utf-8"))
         except (OSError, ValueError):
-            _CACHE = {}
+            try:
+                from .model import loads
+                doc = loads("logos.json") or {}
+            except Exception:
+                doc = {}
+        _CACHE = (doc or {}).get("keys") or {}
     return _CACHE
 
 
-def _img(key):
+def logo_img(key):
     rec = _keys().get(key or "") or {}
     name = rec.get("file")
     if not name:
@@ -91,6 +104,24 @@ def _img(key):
     return (f"<img class='tab-logo' src='{BASE}/img/logos/{name}' width=16 height=16 alt=''> ")
 
 
+def _img(key):
+    return logo_img(key)
+
+
+def netdisk_key(name):
+    """网盘名 → 图标 key；认不出返回空串（用于只给真正的网盘页签加图标）。
+
+    标签里常带空格（「123 云盘」「UC 网盘」），比较前统一去空格。
+    """
+    low = (name or "").lower()
+    compact = "".join(low.split())
+    for pattern, key in NETDISK_LOGO:
+        needle = pattern.lower()
+        if needle in low or "".join(needle.split()) in compact:
+            return key
+    return ""
+
+
 def source_logo(source):
     """来源站页签前的站点图标；没抓到就返回空串（标签退回纯文字）。"""
     return _img(SOURCE_LOGO.get(source or "", ""))
@@ -98,8 +129,7 @@ def source_logo(source):
 
 def netdisk_logo(source, name):
     """网盘页签前的网盘图标；认不出网盘名时退回该来源站的图标。"""
-    low = (name or "").lower()
-    for pattern, key in NETDISK_LOGO:
-        if pattern.lower() in low:
-            return _img(key)
+    key = netdisk_key(name)
+    if key:
+        return _img(key)
     return _img(SOURCE_LOGO.get(source or "", ""))

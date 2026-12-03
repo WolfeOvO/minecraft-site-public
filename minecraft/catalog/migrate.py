@@ -77,8 +77,11 @@ def merge_history(document,observations,registry,*,in_place=False):
             existing=next((o for o in candidates if o.get('count_key')==row['count_key']),None)
             if existing is None and len(candidates)==1 and not candidates[0].get('count_key'):
                 existing=candidates[0]
-            witness={'route':route,'publication_sha256':page['sha256'],
+            proof=row.get('publication_evidence') or {}
+            evidence_sha=proof.get('sha256')or page['sha256']
+            witness={'route':route,'publication_sha256':evidence_sha,
                      'ancestors':list(ancestry),'count_key':row['count_key']}
+            if proof:witness['publication_commit']=proof['commit']
             if existing is not None:
                 existing['count_key']=row['count_key']
                 existing.setdefault('legacy_presentation',{'ancestors':list(ancestry),
@@ -94,7 +97,7 @@ def merge_history(document,observations,registry,*,in_place=False):
                 'evidence_level':'legacy_publication_only','source_record_id':'legacy:'+digest(
                     [route,source,row['href'],ancestry,row['count_key']]),
                 'historical_observations':[witness],
-                'evidence_refs':['publication:'+page['sha256']],
+                'evidence_refs':['publication:'+evidence_sha],
                 'legacy_presentation':{'ancestors':list(ancestry),'label':re.sub(r'\s+[\d,]+$','',row.get('label',''))}}
             # No extension/URL-shape guess changes unknown scope into file scope.
             version['offers'].append(source_entry)

@@ -36,10 +36,15 @@ def run_build_stage(name, command, run, env, receipts, cgroup_root, timeout=3600
     started = time.time()
     print('SERVER_STAGE', name, flush=True)
     invocation = [sys.executable, *map(str, command)]
-    code = run_stage(invocation, cwd=ROOT, env=env, timeout=timeout, cgroup_root=cgroup_root)
+    metrics = {}
+    code = run_stage(invocation, cwd=ROOT, env=env, timeout=timeout,
+                     cgroup_root=cgroup_root, metrics=metrics)
     receipts.append({'stage': name, 'returncode': code,
+                     'success': code == 0, 'metrics': metrics,
                      'elapsed': round(time.time() - started, 3)})
-    (run / 'stages.json').write_text(json.dumps(receipts, indent=2) + '\n')
+    temporary = run / ('.stages-' + str(os.getpid()) + '.json')
+    temporary.write_text(json.dumps(receipts, indent=2) + '\n')
+    os.replace(temporary, run / 'stages.json')
     if code:
         raise subprocess.CalledProcessError(code, invocation)
 

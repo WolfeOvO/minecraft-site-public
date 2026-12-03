@@ -534,15 +534,28 @@ def rw_changelog(html_text: str) -> list[dict]:
     return out
 
 
-def rw_steam() -> list[dict]:
+def rw_steam(offline: bool = False) -> list[dict]:
     """官方站 changelog 停在 1.14；1.15 的更新说明只在 Steam 官方公告里。"""
-    try:
-        raw = fetch("https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/",
-                    {"appid": RW_APPID, "count": 100, "format": "json"})
-        news = json.loads(raw)["appnews"]["newsitems"]
-    except Exception as exc:
-        log(f"  rustedwarfare: Steam 公告抓取失败（{exc}），跳过 1.15")
-        return []
+    cache = CACHE / 'rusted_steam.json'
+    if not offline:
+        try:
+            raw = fetch("https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/",
+                        {"appid": RW_APPID, "count": 100, "format": "json"})
+            payload = json.loads(raw)['appnews']
+            if payload.get('appid') != RW_APPID or not isinstance(payload.get('newsitems'), list):
+                raise ValueError('Foreign or incomplete Steam news metadata')
+            CACHE.mkdir(parents=True, exist_ok=True)
+            temporary = cache.with_suffix('.fresh')
+            temporary.write_text(raw, encoding='utf-8')
+            temporary.replace(cache)
+        except Exception as exc:
+            if not cache.exists():
+                raise RuntimeError('Steam history unavailable; previous complete transaction required') from exc
+            log(f"  rustedwarfare: Steam 公告抓取失败（{exc}），保留完整缓存")
+    payload = json.loads(cache.read_text(encoding='utf-8'))['appnews']
+    if payload.get('appid') != RW_APPID or not isinstance(payload.get('newsitems'), list):
+        raise ValueError('Foreign or incomplete cached Steam metadata')
+    news = payload['newsitems']
     out = []
     for item in news:
         if item.get("feedname") != "steam_community_announcements":
@@ -614,16 +627,15 @@ def build_rustedwarfare(offline: bool) -> dict:
                 raise
             log(f"  rustedwarfare: 抓取失败（{exc}），用缓存")
     versions = rw_changelog(fn.read_text(encoding="utf-8"))
-    if not offline:
-        have = {v["v"] for v in versions}
-        # 官网 changelog 停在 1.14，Steam 公告里的 1.15 按日期插到对应位置
-        for extra in rw_steam():
-            if extra["v"] in have:
-                continue
-            idx = next((i for i, v in enumerate(versions)
-                        if v.get("date") and extra.get("date") and v["date"] < extra["date"]), 0)
-            versions.insert(idx, extra)
-            have.add(extra["v"])
+    have = {v["v"] for v in versions}
+    # 官网 changelog 停在 1.14；联网和离线均消费完整的 Steam 来源记录。
+    for extra in rw_steam(offline):
+        if extra["v"] in have:
+            continue
+        idx = next((i for i, v in enumerate(versions)
+                    if v.get("date") and extra.get("date") and v["date"] < extra["date"]), 0)
+        versions.insert(idx, extra)
+        have.add(extra["v"])
     return {
         "title": "铁锈战争",
         "lead": ("铁锈战争（Rusted Warfare）由 Corroding Games 独立开发，Android / Windows / Linux / "
