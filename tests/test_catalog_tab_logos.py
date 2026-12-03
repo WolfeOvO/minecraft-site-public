@@ -82,7 +82,8 @@ class TabLogoTests(unittest.TestCase):
         logos.MANIFEST = Path(self.tmp.name) / 'absent.json'
         (Path(self.tmp.name) / 'logos.json').unlink()
         logos._CACHE = None
-        html = _render([_entry(['星月', '夸克网盘'], 'https://a.test/4')])
+        html = _render([_entry(['星月', '夸克网盘'], 'https://a.test/4'),
+                        _entry(['NullAtom', '夸克网盘'], 'https://a.test/6', source='null')])
         self.assertNotIn('tab-logo', html)
         self.assertIn('&#22840;&#20811;&#32593;&#30424;', html)
 
