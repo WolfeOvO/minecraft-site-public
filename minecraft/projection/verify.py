@@ -2,7 +2,7 @@
 from pathlib import Path
 import collections,html,json,re,sys,time,hashlib
 from functools import lru_cache
-EXCLUDED_HOSTS=frozenset(['','docs.wolfeovo.top','nav.wolfeovo.top','mc.wolfeovo.top','mcdl.wolfeovo.top','svdl.wolfeovo.top','game.wolfeovo.top','games.wolfeovo.top'])
+EXCLUDED_HOSTS=frozenset(['','docs.wolfeovo.top','nav.wolfeovo.top','mc.wolfeovo.top','mcdl.wolfeovo.top','sv.wolfeovo.top','game.wolfeovo.top','games.wolfeovo.top'])
 @lru_cache(maxsize=65536)
 def is_external_url(value):return urlsplit(value).netloc not in EXCLUDED_HOSTS
 from urllib.parse import urlsplit,urljoin,unquote

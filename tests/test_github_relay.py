@@ -48,7 +48,7 @@ class GithubRelayTests(unittest.TestCase):
     def test_sibling_site_is_bound_to_an_explicit_host_and_file_namespace(self):
         api = self.api()
         self.assertEqual(api.site_for_host('game.wolfeovo.top'), 'game')
-        self.assertEqual(api.site_for_host('svdl.wolfeovo.top'), 'svdl')
+        self.assertEqual(api.site_for_host('sv.wolfeovo.top'), 'svdl')
         self.assertEqual(api.site_for_host('mc.wolfe.tw.kg'), 'mc')
         self.assertIsNone(api.site_for_host('unknown.wolfeovo.top'))
         body = b'actual game output'

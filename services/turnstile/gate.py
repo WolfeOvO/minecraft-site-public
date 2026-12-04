@@ -296,7 +296,7 @@ def consume_nonce(sid, ip, ua, hid, host="", purpose="entry", target=""):
 # ---------------------------------------------------------------- per-download permission
 _download_grants = {}
 _download_lock = threading.Lock()
-DOWNLOAD_HOSTS = set(CFG.get("download_hosts", ["mc.wolfeovo.top", "mc.wolfe.tw.kg", "svdl.wolfeovo.top", "game.wolfeovo.top", "nav.wolfeovo.top", "kq.wolfeovo.top"]))
+DOWNLOAD_HOSTS = set(CFG.get("download_hosts", ["mc.wolfeovo.top", "mc.wolfe.tw.kg", "sv.wolfeovo.top", "game.wolfeovo.top", "nav.wolfeovo.top", "kq.wolfeovo.top"]))
 
 
 def safe_download_target(target, host):

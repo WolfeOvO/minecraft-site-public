@@ -19,7 +19,7 @@ class PublicationReadinessTests(unittest.TestCase):
                 requested.append(request.full_url)
                 return Response()
         with patch('urllib.request.build_opener',return_value=Opener()):result=relay_state()
-        self.assertEqual(requested,['https://game.wolfeovo.top/','https://svdl.wolfeovo.top/'])
+        self.assertEqual(requested,['https://game.wolfeovo.top/','https://sv.wolfeovo.top/'])
         self.assertEqual(result['commit'],'c'*40)
         self.assertEqual(len(result['probes']),2)
 

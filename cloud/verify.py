@@ -36,9 +36,9 @@ def verify(dest,combined,manifest,source_index):
   if before.ids!=after.ids:failures.append({'check':'anchor-sequence','target':target})
   if before.actions!=after.actions:failures.append({'check':'action-tokens','target':target})
   old_external=collections.Counter(u for u in before.urls if urlsplit(u).netloc and urlsplit(u).netloc not in {'docs.wolfeovo.top','mc.wolfeovo.top','mcdl.wolfeovo.top','games.wolfeovo.top'})
-  new_external=collections.Counter(u for u in after.urls if urlsplit(u).netloc and urlsplit(u).netloc not in {'docs.wolfeovo.top','mc.wolfeovo.top','mcdl.wolfeovo.top','games.wolfeovo.top','nav.wolfeovo.top','svdl.wolfeovo.top','game.wolfeovo.top'})
+  new_external=collections.Counter(u for u in after.urls if urlsplit(u).netloc and urlsplit(u).netloc not in {'docs.wolfeovo.top','mc.wolfeovo.top','mcdl.wolfeovo.top','games.wolfeovo.top','nav.wolfeovo.top','sv.wolfeovo.top','game.wolfeovo.top'})
   # nav links are expected self-owned cross-domain projections, not downloads.
-  old_external=collections.Counter({k:v for k,v in old_external.items() if urlsplit(k).netloc not in {'nav.wolfeovo.top','svdl.wolfeovo.top','game.wolfeovo.top'}})
+  old_external=collections.Counter({k:v for k,v in old_external.items() if urlsplit(k).netloc not in {'nav.wolfeovo.top','sv.wolfeovo.top','game.wolfeovo.top'}})
   if old_external!=new_external:failures.append({'check':'external-url-multiset','target':target})
   for raw in after.urls:
    u=urlsplit(raw)

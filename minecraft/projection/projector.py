@@ -1,6 +1,7 @@
 """Post-merge domain projection. Standard library only; never publishes."""
 from pathlib import Path
 ORIGINS={k:'https://'+k+'.wolfeovo.top' for k in ('mc','svdl','game')}
+ORIGINS['svdl']='https://sv.wolfeovo.top'  # svdl 站点对外域名已改为 sv（内部 key 仍为 svdl）
 MC_PLATFORMS={'java','android','ios','windows','edu_win32','edu_uwp'}
 def route(rel):
  parts=rel.split('/')
@@ -42,6 +43,7 @@ class Projector:
   raw=html.unescape(value);u=urlsplit(raw)
   if not raw or raw.startswith(('#','data:','mailto:','javascript:','tel:')):return value
   if u.netloc=='mcdl.wolfeovo.top':return urlunsplit((u.scheme or 'https','mc.wolfeovo.top',u.path,u.query,u.fragment))
+  if u.netloc=='svdl.wolfeovo.top':return urlunsplit((u.scheme or 'https','sv.wolfeovo.top',u.path,u.query,u.fragment))
   if u.netloc=='games.wolfeovo.top':return urlunsplit((u.scheme or 'https','game.wolfeovo.top',u.path,u.query,u.fragment))
   if u.netloc=='docs.wolfeovo.top' and u.path.startswith('/bookmarks/'):
    return 'https://nav.wolfeovo.top'+u.path.removeprefix('/bookmarks')+('?' + u.query if u.query else '')+('#'+u.fragment if u.fragment else '')

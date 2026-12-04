@@ -108,7 +108,7 @@ def relay_state():
     class NoRedirect(urllib.request.HTTPRedirectHandler):
         def redirect_request(self,*args,**kwargs):return None
     opener=urllib.request.build_opener(NoRedirect());probes=[]
-    for url in ('https://game.wolfeovo.top/','https://svdl.wolfeovo.top/'):
+    for url in ('https://game.wolfeovo.top/','https://sv.wolfeovo.top/'):
         request=urllib.request.Request(url,method='HEAD',headers={'User-Agent':'MCCatalogPublicationReadback/2'})
         with opener.open(request,timeout=25) as response:
             probes.append({'url':url,'status':response.status,

@@ -32,7 +32,7 @@ class GameHomeContract(unittest.TestCase):
             self.assertIn('meta name="generator" content="zensical-', home, 'Root is still the generated placeholder portal')
             self.assertIn('公告', home)
             self.assertIn('游戏入口', home)
-            for href in ('https://mc.wolfeovo.top/', 'https://svdl.wolfeovo.top/', '/rw/', '/tr/', 'https://mc.wolfeovo.top/runtime/java/'):
+            for href in ('https://mc.wolfeovo.top/', 'https://sv.wolfeovo.top/', '/rw/', '/tr/', 'https://mc.wolfeovo.top/runtime/java/'):
                 self.assertIn('href="' + href + '"', home)
             self.assertIn('rel="canonical" href="https://game.wolfeovo.top/"', home)
             self.assertRegex(home, r'href="https://wolfeovo.top"[^>]*>返回主页</a>')

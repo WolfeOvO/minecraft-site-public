@@ -31,7 +31,7 @@ _cache_lock = threading.Lock()
 _cache = OrderedDict()
 _cache_bytes = 0
 HOST_SITES = {'127.0.0.1':'mc', 'localhost':'mc', 'mc.wolfeovo.top':'mc',
-              'mc.wolfe.tw.kg':'mc', 'game.wolfeovo.top':'game', 'svdl.wolfeovo.top':'svdl'}
+              'mc.wolfe.tw.kg':'mc', 'game.wolfeovo.top':'game', 'sv.wolfeovo.top':'svdl'}
 
 
 def site_for_host(host):
