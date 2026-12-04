@@ -66,15 +66,29 @@ def version():
 REGISTRY = {'mcappx': {'label': 'MCAPPX'}, 'mcdwei': {'label': 'MCDownload'}}
 
 
-def compiled():
+def compiled_document():
     resolved = resolve_targets(version(), {})
     document = compile_document({'device': 'windows', 'versions': [resolved]}, REGISTRY)
-    current = document['versions'][0]
-    current['presentation'] = plan_version(current, document['source_registry'])
-    return current
+    for current in document['versions']:
+        current['presentation'] = plan_version(current, document['source_registry'])
+    from minecraft.catalog.compile import revision_for
+    document['revision'] = revision_for(document)
+    return document
+
+
+def compiled():
+    return compiled_document()['versions'][0]
 
 
 class SourceLandingCollapseTests(unittest.TestCase):
+    def test_compiled_document_passes_schema_and_semantic_validation(self):
+        from minecraft.catalog.validate import validate_document
+        document = compiled_document()
+        validate_document(document, revision=document['revision'])
+        # Every offer is accounted for exactly once, duplicates as excluded rows.
+        reasons = {row['reason'] for row in document['versions'][0]['presentation']['excluded']}
+        self.assertIn('duplicate_source_landing', reasons)
+
     def test_every_package_of_one_landing_page_becomes_one_control(self):
         current = compiled()
         entries = current['presentation']['entries']

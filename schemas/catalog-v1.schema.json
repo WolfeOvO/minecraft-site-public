@@ -33,7 +33,7 @@
         "source_record_id": {"type": "string", "minLength": 1},
         "url": {"type": "string"},
         "count_key": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
-        "catalog_status": {"enum": ["eligible", "invalid", "temporary_signed", "withdrawn", "unresolved"]},
+        "catalog_status": {"enum": ["eligible", "invalid", "temporary_signed", "withdrawn", "unresolved", "duplicate_source_landing"]},
         "catalog_visible": {"type": "boolean"},
         "evidence_refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
         "evidence_level": {"type": "string", "minLength": 1},
