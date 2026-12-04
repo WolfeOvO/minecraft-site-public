@@ -163,7 +163,7 @@ def compile_document(document,registry,*,in_place=False):
                 raise ValueError('Unregistered source: '+str(source))
             ident_offer=offer_identity(platform,version['v'],offer)
             status=url_status(offer.get('url'))
-            if status=='eligible' and offer.get('catalog_status') in ('unresolved','withdrawn'):
+            if status=='eligible' and offer.get('catalog_status') in ('unresolved','withdrawn','duplicate_source_landing'):
                 if not offer.get('catalog_policy'):
                     raise ValueError('Excluded source target requires an explicit policy')
                 status=offer['catalog_status']
