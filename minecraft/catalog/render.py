@@ -15,7 +15,8 @@ def _file_stamp(path):
     return (stat.st_dev,stat.st_ino,stat.st_mode,stat.st_size,stat.st_mtime_ns,stat.st_ctime_ns)
 
 
-def _directory_table(objects):
+def _directory_table(objects,shown=()):
+    """List sibling files only; a lone row just repeats the facts above it."""
     if not objects:
         return ''
     files=[]
@@ -24,6 +25,13 @@ def _directory_table(objects):
                obj.get('size') if obj.get('size') is not None else '—',
                obj.get('modified') or '—',obj.get('created') or '—']
         files.append('<tr>'+''.join('<td>'+_text(cell)+'</td>' for cell in cells)+'</tr>')
+    if len(files)==1:
+        only=objects[0]
+        name=str(only.get('relative_path') or only.get('name') or '')
+        if name and name in shown:
+            # A one-file "directory" is the file already described above; the
+            # table adds a header row and nothing else (user 2026-12-04).
+            return ''
     return ('<details class="mc-file-facts-disclosure"><summary>目录文件详情（已记录 '
         +str(len(files))+' 项）</summary><table class="mc-file-facts-table"><thead><tr>'
         +''.join('<th>'+label+'</th>' for label in ['文件名','字节大小','修改时间','创建时间'])
@@ -47,17 +55,17 @@ def _catalog_store(catalog):
 
 
 @lru_cache(maxsize=4096)
-def _facts_document(catalog,revision,reference):
+def _facts_document(catalog,payload_stamp,reference):
     """One deepcopy per distinct directory reference, not per rendered entry."""
     return _catalog_store(catalog).file_facts(json.loads(reference))
 
 
 @lru_cache(maxsize=4096)
-def _saved_directory_table(catalog,manifest_stamp,payload_stamp,reference):
-    # Cache the immutable rendered string, not a mutable/deepcopied directory
-    # tree per offer. File identity is checked again before every cache hit.
-    saved=_facts_document(catalog,_catalog_store(catalog).revision,reference)
-    return _directory_table(saved.get('descendant_files') or saved.get('files') or [])
+def _saved_directory_files(catalog,manifest_stamp,payload_stamp,reference):
+    # Cache the immutable file set, not a mutable/deepcopied directory tree per
+    # offer. Re-reading is keyed by the payload bytes the rows came from.
+    saved=_facts_document(catalog,payload_stamp,reference)
+    return tuple(saved.get('descendant_files') or saved.get('files') or ())
 
 
 def _facts(entry):
@@ -74,14 +82,15 @@ def _facts(entry):
         if rows:
             sections.append('<dl class="mc-file-fact-list">'+''.join(
                 '<dt>'+_text(label)+'</dt><dd>'+_text(value)+'</dd>' for label,value in rows)+'</dl>')
+        shown={str(value) for _,value in rows}
         directory=''
         if facts.get('files_ref') and __import__('os').environ.get('MINECRAFT_CATALOG'):
             catalog=Path(__import__('os').environ['MINECRAFT_CATALOG']).resolve()
-            directory=_saved_directory_table(str(catalog),_file_stamp(catalog/'manifest.json'),
+            directory=_directory_table(_saved_directory_files(str(catalog),_file_stamp(catalog/'manifest.json'),
                 _payload_stamp(catalog),
-                json.dumps(facts['files_ref'],sort_keys=True))
+                json.dumps(facts['files_ref'],sort_keys=True)),shown)
         if facts.get('files'):
-            directory=_directory_table(facts['files'])
+            directory=_directory_table(facts['files'],shown)
         if directory:
             sections.append(directory)
     if entry.get('password'):sections.append('<p>提取码：<code>'+_text(entry['password'])+'</code></p>')
