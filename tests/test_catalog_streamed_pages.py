@@ -31,8 +31,13 @@ class StreamedPagesTests(unittest.TestCase):
                 writer.write_small_payload('update_names.json',{})
                 writer.write_payload_records('latest-projections.json',iter([('android',{'release':None,'development':None})]),metadata={})
                 writer.commit()
+            # These fixture versions carry no package, so their pages are only
+            # allowed through the reviewed route allowlist (WOLFE-70).
+            allowed=frozenset({'download/android/1-19/1-19-0/index.html',
+                               'download/android/1-18/1-18-0/index.html'})
             with patch('minecraft.pages.loads',return_value={}),patch('minecraft.pages.newest',return_value=None),patch(
-                    'minecraft.pages.update_names',return_value={}),patch('minecraft.pages.update_links',return_value={}):
+                    'minecraft.pages.update_names',return_value={}),patch('minecraft.pages.update_links',return_value={}),patch(
+                    'minecraft.pages.placeholder_routes',return_value=allowed):
                 expected,others=platform_page('android',{'device':'android','versions':versions},{})
             store=CatalogStore(root/'snapshot')
             with patch.object(store,'version',side_effect=AssertionError('Summary page read a detail')):
@@ -63,8 +68,11 @@ class StreamedPagesTests(unittest.TestCase):
                 for name in ('update_names.json','wiki_artwork.json','wiki_update_links.json'):
                     writer.write_small_payload(name,{})
                 writer.commit()
+            allowed=frozenset({'download/android/1-20/1-20-1/index.html',
+                               'download/android/1-20/1-20-2/index.html'})
             with patch('minecraft.pages.loads',return_value={}),patch('minecraft.pages.update_names',return_value={}),patch(
-                    'minecraft.pages.update_links',return_value={}):
+                    'minecraft.pages.update_links',return_value={}),patch(
+                    'minecraft.pages.placeholder_routes',return_value=allowed):
                 _,old=platform_page('android',{'device':'android','versions':versions},{})
             expected=dict(old)['download/android/1-20/index.md']
             store=CatalogStore(root/'snapshot')

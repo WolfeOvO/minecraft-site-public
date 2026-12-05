@@ -6,6 +6,7 @@ from typing import Any
 import re
 from lxml import html
 from .audit import audit_controls
+from .compatibility import INTERNAL_ANCHOR
 
 FILE=re.compile(r'\.(?:apk|apks|xapk|zip|jar|exe|msi|msix|msixbundle|msixvc|appx|appxbundle|dmg|pkg|deb|rpm|7z|rar|tar|gz|xz|bz2|ipa|cipx|torrent|appimage)(?:[?#]|$)',re.I)
 
@@ -41,9 +42,9 @@ def audit_compatibility_page(text,contract):
     for ident in contract.get('ids',[]):
         if ident=='__skip':continue
         nodes=by_id.get(ident,[])
-        if not nodes and ident.startswith('__'):
-            # Same policy as attach_aliases: auto-numbered internal anchors are
-            # not page identity, so a tab renumbering is not a regression.
+        if not nodes and INTERNAL_ANCHOR.match(ident):
+            # Same narrow policy as attach_aliases: only MkDocs' generated
+            # tab/code ids are exempt, never a hand-written anchor.
             continue
         if len(nodes)!=1:failures.append({'id':ident,'reason':'missing_or_duplicate'});continue
         node=nodes[0]

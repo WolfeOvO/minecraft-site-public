@@ -3,6 +3,7 @@ from .release_identity import identity_note
 from .catalog.views import CompiledReleaseView
 """核心页面：首页 / 游戏专题 / 平台页 / 大版本下载页。"""
 
+import json
 import os
 import re
 
@@ -487,6 +488,15 @@ def presentation_sorted(dev, versions):
     return sorted(versions, key=key, reverse=True)
 
 
+def placeholder_routes():
+    """Published package-less routes; see inputs/placeholder-routes.json."""
+    document = json.loads((Path(__file__).resolve().parents[1]
+                           / "inputs" / "placeholder-routes.json").read_text(encoding="utf-8"))
+    if document.get("kind") != "package-less-public-routes":
+        raise ValueError("Invalid package-less route allowlist")
+    return frozenset(document.get("routes") or ())
+
+
 def platform_page(dev, doc, catalog):
     """平台页 + 该平台每个大版本的下载页（一个大版本一页，不再分页）。
 
@@ -738,10 +748,14 @@ def platform_page(dev, doc, catalog):
         for original in originals:
             v = identity.detail(original)
             leaf_rel = f"download/{dev}/{slug}/{raw_slugs[original['v']]}.md"
-            # A package-less version still owns the URL it was published under:
-            # the page says no public channel carries it. Skipping the page used
-            # to drop 168 live routes (124 windows, 44 android) and the
-            # publication route gate rightly refused that (WOLFE-70).
+            if not v.get("offers"):
+                # A version with no package keeps its page only when that exact
+                # URL is already public; the allowlist is a reviewable file, not
+                # a wildcard (WOLFE-70). Anything else must fail the build
+                # instead of quietly dropping a published route.
+                route = leaf_rel.removesuffix(".md") + "/index.html"
+                if route not in placeholder_routes():
+                    raise ValueError("Package-less version is not an allowed public route: " + route)
             siblings = sibling_versions(v, originals, dev)
             version_pages.append((leaf_rel, version_page(dev, major, label(major), v, siblings)))
     written = {rel for rel, _body in version_pages}

@@ -5,6 +5,11 @@ import re
 from bs4 import BeautifulSoup
 
 
+# MkDocs-generated ids: __tabbed_<set>_<option>, __code_<n>. Nothing else is
+# allowed to disappear: a hand-written anchor is page identity.
+INTERNAL_ANCHOR = re.compile(r'^__(?:tabbed|code)_\d+(?:_\d+)?$')
+
+
 def tab_paths(soup):
     """Return actual radio controls with full direct tab ancestry."""
     labels={};rows=[]
@@ -74,11 +79,11 @@ def attach_aliases(soup,contract):
                 continue
             raise ValueError('Compatibility fragment collides with another owner: '+ident)
         if target is None:
-            # MkDocs numbers tab radios by position, so any honest change to the
-            # tab tree renumbers __tabbed_* even though no content moved. The
-            # project already treats them as internal in ore/audit.py; requiring
-            # them here would forbid every structural fix (WOLFE-70).
-            if ident.startswith('__'):continue
+            # MkDocs numbers tab radios and code annotations by position, so an
+            # honest tab change renumbers __tabbed_N_M. Only that generated
+            # shape is exempt (the same scope ore/audit.py already ignores);
+            # every other missing fragment still fails the page (WOLFE-70).
+            if INTERNAL_ANCHOR.match(ident):continue
             missing.append(ident);continue
         node,attribute=target
         alias=soup.new_tag('span',attrs={'id':ident,'class':'ore-anchor-alias',attribute:node.get('id',''),'aria-hidden':'true'})
