@@ -59,3 +59,17 @@ def plan_version(version,registry):
     result={'version_id':version['version_id'],'entries':list(entries.values()),
             'excluded':sorted(excluded,key=lambda x:x['offer_id'])}
     return result
+
+
+def clear_wiki_only(version):
+    """A version that renders download controls is not a package-less wiki entry.
+
+    Placeholders are marked wiki_only while the state still has no offers; a
+    later directory/editorial source can attach real controls, and the page must
+    render them instead of claiming 暂无安装包 (WOLFE-70).
+    """
+    if (version.get('presentation') or {}).get('entries'):
+        meta=version.get('meta')
+        if isinstance(meta,dict):
+            meta.pop('wiki_only',None)
+    return version

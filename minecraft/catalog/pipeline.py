@@ -6,7 +6,7 @@ import json
 from .adapters import prepare_platform
 from .compile import compile_document,revision_for
 from .migrate import merge_history
-from .presentation import plan_version
+from .presentation import plan_version,clear_wiki_only
 from .store import write_snapshot
 from .validate import validate_document
 from .targets import resolve_targets
@@ -77,6 +77,7 @@ def compile_snapshot(data,destination,registry,*,platforms=PLATFORMS,history=(),
         print('CATALOG_STAGE',platform,'records',len(canonical['versions']),flush=True)
         for version in canonical['versions']:
             version['presentation']=plan_version(version,canonical['source_registry'])
+            clear_wiki_only(version)
         attach_views(canonical,data,compute_revision=False)
         canonical['revision']=revision_for(canonical)
         validate_document(canonical,revision=canonical['revision'])

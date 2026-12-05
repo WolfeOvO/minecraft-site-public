@@ -16,7 +16,7 @@ from .delivery import attach_options, load_policy
 from .directory_records import MetadataEntries, prepare_directories
 from .facts import attach_facts
 from .metadata_controls import attach_metadata_controls, compile_detail_reference
-from .presentation import plan_version
+from .presentation import plan_version,clear_wiki_only
 from .streaming import iter_array, iter_object, read_metadata
 from .targets import resolve_targets
 
@@ -405,6 +405,7 @@ def compile_platform_records(platform, data, spool, *, registry, history=(), edi
         current = compiled['versions'][0]
         attach_metadata_controls(current, landing, in_place=True)
         current['presentation'] = plan_version(current, compiled['source_registry'])
+        clear_wiki_only(current)
         used.update(compiled['source_registry'])
         spool.put('platform:' + platform, current['version_id'], current)
         offers += len(current['offers'])
