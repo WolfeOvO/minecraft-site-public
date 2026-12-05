@@ -143,6 +143,12 @@ def compile_payloads(payloads,registry,policy,*,in_place=False):
         for node in release.get('assets_files') or []:
             attach(node,'download_url','mcdwei.json',['fcl',release.get('github_url') or release.get('name'),node.get('name')],
                    'mcdwei',node.get('name'))
+    # Axolotl releases are a second launcher surface of the same upstream
+    # snapshot; every asset keeps its own control and original API URL.
+    for release in (snapshot.get('axolotl') or {}).get('versions') or []:
+        for node in release.get('assets_files') or []:
+            attach(node,'download_url','mcdwei.json',['axolotl',release.get('github_url') or release.get('name'),node.get('name')],
+                   'mcdwei',node.get('name'))
     for tool in (snapshot.get('static') or {}).get('tools') or []:
         for node in tool.get('downloads') or []:
             attach(node,'url','mcdwei.json',['tools',tool.get('name'),node.get('arch')],'mcdwei',node.get('arch'),counted=False)

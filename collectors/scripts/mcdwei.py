@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
 INDEX_TTL = 6 * 3600
-DETAIL_TTL = 3 * 86400
+DETAIL_TTL = 14 * 86400
 MIN_DELAY = .35
 
 
@@ -51,7 +51,7 @@ def _request_capture(url):
     parsed = urlsplit(url)
     allowed = {'/mcdownload/download/mcbe/list', '/mcdownload/download/mcpc/list',
                '/mcdownload/download/mcbe/download_link', '/mcdownload/download/mcpc/download_link',
-               '/mcdownload/fcl/version_list'}
+               '/mcdownload/fcl/version_list', '/mcdownload/axolotl/version_list'}
     if parsed.scheme != 'https' or parsed.netloc != urlsplit(API_BASE).netloc or parsed.path not in allowed:
         raise ValueError('outside public metadata scope')
     class NoRedirect(HTTPRedirectHandler):
@@ -116,7 +116,8 @@ def collect_snapshot(cache_path, force=False):
         except (ValueError, OSError):
             pass
     result = {'schema_version': 2, 'site': SITE, 'api_base': API_BASE, 'details': {},
-              'catalogs': {}, 'captures': {}, 'static': copy.deepcopy((old or {}).get('static', {}))}
+              'catalogs': {}, 'captures': {}, 'axolotl': {},
+              'static': copy.deepcopy((old or {}).get('static', {}))}
     last_request = None
     attempts = 0
     def request(url):
@@ -129,11 +130,15 @@ def collect_snapshot(cache_path, force=False):
     try:
         for name, url in [('mcbe', API_BASE + '/mcdownload/download/mcbe/list?all=1'),
                           ('mcpc', API_BASE + '/mcdownload/download/mcpc/list'),
-                          ('fcl', API_BASE + '/mcdownload/fcl/version_list')]:
+                          ('fcl', API_BASE + '/mcdownload/fcl/version_list'),
+                          ('axolotl', API_BASE + '/mcdownload/axolotl/version_list')]:
             previous = (old or {}).get('captures', {}).get(name, {})
             timestamp = previous.get('captured_at', previous.get('fetched_at'))
-            if not force and old and _fresh(timestamp, INDEX_TTL):
-                body = copy.deepcopy(old['fcl'] if name == 'fcl' else old['catalogs'][name])
+            # A launcher index (FCL/Axolotl) is a top-level document; the game
+            # indexes live under catalogs.
+            stored = (old.get(name) if name in ('fcl', 'axolotl') else (old or {}).get('catalogs', {}).get(name))
+            if not force and old and stored is not None and _fresh(timestamp, INDEX_TTL):
+                body = copy.deepcopy(stored)
                 capture = copy.deepcopy(previous)
             else:
                 capture = request(url)
@@ -143,6 +148,10 @@ def collect_snapshot(cache_path, force=False):
                 if not isinstance(body.get('versions'), list) or not body['versions']:
                     raise ValueError('incomplete FCL index')
                 result['fcl'] = body
+            elif name == 'axolotl':
+                if not isinstance(body.get('versions'), list) or not body['versions']:
+                    raise ValueError('incomplete Axolotl index')
+                result['axolotl'] = body
             else:
                 _catalog_rows(body, name)
                 result['catalogs'][name] = body
@@ -259,6 +268,17 @@ def validate_snapshot(snapshot):
                     raise ValueError('incomplete detail: ' + entry['request_url'])
     if not isinstance(snapshot['fcl']['versions'], list) or not snapshot['fcl']['versions']:
         raise ValueError('missing FCL versions')
+    # Axolotl is optional so a snapshot captured before the surface was wired
+    # can still be loaded; once present it must be a complete index.
+    axolotl = snapshot.get('axolotl')
+    if axolotl is not None:
+        if not isinstance(axolotl.get('versions'), list) or not axolotl['versions']:
+            raise ValueError('missing Axolotl versions')
+        for release in axolotl['versions']:
+            if (not isinstance(release.get('name'), str) or not release['name']
+                    or not isinstance(release.get('assets_files'), list)
+                    or not release['assets_files']):
+                raise ValueError('incomplete Axolotl release')
     return snapshot
 
 

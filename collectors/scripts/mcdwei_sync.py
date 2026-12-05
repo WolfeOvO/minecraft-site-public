@@ -74,6 +74,9 @@ def main(argv=None):
         atomic_json(args.output_dir / (device + '.json'), updated)
     report['fcl'] = {'releases': len(snapshot['fcl']['versions']),
                      'assets': sum(len(r['assets_files']) for r in snapshot['fcl']['versions'])}
+    axolotl = (snapshot.get('axolotl') or {}).get('versions') or []
+    report['axolotl'] = {'releases': len(axolotl),
+                         'assets': sum(len(r.get('assets_files') or []) for r in axolotl)}
     if not all(report['checks'].values()):
         raise RuntimeError('backfill verification failed: ' + json.dumps(report['checks']))
     atomic_json(args.output_dir / 'mcdwei.json', public_snapshot(snapshot))

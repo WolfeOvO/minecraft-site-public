@@ -35,6 +35,8 @@ def build_mcdwei(snapshot):
         raise ValueError('MCDownload snapshot schema_version must be 2')
     public = _sanitize(snapshot)
     pages = build_fcl_pages(public.get('fcl') or {})
+    if (public.get('axolotl') or {}).get('versions'):
+        pages.update(build_axolotl_pages(public['axolotl']))
     pages['minecraft/help/mcdownload.md'] = help_page(public)
     pages['assets/mcdwei/metadata.json'] = json.dumps(public, ensure_ascii=False, indent=2) + '\n'
     return pages
@@ -100,12 +102,85 @@ def build_fcl_pages(fcl):
     return pages
 
 
+def build_axolotl_pages(axolotl):
+    """Axolotl launcher history: one index plus one page per upstream release."""
+    releases = axolotl.get('versions') or []
+    total = sum(len(r.get('assets_files') or []) for r in releases)
+    root = 'minecraft/launchers/axolotl'
+    index = ['# Axolotl 启动器历史版本', '',
+             f'当前快照：{len(releases)} 个发布 · {total} 个资产。', '',
+             '[来源与字段说明](../../help/mcdownload.md) · [Java 启动器](../../java/index.md)', '']
+    pages = {}
+    for release in releases:
+        identity = str(release.get('github_url') or release.get('name') or '')
+        slug = re.sub(r'[^a-zA-Z0-9_-]+', '-', str(release.get('name', ''))).strip('-')[:70] or 'release'
+        suffix = hashlib.sha256(identity.encode('utf-8')).hexdigest()[:10]
+        rel = f'{root}/{slug}-{suffix}.md'
+        assets = release.get('assets_files') or []
+        info = [f'- 资产数量：{len(assets)} 个资产',
+                '- ' + _link('GitHub 原发布', release.get('github_url', '')),
+                '- 源 created_at：' + _text(bjt(release.get('created_at'))),
+                '- 源 updated_at：' + _text(bjt(release.get('updated_at')))]
+        for asset in assets:
+            info.append('- 原文件名：' + _code(asset.get('name', '')) +
+                        '；字节大小：' + _code(asset.get('size', '未知')) + ' B' +
+                        '；content_type：' + _code(asset.get('content_type', '')))
+        index += ['## Axolotl · ' + _text(release.get('name', '')), '',
+                  '!!! info "文件详情"', '',
+                  '\n'.join('    ' + line for line in info), '',
+                  f'[查看下载页 · {len(assets)} 个资产 :material-download:]({PurePosixPath(rel).name})'
+                  '{ .md-button .button-wide }', '']
+        body = ['# Axolotl · ' + _text(release.get('name', '')), '',
+                '[← 历史总览](index.md)', '',
+                '- ' + _link('GitHub 原发布', release.get('github_url', '')),
+                '- 源 created_at：' + _text(bjt(release.get('created_at'))),
+                '- 源 updated_at：' + _text(bjt(release.get('updated_at'))), '',
+                '## 下载文件', '']
+        for asset in assets:
+            name = str(asset.get('name', ''))
+            arch = _asset_arch(name)
+            body += [details(_text(name),
+                             '\n'.join(['- 原文件名：' + _code(name),
+                                        '- 架构（从文件名派生）：' + _code(arch),
+                                        '- 包类型（从扩展名派生）：' + _code(_asset_kind(name)),
+                                        '- 字节大小：' + _code(asset.get('size', '未知')) + ' B',
+                                        '- content_type：' + _code(asset.get('content_type', '')), '',
+                                        _asset_download(asset)]), open_=False), '']
+        pages[rel] = '\n'.join(body) + '\n'
+    pages[f'{root}/index.md'] = '\n'.join(index) + '\n'
+    return pages
+
+
+def _asset_arch(name):
+    for pattern, label in ((r'aarch64|arm64', 'ARM64'), (r'x86_64|amd64|x64', 'x86_64'),
+                           (r'\bi686\b|\bx86\b', 'x86'), (r'universal', '通用'), (r'\barm\b', 'ARM')):
+        if re.search(pattern, name, re.I):
+            return label
+    return '未知'
+
+
+def _asset_kind(name):
+    return re.sub(r'.*\.', '', name).lower() or '未知'
+
+
+def _asset_download(asset):
+    if 'catalog_control' in asset:
+        from .catalog.render import render_control
+        return render_control(asset['catalog_control'])
+    if __import__('os').environ.get('MINECRAFT_CATALOG'):
+        raise ValueError('Axolotl asset has no compiled catalog control')
+    return (button(_http(asset.get('download_url', '')))
+            if _http(asset.get('download_url', '')) else '_上游未提供有效下载地址。_')
+
+
 def help_page(snapshot):
     """Single home for source limitations, tools and official/fallback links."""
     static = snapshot.get('static') or {}
     tools = static.get('tools') or []
     releases = (snapshot.get('fcl') or {}).get('versions') or []
     assets = sum(len(r.get('assets_files') or []) for r in releases)
+    axolotl = (snapshot.get('axolotl') or {}).get('versions') or []
+    axolotl_assets = sum(len(r.get('assets_files') or []) for r in axolotl)
     lines = ['# MCDownload · 元数据、工具与外链', '',
              '[FCL 历史总览](../launchers/fcl/index.md) · [元数据 JSON](../../assets/mcdwei/metadata.json)', '',
              '## 字段与来源口径', '',
@@ -115,6 +190,8 @@ def help_page(snapshot):
              '- 游戏条目未提供逐文件体积或哈希；FCL 资产有各自字节大小与 content_type，但未提供哈希，不补造校验值。',
              '- FCL 架构从文件名派生，不代表已检验 APK 内容。created_at / updated_at 和根时间戳保留各自源语义。',
              f'- 当前 FCL 接口快照含 {len(releases)} 个发布、{assets} 个资产，并非官方完整历史；请在原 GitHub 发布页查询其余历史。',
+             *([f'- 当前 Axolotl 接口快照含 {len(axolotl)} 个发布、{axolotl_assets} 个资产；资产地址是上游接口给出的 gh-proxy 前缀地址，未改写也未转存。']
+               if axolotl else []),
              '- 下载保留 API 返回的原始 URL，不按上游 notice 改写镜像。链接未执行文件下载或内容校验，不能视为已验证可下载。',
              '', '## 工具与组件', '',
              f'{len(tools)} 类工具 · {sum(len(t.get("downloads") or []) for t in tools)} 个架构入口。', '',

@@ -138,6 +138,8 @@ def _launcher_block(item):
         lines.append("- **下载**：上游暂未提供")
     if abbr.upper() == "FCL":
         lines += ["", "[FCL 历史版本与全部架构](../launchers/fcl/index.md)"]
+    elif abbr.upper() == "AXOLOTL":
+        lines += ["", "[Axolotl 历史版本与全部架构](../launchers/axolotl/index.md)"]
     return "\n".join(lines)
 
 

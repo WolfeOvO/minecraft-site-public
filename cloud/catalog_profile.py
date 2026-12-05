@@ -56,7 +56,7 @@ def record_counts(path):
         'wiki_version_images.json': {'pages':('pages',)},
         'compatibility.json': {'routes':('routes',)},
         'mcdwei.json': {'details':('details',),'fcl_versions':('fcl','versions'),
-                        'tools':('static','tools')},
+                        'axolotl_versions':('axolotl','versions'),'tools':('static','tools')},
         'source_contract.json': {'platforms':('platforms',),'bindings':('platforms','*','bindings'),
                                  'observations':('platforms','*','observations')},
         'resources.json': {'forge':('forge',),'neoforge':('neoforge',),
@@ -79,7 +79,8 @@ def record_counts(path):
         }
         if path.name in snapshots:policies[path.name]=snapshots[path.name]
     elif path.name == 'snapshot.json' and 'mcdwei-v2' in path.parts:
-        policies[path.name] = {'details':('details',),'fcl_versions':('fcl','versions')}
+        policies[path.name] = {'details':('details',),'fcl_versions':('fcl','versions'),
+                               'axolotl_versions':('axolotl','versions')}
     elif path.name == 'snapshot.json' and 'mcarc_static' in path.parts:
         policies[path.name] = {'pages':('pages',),'records':('records',)}
     elif path.name == 'files.json' and 'wiki-version-images' in path.parts:

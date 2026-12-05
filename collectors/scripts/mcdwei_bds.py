@@ -79,9 +79,23 @@ def collect(cache,force=False):
    delay=.4-(time.monotonic()-_LAST)
    if delay>0:time.sleep(delay)
    _LAST=time.monotonic()
-  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept':'application/json'})
-  with urllib.request.urlopen(req,timeout=35) as r:data=json.load(r)
-  return data
+  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept':'application/json',
+   'Origin':'https://mcd.wei.qzz.io','Referer':'https://mcd.wei.qzz.io/'})
+  # The upstream async handler intermittently answers 500 or code=-1 with a
+  # dead promise; bounded retry is the documented behaviour, not a new claim.
+  problem=None
+  for attempt in range(4):
+   try:
+    with urllib.request.urlopen(req,timeout=35) as r:data=json.load(r)
+    if data.get('code')==200:return data
+    problem=RuntimeError('upstream code '+str(data.get('code')))
+   except urllib.error.HTTPError as exc:
+    if exc.code<500:raise
+    problem=exc
+   except (urllib.error.URLError,TimeoutError,ValueError) as exc:
+    problem=exc
+   time.sleep(3*(attempt+1))
+  raise problem
  saved=cache/'complete.json'
  if not force and saved.exists() and time.time()-saved.stat().st_mtime<21600:return json.loads(saved.read_text())
  listing=parse_list(request(API+'/mcdownload/download/bds/list'));atomic_json(cache/'list.json',listing);jobs=[(r['version'],platform) for r in listing['versions'] for platform in r['archs']];details={}

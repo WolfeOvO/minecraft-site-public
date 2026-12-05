@@ -27,7 +27,8 @@ def recompute_doc(doc):
     return doc
 
 def content_fingerprint(snapshot):
-    meaningful={'catalogs':{},'details':{},'fcl':snapshot.get('fcl'),'static':snapshot.get('static')}
+    meaningful={'catalogs':{},'details':{},'fcl':snapshot.get('fcl'),
+                'axolotl':snapshot.get('axolotl'),'static':snapshot.get('static')}
     for key,value in snapshot.get('catalogs',{}).items():
         meaningful['catalogs'][key]=value.get('data')
     for key,value in snapshot.get('details',{}).items():
@@ -76,8 +77,10 @@ def refresh(data_dir,cache_path,offline=False,static_path=None):
     for device,doc in docs.items():mcdwei.atomic_json(data_dir/(device+'.json'),doc)
     mcdwei.atomic_json(data_dir/'catalog.json',catalog)
     mcdwei.atomic_json(data_dir/'mcdwei.json',public)
+    axolotl=(snapshot.get('axolotl') or {}).get('versions') or []
     report={'captured_at':snapshot['captured_at'],'content_sha256':public['content_sha256'],'platforms':reports,
-            'fcl_releases':len(snapshot['fcl']['versions']),'fcl_assets':sum(len(x['assets_files']) for x in snapshot['fcl']['versions'])}
+            'fcl_releases':len(snapshot['fcl']['versions']),'fcl_assets':sum(len(x['assets_files']) for x in snapshot['fcl']['versions']),
+            'axolotl_releases':len(axolotl),'axolotl_assets':sum(len(x['assets_files']) for x in axolotl)}
     mcdwei.atomic_json(data_dir/'mcdwei-coverage.json',report)
     print(json.dumps(report,ensure_ascii=False,indent=2))
     return report
