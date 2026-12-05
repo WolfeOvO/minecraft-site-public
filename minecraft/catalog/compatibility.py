@@ -74,6 +74,11 @@ def attach_aliases(soup,contract):
                 continue
             raise ValueError('Compatibility fragment collides with another owner: '+ident)
         if target is None:
+            # MkDocs numbers tab radios by position, so any honest change to the
+            # tab tree renumbers __tabbed_* even though no content moved. The
+            # project already treats them as internal in ore/audit.py; requiring
+            # them here would forbid every structural fix (WOLFE-70).
+            if ident.startswith('__'):continue
             missing.append(ident);continue
         node,attribute=target
         alias=soup.new_tag('span',attrs={'id':ident,'class':'ore-anchor-alias',attribute:node.get('id',''),'aria-hidden':'true'})

@@ -41,6 +41,10 @@ def audit_compatibility_page(text,contract):
     for ident in contract.get('ids',[]):
         if ident=='__skip':continue
         nodes=by_id.get(ident,[])
+        if not nodes and ident.startswith('__'):
+            # Same policy as attach_aliases: auto-numbered internal anchors are
+            # not page identity, so a tab renumbering is not a regression.
+            continue
         if len(nodes)!=1:failures.append({'id':ident,'reason':'missing_or_duplicate'});continue
         node=nodes[0]
         if ident in tabs:

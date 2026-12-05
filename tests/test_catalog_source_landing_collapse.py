@@ -121,7 +121,10 @@ class SourceLandingCollapseTests(unittest.TestCase):
         for row in current['presentation']['excluded']:
             offer = excluded[row['offer_id']]
             self.assertFalse(offer['catalog_visible'])
-            self.assertEqual(offer['catalog_policy'], 'duplicate_of_source_landing')
+            # Same source, same landing page; or the mirror record that carried
+            # the identical destination and counter.
+            self.assertIn(offer['catalog_policy'],
+                          {'duplicate_of_source_landing', 'duplicate_of_same_destination'})
             self.assertEqual(offer['catalog_merged_into'], LANDING)
 
     def test_no_destination_is_offered_twice(self):

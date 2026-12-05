@@ -738,8 +738,10 @@ def platform_page(dev, doc, catalog):
         for original in originals:
             v = identity.detail(original)
             leaf_rel = f"download/{dev}/{slug}/{raw_slugs[original['v']]}.md"
-            if not v.get("offers") and (v.get("meta") or {}).get("wiki_only") and leaf_rel not in legacy_paths:
-                continue
+            # A package-less version still owns the URL it was published under:
+            # the page says no public channel carries it. Skipping the page used
+            # to drop 168 live routes (124 windows, 44 android) and the
+            # publication route gate rightly refused that (WOLFE-70).
             siblings = sibling_versions(v, originals, dev)
             version_pages.append((leaf_rel, version_page(dev, major, label(major), v, siblings)))
     written = {rel for rel, _body in version_pages}
