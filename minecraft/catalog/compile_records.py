@@ -19,6 +19,7 @@ from .metadata_controls import attach_metadata_controls, compile_detail_referenc
 from .presentation import plan_version,clear_wiki_only
 from .streaming import iter_array, iter_object, read_metadata
 from .targets import resolve_targets
+from .views import merge_member_presentation
 
 
 class SpoolMapping(Mapping):
@@ -302,7 +303,7 @@ def _release_overlays(platform, data, spool):
         original['catalog_view'] = {
             'member_ids': [v['version_id'] for v in members],
             'presentation': {'version_id': original['version_id'],
-                             'entries': [deepcopy(entry) for v in members for entry in v['presentation']['entries']],
+                             'entries': merge_member_presentation(members),
                              'excluded': [deepcopy(entry) for v in members for entry in v['presentation']['excluded']]},
             'meta': {k: deepcopy(v) for k, v in (detail.get('meta') or {}).items()
                      if k in ('display_name', 'release_identity', 'wiki_page', 'wiki_repair')},
