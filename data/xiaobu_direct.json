@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "purpose": "小布源站一次性验证换得的 CDN 直链；键=上游原始版本号 → v7a/v8a → 上游包体 label。缺失的版本/包体继续走源站入口，不影响其它条。",
+ "versions": {
+  "1.26.62.1": {
+   "v7a": {
+    "原版 (APKS)": "https://1846098926.cdn.123clouddisk.cn/1846098926/45409276",
+    "去验证版": "https://1846098926.cdn.123clouddisk.cn/1846098926/45409273",
+    "去音乐包": "https://1846098926.cdn.123clouddisk.cn/1846098926/45409275",
+    "路径修改去音乐包": "https://1846098926.cdn.123clouddisk.cn/1846098926/45409274"
+   },
+   "v8a": {
+    "原版 (APKS)": "https://1846098926.cdn.123clouddisk.cn/1846098926/45515627",
+    "去验证版": "https://1846098926.cdn.123clouddisk.cn/1846098926/45515624",
+    "去音乐包": "https://1846098926.cdn.123clouddisk.cn/1846098926/45515626",
+    "路径修改去音乐包": "https://1846098926.cdn.123clouddisk.cn/1846098926/45515625"
+   }
+  },
+  "1.26.66.1": {
+   "v7a": {
+    "原版 (APKS)": "https://dl-us.xbu.hk/be/1.26.66.1/Minecraft%20PE%201.26.66.1%20v7a%E5%8E%9F%E7%89%88.apks",
+    "去音乐包": "https://dl-us.xbu.hk/be/1.26.66.1/Minecraft%20PE%201.26.66.1%20v7a%E5%8E%BB%E9%9F%B3%E4%B9%90%E5%8C%85.apk",
+    "路径修改去音乐包": "https://dl-us.xbu.hk/be/1.26.66.1/Minecraft%20PE%201.26.66.1%20v7a%E8%B7%AF%E5%BE%84%E4%BF%AE%E6%94%B9%E5%8E%BB%E9%9F%B3%E4%B9%90%E5%8C%85.apk"
+   },
+   "v8a": {
+    "原版 (APKS)": "https://dl-us.xbu.hk/be/1.26.66.1/Minecraft%20PE%201.26.66.1%20v8a%E5%8E%9F%E7%89%88.apks",
+    "去音乐包": "https://dl-us.xbu.hk/be/1.26.66.1/Minecraft%20PE%201.26.66.1%20v8a%E5%8E%BB%E9%9F%B3%E4%B9%90%E5%8C%85.apk",
+    "路径修改去音乐包": "https://dl-us.xbu.hk/be/1.26.66.1/Minecraft%20PE%201.26.66.1%20v8a%E8%B7%AF%E5%BE%84%E4%BF%AE%E6%94%B9%E5%8E%BB%E9%9F%B3%E4%B9%90%E5%8C%85.apk"
+   }
+  }
+ },
+ "provenance": "2026-12-03 用有头 Chromium 过 Turnstile 后由 dl-gate 302 Location 取得，逐条 Range 64 字节验证 200/206。"
+}
