@@ -139,6 +139,24 @@ class SourceLandingCollapseTests(unittest.TestCase):
         self.assertIn('1.26.6501.0', text)          # the exe row is still described
         self.assertIn('2087256064', text)           # and so is the msixvc package
 
+    def test_version_with_controls_is_not_treated_as_wiki_only(self):
+        from minecraft.catalog.presentation import clear_wiki_only, plan_version
+        current = compiled()
+        current['meta'] = {'wiki_only': True, 'wiki_page': 'Test'}
+        current['presentation'] = plan_version(current, {'mcappx': {'label': 'MCAPPX'},
+                                                          'mcdwei': {'label': 'MCDownload'}})
+        self.assertTrue(current['presentation']['entries'])
+        clear_wiki_only(current)
+        self.assertNotIn('wiki_only', current['meta'])
+        self.assertEqual(current['meta']['wiki_page'], 'Test')
+
+    def test_version_without_controls_stays_wiki_only(self):
+        from minecraft.catalog.presentation import clear_wiki_only
+        version = {'v': '0.1', 'device': 'windows', 'meta': {'wiki_only': True},
+                   'offers': [], 'presentation': {'entries': []}}
+        clear_wiki_only(version)
+        self.assertTrue(version['meta']['wiki_only'])
+
     def test_directory_table_survives_for_a_real_multi_file_directory(self):
         from minecraft.catalog.render import _directory_table
         files = [{'name': 'a.apk', 'size': 1}, {'name': 'b.apk', 'size': 2}]
