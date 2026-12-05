@@ -6,8 +6,11 @@ from .compile import url_status
 
 
 def _landing_rank(offer):
-    """Prefer the source's own page record over a package rewritten onto it."""
-    return (0 if offer.get('kind')=='page' else 1,
+    """Prefer the record published by the site that owns the destination."""
+    host=str(offer.get('catalog_target') or '').lower()
+    source=str(offer.get('source') or '').lower()
+    return (0 if source and source in host else 1,
+            0 if offer.get('kind')=='page' else 1,
             0 if offer.get('scope')=='source_entry' else 1,
             str(offer.get('provider') or ''),str(offer.get('artifact') or ''))
 
@@ -19,13 +22,19 @@ def _collapse_source_landings(offers):
     build resolves to the same page. Rewriting each of them leaves the visitor
     with identical buttons (and duplicate counters) for one destination, so the
     source keeps a single visible control and the rest stay as excluded records.
+
+    The same landing page also arrives through another source record: MCDownload
+    lists the MCAPPX version page as a mirror, so one destination carried two
+    records under two roots. Keying on the destination and its counter instead
+    of on the source keeps one control per download, wherever it was recorded;
+    the losing record is excluded with its URL, counter and file facts intact.
     """
+    landings=[(index,offer) for index,offer in enumerate(offers)
+              if offer.get('catalog_scope')=='source_entry' and offer.get('catalog_target')]
+    # One control per source first: the packages of one build share the page.
     groups={}
-    for index,offer in enumerate(offers):
-        if offer.get('catalog_scope')!='source_entry' or not offer.get('catalog_target'):
-            continue
-        key=(offer.get('source'),offer['catalog_target'])
-        groups.setdefault(key,[]).append((index,offer))
+    for index,offer in landings:
+        groups.setdefault((offer.get('source'),offer['catalog_target']),[]).append((index,offer))
     for group in groups.values():
         if len(group)<2:
             continue
@@ -36,6 +45,25 @@ def _collapse_source_landings(offers):
             offer.update(catalog_visible=False,catalog_status='duplicate_source_landing',
                          catalog_policy='duplicate_of_source_landing',
                          catalog_merged_into=offer['catalog_target'])
+    # Then one control per download across sources: a mirror record that points
+    # at another source's page with the same counter is that same button.
+    def destination(offer):
+        return offer.get('catalog_target') or offer.get('url')
+    shared={}
+    for index,offer in enumerate(offers):
+        if offer.get('catalog_visible') is False or not destination(offer):
+            continue
+        shared.setdefault((destination(offer),offer.get('count_key')),[]).append((index,offer))
+    for group in shared.values():
+        if len(group)<2:
+            continue
+        keeper=min(group,key=lambda item:(_landing_rank(item[1]),item[0]))[1]
+        for _,offer in group:
+            if offer is keeper:
+                continue
+            offer.update(catalog_visible=False,catalog_status='duplicate_source_landing',
+                         catalog_policy='duplicate_of_same_destination',
+                         catalog_merged_into=destination(offer))
 
 
 def resolve_targets(version,landing,*,in_place=False):

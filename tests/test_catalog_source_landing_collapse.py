@@ -93,11 +93,25 @@ class SourceLandingCollapseTests(unittest.TestCase):
         current = compiled()
         entries = current['presentation']['entries']
         landings = [e for e in entries if e['href'] == LANDING]
-        self.assertEqual(sorted(e['source_id'] for e in landings), ['mcappx', 'mcdwei'])
-        self.assertEqual({e['path'][0] for e in landings}, {'MCAPPX', 'MCDownload'})
-        # The surviving MCAPPX control is the source's own page record.
-        mcappx = [e for e in landings if e['source_id'] == 'mcappx'][0]
-        self.assertEqual(mcappx['count_key'], '269a1d6633f95b7a')
+        # One destination, one control: the mirror record under MCDownload is
+        # the same page and the same counter, so the visitor sees it once.
+        self.assertEqual(len(landings), 1)
+        self.assertEqual(landings[0]['source_id'], 'mcappx')
+        self.assertEqual(landings[0]['path'][0], 'MCAPPX')
+        self.assertEqual(landings[0]['count_key'], '269a1d6633f95b7a')
+
+    def test_the_mirror_record_is_kept_as_excluded_evidence(self):
+        current = compiled()
+        excluded = {offer['offer_id']: offer for offer in current['offers']}
+        visible = {ident for row in current['presentation']['entries']
+                   for ident in row['offer_ids']}
+        mirrors = [offer for ident, offer in excluded.items()
+                   if offer.get('url') == LANDING and ident not in visible]
+        self.assertEqual([offer['source'] for offer in mirrors], ['mcdwei'])
+        mirror = mirrors[0]
+        self.assertFalse(mirror['catalog_visible'])
+        self.assertEqual(mirror['catalog_status'], 'duplicate_source_landing')
+        self.assertEqual(mirror['count_key'], '269a1d6633f95b7a')
 
     def test_replaced_package_records_stay_as_excluded_evidence(self):
         current = compiled()
@@ -110,9 +124,12 @@ class SourceLandingCollapseTests(unittest.TestCase):
             self.assertEqual(offer['catalog_policy'], 'duplicate_of_source_landing')
             self.assertEqual(offer['catalog_merged_into'], LANDING)
 
-    def test_no_destination_is_offered_twice_by_one_source(self):
+    def test_no_destination_is_offered_twice(self):
         entries = compiled()['presentation']['entries']
-        seen = {(row['source_id'], row['href']) for row in entries}
+        # The count identity is part of the download's identity: the same page
+        # behind the same counter may not become a second button, whatever
+        # source record carried it.
+        seen = {(row['href'], row['count_key']) for row in entries}
         self.assertEqual(len(seen), len(entries))
 
     def test_rendered_page_has_one_button_per_destination_and_no_single_option_tabs(self):
@@ -138,6 +155,36 @@ class SourceLandingCollapseTests(unittest.TestCase):
         self.assertNotIn('目录文件详情', text)
         self.assertIn('1.26.6501.0', text)          # the exe row is still described
         self.assertIn('2087256064', text)           # and so is the msixvc package
+        # The file's size and both timestamps appear once, not twice.
+        self.assertEqual(text.count('918251800'), 1)
+        self.assertEqual(text.count('2087256064'), 1)
+
+    def test_a_lone_file_records_its_fields_once(self):
+        from minecraft.catalog.render import _facts
+        entry = {'file_facts': [{'item': {'name': 'Folder', 'type': 'folder'},
+                                 'files': [{'name': 'real.ipa', 'size': 42,
+                                            'modified': 'm', 'created': 'c'}]}]}
+        text = _facts(entry)
+        self.assertNotIn('目录文件详情', text)
+        # The folder entry above does not describe real.ipa, so its fields stay.
+        self.assertIn('real.ipa', text)
+        self.assertEqual(text.count('real.ipa'), 1)
+
+    def test_a_multi_file_listing_keeps_its_block_without_repeating_the_row_above(self):
+        from minecraft.catalog.render import _facts
+        entry = {'file_facts': [{'item': {'name': 'a.exe', 'size': 1},
+                                 'files': [{'name': 'a.exe', 'size': 1,
+                                            'modified': 'm', 'created': 'c'},
+                                           {'name': 'b.msixvc', 'size': 2,
+                                            'modified': 'm2', 'created': 'c2'},
+                                           {'name': 'c.appx', 'size': 3,
+                                            'modified': 'm3', 'created': 'c3'}]}]}
+        text = _facts(entry)
+        # The item itself is not listed a second time; its siblings still are.
+        self.assertIn('目录文件详情（已记录 2 项）', text)
+        self.assertEqual(text.count('a.exe'), 1)
+        self.assertIn('b.msixvc', text)
+        self.assertIn('c.appx', text)
 
     def test_version_with_controls_is_not_treated_as_wiki_only(self):
         from minecraft.catalog.presentation import clear_wiki_only, plan_version
@@ -159,10 +206,15 @@ class SourceLandingCollapseTests(unittest.TestCase):
 
     def test_directory_table_survives_for_a_real_multi_file_directory(self):
         from minecraft.catalog.render import _directory_table
-        files = [{'name': 'a.apk', 'size': 1}, {'name': 'b.apk', 'size': 2}]
+        files = [{'name': 'a.apk', 'size': 1}, {'name': 'b.apk', 'size': 2},
+                 {'name': 'c.apk', 'size': 3}]
         self.assertIn('已记录 2 项', _directory_table(files, {'a.apk'}))
         self.assertEqual(_directory_table([{'name': 'a.apk', 'size': 1}], {'a.apk'}), '')
-        self.assertIn('已记录 1 项', _directory_table([{'name': 'a.apk', 'size': 1}], set()))
+        # One file is never a collapsed "目录文件详情" block, but its own row
+        # still has to reach the page when nothing above described it.
+        lone = _directory_table([{'name': 'a.apk', 'size': 1}], set())
+        self.assertNotIn('目录文件详情', lone)
+        self.assertIn('a.apk', lone)
 
 
 if __name__ == '__main__':

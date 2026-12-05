@@ -15,27 +15,32 @@ def _file_stamp(path):
     return (stat.st_dev,stat.st_ino,stat.st_mode,stat.st_size,stat.st_mtime_ns,stat.st_ctime_ns)
 
 
+_HEADERS=['文件名','字节大小','修改时间','创建时间']
+
+
 def _directory_table(objects,shown=()):
-    """List sibling files only; a lone row just repeats the facts above it."""
+    """List sibling files; never restate a file that is already described above."""
     if not objects:
         return ''
-    files=[]
-    for obj in objects:
-        cells=[obj.get('relative_path') or obj.get('name') or '',
-               obj.get('size') if obj.get('size') is not None else '—',
-               obj.get('modified') or '—',obj.get('created') or '—']
-        files.append('<tr>'+''.join('<td>'+_text(cell)+'</td>' for cell in cells)+'</tr>')
-    if len(files)==1:
-        only=objects[0]
-        name=str(only.get('relative_path') or only.get('name') or '')
-        if name and name in shown:
-            # A one-file "directory" is the file already described above; the
-            # table adds a header row and nothing else (user 2026-12-04).
-            return ''
+    rows=[[obj.get('relative_path') or obj.get('name') or '',
+           obj.get('size') if obj.get('size') is not None else '—',
+           obj.get('modified') or '—',obj.get('created') or '—'] for obj in objects]
+    # The file named in the facts above is already described there; listing it
+    # again is what made a one-file "directory" repeat itself (WOLFE-70).
+    known={str(value) for value in shown}
+    rows=[cells for cells in rows if str(cells[0]) not in known]
+    if not rows:
+        return ''
+    head=('<thead><tr>'+''.join('<th>'+label+'</th>' for label in _HEADERS)+'</tr></thead>')
+    body=''.join('<tr>'+''.join('<td>'+_text(cell)+'</td>' for cell in cells)+'</tr>' for cells in rows)
+    if len(rows)==1:
+        # One recorded file is stated once, as the file's own facts. A collapsed
+        # "目录文件详情（已记录 1 项）" block belongs to a listing, not to one file.
+        return ('<table class="mc-file-facts-table" aria-label="目录内文件信息">'
+                +head+'<tbody>'+body+'</tbody></table>')
     return ('<details class="mc-file-facts-disclosure"><summary>目录文件详情（已记录 '
-        +str(len(files))+' 项）</summary><table class="mc-file-facts-table"><thead><tr>'
-        +''.join('<th>'+label+'</th>' for label in ['文件名','字节大小','修改时间','创建时间'])
-        +'</tr></thead><tbody>'+''.join(files)+'</tbody></table></details>')
+        +str(len(rows))+' 项）</summary><table class="mc-file-facts-table">'+head
+        +'<tbody>'+body+'</tbody></table></details>')
 
 
 def _payload_stamp(catalog):

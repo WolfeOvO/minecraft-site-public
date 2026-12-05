@@ -84,6 +84,9 @@ def collapse_directory_facts(body):
         return body
     table = re.search(r'<tbody\b[^>]*>(.*?)</tbody>', body, re.S)
     count = len(re.findall(r'<tr\b', table[1])) if table else 0
+    if count <= 1:
+        # One file needs no "目录文件详情（已记录 1 项）" wrapper (WOLFE-70).
+        return body
     return ('<details class="mc-file-facts-disclosure"><summary>目录文件详情（已记录 '
             + str(count) + ' 项）</summary>' + body + '</details>')
 
