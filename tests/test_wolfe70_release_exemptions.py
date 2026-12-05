@@ -11,11 +11,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class InternalAnchorTests(unittest.TestCase):
-    def test_only_generated_tab_and_code_ids_are_exempt(self):
-        for ident in ('__tabbed_1_1', '__tabbed_12_3', '__code_0', '__code_7'):
+    def test_only_generated_ids_are_exempt(self):
+        for ident in ('__tabbed_1_1', '__tabbed_12_3', '__code_0', '__code_7',
+                      '__channel_37f7b18350ba54f9___tabbed_2_1',
+                      '__directory_e0d0d0_1', '__directory_ff0d0f0ff_3'):
             self.assertIsNotNone(INTERNAL_ANCHOR.match(ident), ident)
         for ident in ('__tabbed_', '__tabbed_x_1', 'tabbed_1_1', '__custom_anchor',
-                      '__tabbed_1_1x', 'content', '__skip'):
+                      '__tabbed_1_1x', 'content', '__skip',
+                      '__channel_short___tabbed_1_1', '__directory_XYZ_1',
+                      '__channel_37f7b18350ba54f9___custom_1'):
             self.assertIsNone(INTERNAL_ANCHOR.match(ident), ident)
 
     def test_a_missing_hand_written_anchor_still_fails_the_page(self):

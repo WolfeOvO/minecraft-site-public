@@ -5,9 +5,17 @@ import re
 from bs4 import BeautifulSoup
 
 
-# MkDocs-generated ids: __tabbed_<set>_<option>, __code_<n>. Nothing else is
-# allowed to disappear: a hand-written anchor is page identity.
-INTERNAL_ANCHOR = re.compile(r'^__(?:tabbed|code)_\d+(?:_\d+)?$')
+# Every id in this list is produced by the generator from a position or a hash,
+# never written by hand: MkDocs' tab radios (__tabbed_<set>_<option>, and the
+# channel-namespaced __channel_<16 hex>_ variant), code annotations (__code_<n>)
+# and directory anchors (__directory_<hash>_<n>). Only these may disappear;
+# any other anchor is page identity and must still resolve.
+INTERNAL_ANCHOR = re.compile(
+    r'^__(?:'
+    r'(?:channel_[0-9a-f]{16}_+)?tabbed_\d+_\d+'
+    r'|code_\d+'
+    r'|directory_[0-9a-f]+_\d+'
+    r')$')
 
 
 def tab_paths(soup):
