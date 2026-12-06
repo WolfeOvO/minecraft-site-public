@@ -1,0 +1,167 @@
+name: Full cloud source and publication chain
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Source refresh scope
+        type: choice
+        options: [offline, hot, full, publish-existing]
+        default: offline
+      publish:
+        description: Publish verified cloud output after explicit handoff
+        type: boolean
+        default: false
+      state_tag:
+        description: Immutable last successful source state release
+        default: latest
+      migration:
+        description: Explicit first catalog cutover from the pinned migration lock
+        type: boolean
+        default: false
+      source_run:
+        description: Successful producer run for publish-existing mode
+        default: ''
+permissions:
+  contents: write
+  checks: read
+  actions: read
+concurrency:
+  group: complete-game-cloud-chain
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.event_name != 'schedule' || vars.CATALOG_MAINTENANCE != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      ORE_WORKERS: '1'
+      PYTHONUNBUFFERED: '1'
+      SITE_BASE: /gamelib
+      MINECRAFT_DATA: /srv/mc/sources/data
+      GH_TOKEN: ${{ github.token }}
+      STATE_TAG: ${{ inputs.state_tag || 'latest' }}
+      CATALOG_LATEST_CAS: ${{ vars.CATALOG_LATEST_CAS }}
+
+      REFRESH_MODE: ${{ inputs.mode || (github.event.schedule == '0 1 * * *' && 'full' || 'hot') }}
+      PUBLISH_OUTPUT: ${{ inputs.publish || github.event_name == 'schedule' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: cloud/requirements.txt
+      - run: python -m pip install -r cloud/requirements.txt
+      - name: Unit and edge security contracts
+        run: |
+          python -m unittest discover -s tests -v
+          node --test cloud/edge/worker.test.mjs tests/test_edge_anchor.test.mjs
+      - name: Pin publication base and ready source transaction
+        if: inputs.mode != 'publish-existing'
+        run: |
+          python - <<'PY'
+          import json,os,subprocess,hashlib
+          from pathlib import Path
+          Path('bootstrap').mkdir()
+          repo=os.environ['GITHUB_REPOSITORY']
+          base=json.loads(subprocess.check_output(['gh','api','repos/'+repo+'/git/ref/heads/pages-release'],text=True))['object']['sha']
+          if '${{ inputs.migration }}'=='true':
+              lock=json.loads(Path('catalog/migration-lock.json').read_text())
+              if base!=lock['publication_commit']:raise ValueError('Migration publication base changed')
+              tag,expected=lock['release'],lock['source_state_sha256']
+          else:
+              from cloud.select_state import select
+              row=select();tag,expected=row['state_tag'],row['state_sha256']
+              if row['ready']['publication_commit']!=base:raise ValueError('Source state and publication diverged')
+          subprocess.run(['gh','release','download',tag,'--repo',repo,'--pattern','source-state.tar.gz','--dir','bootstrap'],check=True)
+          with Path('bootstrap/source-state.tar.gz').open('rb') as stream:actual=hashlib.file_digest(stream,'sha256').hexdigest()
+          if actual!=expected:raise ValueError('Immutable source digest mismatch')
+          with Path(os.environ['GITHUB_ENV']).open('a') as stream:stream.write('BASE_PUBLICATION='+base+'\n')
+          PY
+          sudo mkdir -p /data
+          sudo chown "$(id -u):$(id -g)" /data
+      - name: Execute source transaction on hosted runner
+        if: inputs.mode != 'publish-existing'
+        run: python cloud/runtime.py --state bootstrap/source-state.tar.gz --mode "$REFRESH_MODE"
+      - name: Compile authoritative catalog before rendering
+        if: inputs.mode != 'publish-existing'
+        run: python cloud/compile_catalog.py --data /srv/mc/sources/data --output build/canonical
+      - name: Two clean source-only native and Ore builds
+        if: inputs.mode != 'publish-existing'
+        run: python cloud/reproduce_catalog.py --catalog build/canonical
+      - name: Replay all 3718 sealed editorial pages including the five repairs
+        if: inputs.mode != 'publish-existing'
+        run: python cloud/replay_editorial.py --catalog build/canonical --expected-pages 3718 --output build/editorial-replay.json
+      - name: Independently audit every source and compatibility identity
+        if: inputs.mode != 'publish-existing'
+        run: python cloud/audit_catalog.py --catalog build/canonical
+      - name: Seal complete outputs and next source transaction
+        if: inputs.mode != 'publish-existing'
+        run: |
+          python - <<'PY'
+          from cloud.runtime import pack_state
+          pack_state('build/source-state.tar.gz')
+          PY
+          python cloud/seal_catalog.py --catalog build/canonical --base "$BASE_PUBLICATION"
+      - name: Resolve exact existing successful producer
+        if: inputs.mode == 'publish-existing'
+        env:
+          SOURCE_RUN: ${{ inputs.source_run }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          producer=os.environ['SOURCE_RUN']
+          assert producer.isdigit(), 'Exact producer run required'
+          run=json.loads(subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/runs/'+producer],text=True))
+          assert run['conclusion']=='success' and run['path']=='.github/workflows/full-cloud-chain.yml'
+          assert run['head_repository']['full_name']==os.environ['GITHUB_REPOSITORY']
+          Path('producer.json').write_text(json.dumps(run))
+          print('VERIFIED_PRODUCER',run['id'],run['head_sha'])
+          PY
+      - uses: actions/download-artifact@v4
+        if: inputs.mode == 'publish-existing'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run }}
+          name: complete-cloud-transaction-${{ inputs.source_run }}
+          path: build
+      - name: Restore sealed existing artifact without regeneration
+        if: inputs.mode == 'publish-existing'
+        run: python cloud/restore_transaction.py --producer producer.json
+
+      - name: Publish hash-sealed GitHub branch for Cloudflare native build
+        if: inputs.publish || github.event_name == 'schedule'
+        run: |
+          gh auth setup-git
+          python cloud/publish_branch.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: complete-cloud-transaction-${{ github.run_id }}
+          path: |
+            build/live.tar.gz
+            build/manifest.json
+            build/source-state.tar.gz
+            build/transaction.json
+            build/verification.json
+            build/auxiliary.tar.gz
+            build/catalog-state.tar.gz
+            build/catalog-manifest.json
+            build/*audit.json
+            build/catalog-validation.json
+            build/editorial-replay.json
+            build/reproducibility.json
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: complete-cloud-evidence-${{ github.run_id }}
+          path: |
+            build/source-evidence/
+            build/full/ore-evidence/*.json
+            build/*audit.json
+            build/editorial-replay.json
+          retention-days: 7
+          if-no-files-found: warn

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.21.130.22",
+      "channel": "preview",
+      "route": "download/windows/1-21/1-21-130-22/index.html",
+      "publication_sha256": "38b8b8655976314b28075c65646d86545e7626a038b81566e536ce4807ae75ea",
+      "offers": [
+        {
+          "source_id": "mcdwei",
+          "url": "https://www.mcappx.com/bedrock/1.21/1.21.130.22/",
+          "count_key": "e76fc6e8ed61821c",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "MCAPPX 下载页"
+            ],
+            "label": "1.21.130.22 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "http://assets1.xboxlive.cn/3/9c302a78-01ec-4b9a-9d2e-bb845890deca/98bd2335-9b01-4e4c-bd05-ccc01614078b/1.21.13022.0.45387b4a-baa2-4b8c-857f-e254e54c2cdb/Microsoft.MinecraftWindowsBeta_1.21.13022.0_x64__8wekyb3d8bbwe.msixvc",
+          "count_key": "52fb4d83586284a1",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "Xbox Live"
+            ],
+            "label": "1.21.130.22 · 1.66 GB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://1817430.share.123pan.cn/123pan/gZD9-UQGlv",
+          "count_key": "c3e2038583172f91",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "123 盘（exe）"
+            ],
+            "label": "1.21.130.22 · 746.13 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://yun.139.com/shareweb/#/w/i/2yA8F0iw4kg5l",
+          "count_key": "999c50c48d98d66f",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "移动云盘",
+              "分享页"
+            ],
+            "label": "1.21.130.22 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yA8F0iw4kg5l",
+          "count_key": "ec64d027dfac950f",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "移动云盘",
+              "本站解析页"
+            ],
+            "label": "1.21.130.22 0"
+          }
+        },
+        {
+          "source_id": "mcappx",
+          "url": "https://www.mcappx.com/bedrock/1.21/1.21.130.22/",
+          "count_key": "e76fc6e8ed61821c",
+          "presentation": {
+            "source_label": "MCAPPX",
+            "ancestors": [
+              "MCAPPX"
+            ],
+            "label": "1.21.130.22 0"
+          }
+        },
+        {
+          "source_id": "gdklinks",
+          "url": "http://assets1.xboxlive.com/3/9c302a78-01ec-4b9a-9d2e-bb845890deca/98bd2335-9b01-4e4c-bd05-ccc01614078b/1.21.13022.0.45387b4a-baa2-4b8c-857f-e254e54c2cdb/Microsoft.MinecraftWindowsBeta_1.21.13022.0_x64__8wekyb3d8bbwe.msixvc",
+          "count_key": "99cac475d16bf95a",
+          "presentation": {
+            "source_label": "MCBED Archiver GDK",
+            "ancestors": [
+              "MCBED Archiver GDK",
+              "默认"
+            ],
+            "label": "1.21.130.22 · 1.66 GB 0"
+          }
+        },
+        {
+          "source_id": "gdklinks",
+          "url": "http://assets2.xboxlive.com/3/9c302a78-01ec-4b9a-9d2e-bb845890deca/98bd2335-9b01-4e4c-bd05-ccc01614078b/1.21.13022.0.45387b4a-baa2-4b8c-857f-e254e54c2cdb/Microsoft.MinecraftWindowsBeta_1.21.13022.0_x64__8wekyb3d8bbwe.msixvc",
+          "count_key": "61f78a07ee8e10de",
+          "presentation": {
+            "source_label": "MCBED Archiver GDK",
+            "ancestors": [
+              "MCBED Archiver GDK",
+              "CDN 2"
+            ],
+            "label": "1.21.130.22 · 1.66 GB 0"
+          }
+        },
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/beta?v=1.21.130.22",
+          "count_key": "fdf22f460b0e04f9",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.21.130.22 0"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "22w45a",
+      "channel": "snapshot",
+      "route": "download/java/snapshots-2022/22w45a/index.html",
+      "publication_sha256": "8355a9cfd602a09aeff2bfbc162c9332b56a5512ddb282c5beb9fa46eb0d7d42",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/4868ad0188d9349ef58fdbea5bf9afc0f942c0b4/client.jar",
+          "count_key": "8596bce83c5f626b",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "22w45a · 21.64 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/d98f05500b14a8884b85e71be9fa1ef0d261029a/server.jar",
+          "count_key": "6a32920e55d31185",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "22w45a · 44.91 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/22w45a/client",
+          "count_key": "732d372d079d892f",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "22w45a · 21.64 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/22w45a/server",
+          "count_key": "34f7a052c609ba14",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "22w45a · 44.91 MB 0"
+          }
+        },
+        {
+          "source_id": "fastmirror",
+          "url": "https://download.fastmirror.net/download/Vanilla/22w45a/snapshot",
+          "count_key": "771b77e01b373cd9",
+          "presentation": {
+            "source_label": "FastMirror 无极镜像",
+            "ancestors": [
+              "FastMirror 无极镜像"
+            ],
+            "label": "22w45a · 44.91 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

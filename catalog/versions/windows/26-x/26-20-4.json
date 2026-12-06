@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "26.20.4",
+      "channel": "release",
+      "route": "download/windows/26-x/26-20-4/index.html",
+      "publication_sha256": "3a9d87c91751e13385e9c62ec03fc3b80d3ccaeb361596932533909161a6b9be",
+      "offers": [
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/stable?v=1.26.20.4",
+          "count_key": "252c5cb92e05d49a",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.26.20.4 0"
+          }
+        },
+        {
+          "source_id": "nullatom",
+          "url": "https://res.nullatom.com/Minecraft/UWP/1.26.2004.0.Appx",
+          "count_key": "46d8a4016b11f55a",
+          "presentation": {
+            "source_label": "NullAtom",
+            "ancestors": [
+              "NullAtom"
+            ],
+            "label": "1.26.2004.0 · 773.99 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

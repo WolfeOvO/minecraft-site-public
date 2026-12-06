@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "16w39a",
+      "channel": "snapshot",
+      "route": "download/java/snapshots-2016/16w39a/index.html",
+      "publication_sha256": "151cca84b0581f3fe6c0f8bfc943668f6661bd5e8c2f0827da24d2b3a5c1f011",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/ebfc3681ad92d9d200232f913645411728f45dc6/client.jar",
+          "count_key": "05568a20d08fc886",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "16w39a · 8.82 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/f5e840e9f37ae7f50c9c979669279bcc68c91fa7/server.jar",
+          "count_key": "313169e362062583",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "16w39a · 9.24 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/16w39a/client",
+          "count_key": "83a0b9cc4e6078f8",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "16w39a · 8.82 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/16w39a/server",
+          "count_key": "bde37965cc37020a",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "16w39a · 9.24 MB 0"
+          }
+        },
+        {
+          "source_id": "fastmirror",
+          "url": "https://download.fastmirror.net/download/Vanilla/16w39a/snapshot",
+          "count_key": "51b03e7cc93557a0",
+          "presentation": {
+            "source_label": "FastMirror 无极镜像",
+            "ancestors": [
+              "FastMirror 无极镜像"
+            ],
+            "label": "16w39a · 9.24 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

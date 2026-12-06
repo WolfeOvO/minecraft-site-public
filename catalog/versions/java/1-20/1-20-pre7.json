@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.20-pre7",
+      "channel": "snapshot",
+      "route": "download/java/1-20/1-20-pre7/index.html",
+      "publication_sha256": "f525cf8c4a74daa11686411f0655d4c5c73ab8a49a739cf50840b581982659d9",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/30d5c2f0f3b10ca0eb7df3ef566eab4fe3bed672/client.jar",
+          "count_key": "de50a706644f4584",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "1.20-pre7 · 21.96 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/ed6ddd61aeb1f529ef626fae9bcb0a5f51491f71/server.jar",
+          "count_key": "9fa66fefcc726296",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "1.20-pre7 · 45.57 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.20-pre7/client",
+          "count_key": "1d70816eb1b0448f",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "1.20-pre7 · 21.96 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.20-pre7/server",
+          "count_key": "a23cc68a4f437fda",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "1.20-pre7 · 45.57 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

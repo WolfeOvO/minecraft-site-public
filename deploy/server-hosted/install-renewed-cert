@@ -1,0 +1,20 @@
+#!/bin/bash
+set -euo pipefail
+# Refuse to run outside the intended host: set MC_BUILD_HOST to your build host's
+# short hostname (the caller supplies it via the ACME deploy hook environment).
+[ "$(hostname)" = "${MC_BUILD_HOST:?MC_BUILD_HOST required}" ]
+kind=${1:?main or backup required}
+case "$kind" in main|backup) ;; *) exit 2 ;; esac
+base=/srv/mc/build-server/nginx/ssl
+stage=$(mktemp -d /srv/mc/build-server/tmp/tls.XXXXXXXX)
+trap 'rm -rf -- "$stage"' EXIT HUP INT TERM
+chmod 700 "$stage"
+tar -C "$stage" -xf -
+openssl x509 -in "$stage/fullchain.pem" -noout -checkend 86400 >/dev/null
+cert_pub=$(openssl x509 -in "$stage/fullchain.pem" -pubkey -noout | openssl pkey -pubin -outform DER | sha256sum)
+key_pub=$(openssl pkey -in "$stage/privkey.pem" -pubout -outform DER | sha256sum)
+[ "$cert_pub" = "$key_pub" ]
+install -m 644 "$stage/fullchain.pem" "$base/$kind/fullchain.pem"
+install -m 600 "$stage/privkey.pem" "$base/$kind/privkey.pem"
+nginx -t
+systemctl reload nginx

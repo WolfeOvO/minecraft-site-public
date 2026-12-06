@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.13.2",
+      "channel": "release",
+      "route": "download/java/1-13/1-13-2/index.html",
+      "publication_sha256": "9da2c79d5b56229d100a9e9e6ead7f783e45b0e9c16938ca828a198b5c17810a",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/30bfe37a8db404db11c7edf02cb5165817afb4d9/client.jar",
+          "count_key": "d2d4e8c83250150c",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "1.13.2 · 15.34 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/3737db93722a9e39eeada7c27e7aca28b144ffa7/server.jar",
+          "count_key": "29382ae9eb0d5208",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "1.13.2 · 32.27 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.13.2/client",
+          "count_key": "cfa26b420a57070f",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "1.13.2 · 15.34 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.13.2/server",
+          "count_key": "c22fc360e035323c",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "1.13.2 · 32.27 MB 0"
+          }
+        },
+        {
+          "source_id": "fastmirror",
+          "url": "https://download.fastmirror.net/download/Vanilla/1.13.2/release",
+          "count_key": "30b097c7ef7dcb1a",
+          "presentation": {
+            "source_label": "FastMirror 无极镜像",
+            "ancestors": [
+              "FastMirror 无极镜像"
+            ],
+            "label": "1.13.2 · 32.27 MB 0"
+          }
+        },
+        {
+          "source_id": "github_java_archive",
+          "url": "https://github.com/MagicDippyEgg/Minecraft-Version-Archive/releases/download/1.13.2/client.jar",
+          "count_key": "48375b18e2e697c5",
+          "presentation": {
+            "source_label": "GitHub Java 保存镜像",
+            "ancestors": [
+              "GitHub Java 保存镜像",
+              "MagicDippyEgg · 客户端 JAR"
+            ],
+            "label": "1.13.2 · 15.34 MB 0"
+          }
+        },
+        {
+          "source_id": "github_java_archive",
+          "url": "https://github.com/MagicDippyEgg/Minecraft-Version-Archive/releases/download/1.13.2/server.jar",
+          "count_key": "671756f7ec796542",
+          "presentation": {
+            "source_label": "GitHub Java 保存镜像",
+            "ancestors": [
+              "GitHub Java 保存镜像",
+              "MagicDippyEgg · 服务端 JAR"
+            ],
+            "label": "1.13.2 · 32.27 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

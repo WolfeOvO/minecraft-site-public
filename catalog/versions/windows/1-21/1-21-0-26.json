@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.21.0.26",
+      "channel": "preview",
+      "route": "download/windows/1-21/1-21-0-26/index.html",
+      "publication_sha256": "ac5a00aee566c85fa90a605990a1c57d8c8064751d957debf1bd7cca6d9c394e",
+      "offers": [
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/s/5zbT7",
+          "count_key": "921b450bcef26723",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "x64"
+            ],
+            "label": "1.21.0.26 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/s/5zbT7",
+          "count_key": "921b450bcef26723",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "x86"
+            ],
+            "label": "1.21.0.26 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://1817430.share.123pan.cn/123pan/gZD9-aWCSv",
+          "count_key": "553c4f3f612f2f4f",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "x64",
+              "123 盘（appx）"
+            ],
+            "label": "1.21.0.26 · 1.06 GB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://yun.139.com/shareweb/#/w/i/2yA8GaoEBCXy6",
+          "count_key": "07c00ea8f1e1a5e6",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "x64",
+              "移动云盘",
+              "分享页"
+            ],
+            "label": "1.21.0.26 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yA8GaoEBCXy6",
+          "count_key": "88875a17fa67dede",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "x64",
+              "移动云盘",
+              "本站解析页"
+            ],
+            "label": "1.21.0.26 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://1817430.share.123pan.cn/123pan/gZD9-RqaSv",
+          "count_key": "abbe5aa673db60dd",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "x86",
+              "123 盘（appx）"
+            ],
+            "label": "1.21.0.26 · 1.05 GB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://yun.139.com/shareweb/#/w/i/2yA8xELhr0S84",
+          "count_key": "453af723b4d71f8c",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "x86",
+              "移动云盘",
+              "分享页"
+            ],
+            "label": "1.21.0.26 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yA8xELhr0S84",
+          "count_key": "9a4b6c8ae1b11008",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "x86",
+              "移动云盘",
+              "本站解析页"
+            ],
+            "label": "1.21.0.26 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://www.mcappx.com/bedrock/1.21/1.21.0.26/",
+          "count_key": "16b6c1255ee6d17c",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "通用"
+            ],
+            "label": "1.21.0.26 0"
+          }
+        },
+        {
+          "source_id": "mcappx",
+          "url": "https://www.mcappx.com/bedrock/1.21/1.21.0.26/",
+          "count_key": "16b6c1255ee6d17c",
+          "presentation": {
+            "source_label": "MCAPPX",
+            "ancestors": [
+              "MCAPPX"
+            ],
+            "label": "1.21.0.26 0"
+          }
+        },
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/beta?v=1.21.0.26",
+          "count_key": "618e43016a00e2ab",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.21.0.26 0"
+          }
+        },
+        {
+          "source_id": "ganquan",
+          "url": "https://www.123912.com/s/ToF9-JW5w3",
+          "count_key": "766b7dbc1878cc81",
+          "presentation": {
+            "source_label": "甘泉",
+            "ancestors": [
+              "甘泉"
+            ],
+            "label": "1.21.0.26 · 1.06 GB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

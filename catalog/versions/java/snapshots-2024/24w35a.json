@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "24w35a",
+      "channel": "snapshot",
+      "route": "download/java/snapshots-2024/24w35a/index.html",
+      "publication_sha256": "2f90ea0798debd60ce622a8a3cde7b30771645b5bc30eb1d05afff1b1fb9213d",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/23e08d90ceee1b4c8864946479a766e7074f449f/client.jar",
+          "count_key": "b95890fb15217ae8",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "24w35a · 26.03 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/93d259fdba93aa7d3c1763cfb0136295087e0de3/server.jar",
+          "count_key": "e547a5a1c7f461a5",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "24w35a · 53.22 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/24w35a/client",
+          "count_key": "461c6f0c9a7411dd",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "24w35a · 26.03 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/24w35a/server",
+          "count_key": "e83457028a28e144",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "24w35a · 53.22 MB 0"
+          }
+        },
+        {
+          "source_id": "fastmirror",
+          "url": "https://download.fastmirror.net/download/Vanilla/24w35a/snapshot",
+          "count_key": "2eb3d01d46e994bf",
+          "presentation": {
+            "source_label": "FastMirror 无极镜像",
+            "ancestors": [
+              "FastMirror 无极镜像"
+            ],
+            "label": "24w35a · 53.22 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

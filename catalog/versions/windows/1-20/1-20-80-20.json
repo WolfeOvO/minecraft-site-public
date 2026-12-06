@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.20.80.20",
+      "channel": "preview",
+      "route": "download/windows/1-20/1-20-80-20/index.html",
+      "publication_sha256": "2420ba8d1dd000ed5321ff4e41600713a615aa0202768c3d6e22d224c55c3913",
+      "offers": [
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/s/33jhP",
+          "count_key": "bbc54b802099431b",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "x64"
+            ],
+            "label": "1.20.80.20 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/s/33jhP",
+          "count_key": "bbc54b802099431b",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "x86"
+            ],
+            "label": "1.20.80.20 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://sdyueqian-my.sharepoint.cn/:u:/g/personal/admin_sdyueqian_partner_onmschina_cn/Eaj3uhnszCxDrw3F-nUE8eUBn87yAcV80LJXKxTB4DD5ew?download=1",
+          "count_key": "f7f028d0063b2267",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "通用"
+            ],
+            "label": "1.20.8020.0 · 911.5 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://sdyueqian-my.sharepoint.cn/:f:/g/personal/admin_sdyueqian_partner_onmschina_cn/EjYDcFokdMlDkepAHe2GfUsBFbWNyrO2EvNLw_14rY2KHQ",
+          "count_key": "59b9e5b3a337b5be",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "通用"
+            ],
+            "label": "1.20.8020.0 · 911.5 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://1817430.share.123pan.cn/123pan/gZD9-QsqUv",
+          "count_key": "fbd270c9bf5c39a9",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "x64",
+              "123 盘（appx）"
+            ],
+            "label": "1.20.80.20 · 911.45 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://yun.139.com/shareweb/#/w/i/2yA8ydNKSviep",
+          "count_key": "6fe7dc8a7117f888",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "x64",
+              "移动云盘",
+              "分享页"
+            ],
+            "label": "1.20.80.20 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yA8ydNKSviep",
+          "count_key": "85a9cc63ea390a83",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "x64",
+              "移动云盘",
+              "本站解析页"
+            ],
+            "label": "1.20.80.20 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://1817430.share.123pan.cn/123pan/gZD9-HVClv",
+          "count_key": "008de600dcd78056",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "x86",
+              "123 盘（appx）"
+            ],
+            "label": "1.20.80.20 · 900.57 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://yun.139.com/shareweb/#/w/i/2yA8y4N552j9j",
+          "count_key": "382a24d07a2e4db7",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "x86",
+              "移动云盘",
+              "分享页"
+            ],
+            "label": "1.20.80.20 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yA8y4N552j9j",
+          "count_key": "981c652f2f2d2044",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "x86",
+              "移动云盘",
+              "本站解析页"
+            ],
+            "label": "1.20.80.20 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://www.mcappx.com/bedrock/1.20/1.20.80.20/",
+          "count_key": "c00067678413e82c",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "通用"
+            ],
+            "label": "1.20.80.20 0"
+          }
+        },
+        {
+          "source_id": "mcappx",
+          "url": "https://www.mcappx.com/bedrock/1.20/1.20.80.20/",
+          "count_key": "c00067678413e82c",
+          "presentation": {
+            "source_label": "MCAPPX",
+            "ancestors": [
+              "MCAPPX"
+            ],
+            "label": "1.20.80.20 0"
+          }
+        },
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/beta?v=1.20.80.20",
+          "count_key": "153d7a2645604bad",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.20.80.20 0"
+          }
+        },
+        {
+          "source_id": "ganquan",
+          "url": "https://www.123912.com/s/ToF9-aC5w3",
+          "count_key": "061a1f72cabec0ab",
+          "presentation": {
+            "source_label": "甘泉",
+            "ancestors": [
+              "甘泉"
+            ],
+            "label": "1.20.80.20 · 911.45 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

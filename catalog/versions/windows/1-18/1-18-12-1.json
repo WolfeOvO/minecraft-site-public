@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.18.12.1",
+      "channel": "release",
+      "route": "download/windows/1-18/1-18-12-1/index.html",
+      "publication_sha256": "7671196c2f3a9b7ef27d195236846c867402892883330c86fdb67d6a5fd33ff9",
+      "offers": [
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/s/j59cJ",
+          "count_key": "b16b7ceecb4d677b",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "猫盘"
+            ],
+            "label": "1.18.12 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://www.123pan.com/s/N6mrVv-CPg23",
+          "count_key": "039ee8a8cc081583",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "123 云盘"
+            ],
+            "label": "1.18.12 0"
+          }
+        },
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/stable?v=1.18.12.01",
+          "count_key": "16ec6fcd7b190872",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.18.12.01 0"
+          }
+        },
+        {
+          "source_id": "nullatom",
+          "url": "https://res.nullatom.com/Minecraft/UWP/1.18.1201.0.Appx",
+          "count_key": "60b0d74d5b2213bb",
+          "presentation": {
+            "source_label": "NullAtom",
+            "ancestors": [
+              "NullAtom"
+            ],
+            "label": "1.18.1201.0 · 688.46 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

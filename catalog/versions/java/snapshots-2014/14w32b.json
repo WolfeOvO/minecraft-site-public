@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "14w32b",
+      "channel": "snapshot",
+      "route": "download/java/snapshots-2014/14w32b/index.html",
+      "publication_sha256": "20ce1df42aefa888a7674d37ec66337ce16ccc34ef23b73987aeb17e834a3773",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://launcher.mojang.com/v1/objects/cfd33586f6033c2ddd092db137b83b85cc10733c/client.jar",
+          "count_key": "c0af588fa6f51c64",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "14w32b · 7.34 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://launcher.mojang.com/v1/objects/8aa6b045d31cc4a9224ecce602e9f5f748d8f460/server.jar",
+          "count_key": "c084d15c2d4711cf",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "14w32b · 9.88 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://launcher.mojang.com/v1/objects/cd04077d5ff9e2fbf7860b49ab576cc7f8a13fd9/windows_server.exe",
+          "count_key": "7868c26dbf25640d",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "旧版 Windows 服务端 EXE"
+            ],
+            "label": "14w32b · 10.26 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/14w32b/client",
+          "count_key": "977ca34af4d43682",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "14w32b · 7.34 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/14w32b/server",
+          "count_key": "ccd994e0ad87f697",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "14w32b · 9.88 MB 0"
+          }
+        },
+        {
+          "source_id": "fastmirror",
+          "url": "https://download.fastmirror.net/download/Vanilla/14w32b/snapshot",
+          "count_key": "49610a7d010ed380",
+          "presentation": {
+            "source_label": "FastMirror 无极镜像",
+            "ancestors": [
+              "FastMirror 无极镜像"
+            ],
+            "label": "14w32b · 9.88 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

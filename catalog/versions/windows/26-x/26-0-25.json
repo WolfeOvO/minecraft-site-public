@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "26.0.25",
+      "channel": "preview",
+      "route": "download/windows/26-x/26-0-25/index.html",
+      "publication_sha256": "4ac4ab4e5810a42e3cb72210c0a95b853f5831c81cacf3a7ef393618ff5b2552",
+      "offers": [
+        {
+          "source_id": "mcdwei",
+          "url": "https://www.mcappx.com/bedrock/26.0/26.0.25/",
+          "count_key": "cc2c71de52eb8f09",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "MCAPPX 下载页"
+            ],
+            "label": "26.0.25 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "http://assets1.xboxlive.cn/7/5cba9ea8-c8fe-4881-8c16-b512a92c3588/98bd2335-9b01-4e4c-bd05-ccc01614078b/1.26.25.0.0a3996fe-521b-428f-b73f-c3fe5c11fd1e/Microsoft.MinecraftWindowsBeta_1.26.25.0_x64__8wekyb3d8bbwe.msixvc",
+          "count_key": "a3b87e8ca761d3b6",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "Xbox Live"
+            ],
+            "label": "26.0.25 · 1.69 GB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://1817430.share.123pan.cn/123pan/gZD9-wnqUv",
+          "count_key": "e2620bc3614a8c40",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "123 盘（exe）"
+            ],
+            "label": "26.0.25 · 757.34 MB 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://yun.139.com/shareweb/#/w/i/2yA8wxFmMxou4",
+          "count_key": "173e031b00e4ba7f",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "移动云盘",
+              "分享页"
+            ],
+            "label": "26.0.25 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yA8wxFmMxou4",
+          "count_key": "151473e5950be745",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "移动云盘",
+              "本站解析页"
+            ],
+            "label": "26.0.25 0"
+          }
+        },
+        {
+          "source_id": "mcappx",
+          "url": "https://www.mcappx.com/bedrock/26.0/26.0.25/",
+          "count_key": "cc2c71de52eb8f09",
+          "presentation": {
+            "source_label": "MCAPPX",
+            "ancestors": [
+              "MCAPPX"
+            ],
+            "label": "26.0.25 0"
+          }
+        },
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/beta?v=1.26.0.25",
+          "count_key": "abd5fea86ea74258",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.26.0.25 0"
+          }
+        },
+        {
+          "source_id": "ganquan",
+          "url": "https://www.123865.com/s/ToF9-OHqw3",
+          "count_key": "fff2d78305e3d0ee",
+          "presentation": {
+            "source_label": "甘泉",
+            "ancestors": [
+              "甘泉"
+            ],
+            "label": "26.0.25 · 756.98 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

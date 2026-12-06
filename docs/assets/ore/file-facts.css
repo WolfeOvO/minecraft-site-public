@@ -1,0 +1,124 @@
+/* File metadata: aligned fields on desktop, per-file rows on phones.
+ * Scoped to the existing facts wrapper; no site theme or download changes. */
+.mc-file-facts {
+  margin: 12px 0 20px;
+  max-width: 100%;
+  min-width: 0;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.mc-file-facts [data-file-facts-layout] { min-width: 0; }
+.mc-file-facts .mc-file-facts-record { margin: 0; }
+.mc-file-facts .mc-file-facts-record + .mc-file-facts-record {
+  border-top: 1px solid #686868;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.mc-file-facts .mc-file-fact-list {
+  display: grid;
+  grid-template-columns: 7em minmax(0, 1fr);
+  column-gap: 16px;
+  row-gap: 8px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #686868;
+}
+.mc-file-facts .mc-file-fact-list dt {
+  margin: 0;
+  color: #d0d1d4;
+  font-weight: 400;
+}
+.mc-file-facts .mc-file-fact-list dd {
+  min-width: 0;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.mc-file-facts .mc-file-facts-status {
+  margin: 0 0 12px;
+  color: #d0d1d4;
+}
+.mc-file-facts .mc-file-facts-source {
+  margin: 10px 0 0;
+  color: #d0d1d4;
+  font-size: 12px;
+}
+.mc-file-facts .mc-file-facts-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 14px;
+  line-height: 1.65;
+  background: transparent;
+}
+.mc-file-facts .mc-file-facts-table :is(th, td) {
+  min-width: 0;
+  padding: 12px;
+  vertical-align: top;
+  border: 1px solid #686868;
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.mc-file-facts .mc-file-facts-table th {
+  background: #313233;
+  border-bottom: 1px solid #a0e081;
+  font-weight: 600;
+}
+.mc-file-facts .mc-file-facts-table th:first-child { width: 40%; }
+.mc-file-facts .mc-file-facts-table th:nth-child(2) { width: 20%; }
+.mc-file-facts .mc-file-facts-table th:nth-child(n+3) { width: 20%; }
+.mc-file-facts .mc-file-facts-table td:first-child { font-weight: 600; }
+.mc-file-facts .mc-file-object-kind,
+.mc-file-facts .mc-file-object-note { display: block; color: #d0d1d4; margin-top: 4px; font-size: 12px; }
+.mc-file-facts .mc-fact-date { display: inline-block; white-space: nowrap; }
+@media (max-width: 719px) {
+  .mc-file-facts .mc-file-fact-list {
+    grid-template-columns: 5.5em minmax(0, 1fr);
+    column-gap: 12px;
+  }
+  .mc-file-facts .mc-file-facts-table,
+  .mc-file-facts .mc-file-facts-table tbody { display: block; }
+  .mc-file-facts .mc-file-facts-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .mc-file-facts .mc-file-facts-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px 0;
+    border-bottom: 1px solid #686868;
+  }
+  .mc-file-facts .mc-file-facts-table tr:first-child { border-top: 1px solid #686868; }
+  .mc-file-facts .mc-file-facts-table td {
+    display: block;
+    position: relative;
+    border: 0;
+    padding: 4px 0 4px calc(5.5em + 12px);
+  }
+  .mc-file-facts .mc-file-facts-table td::before {
+    position: absolute;
+    left: 0;
+    width: 5.5em;
+    color: #d0d1d4;
+    font-weight: 400;
+  }
+  .mc-file-facts .mc-file-facts-table td:nth-child(2)::before { content: "文件大小"; }
+  .mc-file-facts .mc-file-facts-table td:nth-child(3)::before { content: "修改时间"; }
+  .mc-file-facts .mc-file-facts-table td:nth-child(4)::before { content: "创建时间"; }
+  .mc-file-facts .mc-file-facts-table td:first-child {
+    display: block;
+    padding: 0 0 8px;
+    font-size: 14px;
+  }
+  .mc-file-facts .mc-file-facts-table td:first-child::before { content: none; }
+}

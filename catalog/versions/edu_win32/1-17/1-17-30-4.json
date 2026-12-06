@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "edu_win32",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.17.30.4",
+      "channel": "release",
+      "route": "download/edu_win32/1-17/1-17-30-4/index.html",
+      "publication_sha256": "4876fe00418ea7cb358198bcdf6d3147bab78f0aa2efcdc49602f7df03eab11f",
+      "offers": [
+        {
+          "source_id": "mcappx_edu",
+          "url": "https://www.mcappx.com/education-win32/1.17/1.17.30.4/",
+          "count_key": "7c729239b5634dbe",
+          "presentation": {
+            "source_label": "MCAPPX · 教育版",
+            "ancestors": [
+              "MCAPPX · 教育版"
+            ],
+            "label": "1.17.30.4 0"
+          }
+        }
+      ]
+    }
+  ]
+}

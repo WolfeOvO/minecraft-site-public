@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.26.40.22",
+      "channel": "preview",
+      "route": "download/windows/1-26/1-26-40-22/index.html",
+      "publication_sha256": "61ccde8a02d53c3977bf79676fdd1eddc2d1ed3799ec6e2b8f4f87a5b6b2d9a6",
+      "offers": [
+        {
+          "source_id": "gdklinks",
+          "url": "http://assets1.xboxlive.com/14/84273643-82d9-461c-97ec-92f42a785118/98bd2335-9b01-4e4c-bd05-ccc01614078b/1.26.4022.0.d1afad30-ca3c-4d2f-94b5-ab05c898cb98/Microsoft.MinecraftWindowsBeta_1.26.4022.0_x64__8wekyb3d8bbwe.msixvc",
+          "count_key": "6d3c9188708dc11c",
+          "presentation": {
+            "source_label": "MCBED Archiver GDK",
+            "ancestors": [
+              "MCBED Archiver GDK",
+              "默认"
+            ],
+            "label": "1.26.40.22 · 2.25 GB 0"
+          }
+        },
+        {
+          "source_id": "gdklinks",
+          "url": "http://assets2.xboxlive.com/14/84273643-82d9-461c-97ec-92f42a785118/98bd2335-9b01-4e4c-bd05-ccc01614078b/1.26.4022.0.d1afad30-ca3c-4d2f-94b5-ab05c898cb98/Microsoft.MinecraftWindowsBeta_1.26.4022.0_x64__8wekyb3d8bbwe.msixvc",
+          "count_key": "7bfc3d6f5b6b523d",
+          "presentation": {
+            "source_label": "MCBED Archiver GDK",
+            "ancestors": [
+              "MCBED Archiver GDK",
+              "CDN 2"
+            ],
+            "label": "1.26.40.22 · 2.25 GB 0"
+          }
+        },
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/beta?v=1.26.40.22",
+          "count_key": "357c2b37833c59ff",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.26.40.22 0"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.12.2-pre2",
+      "channel": "snapshot",
+      "route": "download/java/1-12/1-12-2-pre2/index.html",
+      "publication_sha256": "a644d7d80e07b8369e0d03886b836ce6281edc7d9ebc10b7343c72f624bed986",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/404877dbb91887a2b481972912f82e98c55cdea7/client.jar",
+          "count_key": "3d7af822a506702c",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "1.12.2-pre2 · 9.71 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/641adfb6a646fe12f1fb2715ed4e3167c7ff2f2b/server.jar",
+          "count_key": "5f28382d27fbff19",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "1.12.2-pre2 · 28.82 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.12.2-pre2/client",
+          "count_key": "7d1665a8eb51dc12",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "1.12.2-pre2 · 9.71 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.12.2-pre2/server",
+          "count_key": "6001c24d8c6f3384",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "1.12.2-pre2 · 28.82 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

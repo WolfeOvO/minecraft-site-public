@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "26.2-pre-6",
+      "channel": "snapshot",
+      "route": "download/java/26-x/26-2-pre-6/index.html",
+      "publication_sha256": "960dba98b1558b23b1d1083e3d1a5889f6d834fd01e4f0777b9c84a3566fd1fa",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/f6f12cbe78f5db34409ac133f4cd460b307ade27/client.jar",
+          "count_key": "c737b7e2adfd18db",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "26.2-pre-6 · 37.38 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/a319e7c59c1dfebbf494857f5604a798f115edb9/server.jar",
+          "count_key": "b4be32b8aa147f4a",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "26.2-pre-6 · 58.07 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/26.2-pre-6/client",
+          "count_key": "7fbfd23eacbbfc14",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "26.2-pre-6 · 37.38 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/26.2-pre-6/server",
+          "count_key": "9decdec76d9d60f3",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "26.2-pre-6 · 58.07 MB 0"
+          }
+        },
+        {
+          "source_id": "fastmirror",
+          "url": "https://download.fastmirror.net/download/Vanilla/26.2-pre-6/snapshot",
+          "count_key": "2621bca53fcfe50a",
+          "presentation": {
+            "source_label": "FastMirror 无极镜像",
+            "ancestors": [
+              "FastMirror 无极镜像"
+            ],
+            "label": "26.2-pre-6 · 58.07 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

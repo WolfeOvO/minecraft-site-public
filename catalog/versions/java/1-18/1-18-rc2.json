@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.18-rc2",
+      "channel": "snapshot",
+      "route": "download/java/1-18/1-18-rc2/index.html",
+      "publication_sha256": "3f57fb073b609bbd4875384dc8b22cc84d2e72678f408397a21761fa113dbc6d",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/6d90a50cc252b78f959b5d41c46f8d983efda594/client.jar",
+          "count_key": "5c5b70ccd1f71b10",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "1.18-rc2 · 19.11 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/96162b8d0af608bee2febe602bdb46942e85f6d8/server.jar",
+          "count_key": "9e3ee620d37cbe61",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "1.18-rc2 · 44.18 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.18-rc2/client",
+          "count_key": "eae1d8902230d4c0",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "1.18-rc2 · 19.11 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.18-rc2/server",
+          "count_key": "bacc492b86bb59c9",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "1.18-rc2 · 44.18 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

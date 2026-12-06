@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.13-pre2",
+      "channel": "snapshot",
+      "route": "download/java/1-13/1-13-pre2/index.html",
+      "publication_sha256": "bc9df9980f3a0be484830a27422caff7a5719f0e76b95d37619781d228df2398",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/b833d32e1846989a61c6c3faa40232bb72bd59de/client.jar",
+          "count_key": "581872975cc33eb1",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "1.13-pre2 · 15.36 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/5b312060d457a1f75846afd3935ec3f140da3942/server.jar",
+          "count_key": "5a9ee36f2f980381",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "1.13-pre2 · 30.56 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.13-pre2/client",
+          "count_key": "3e50f3fd8ee42745",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "1.13-pre2 · 15.36 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.13-pre2/server",
+          "count_key": "557bc26332916f2a",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "1.13-pre2 · 30.56 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

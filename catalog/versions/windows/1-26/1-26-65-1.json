@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.26.65.1",
+      "channel": "release",
+      "route": "download/windows/1-26/1-26-65-1/index.html",
+      "publication_sha256": "928b560131e8d126ce1c9e8b4fec8df66faed1d70fca80a82e00f7bece1a7616",
+      "offers": [
+        {
+          "source_id": "gdklinks",
+          "url": "http://assets1.xboxlive.com/8/19ef2a46-d048-420e-93f1-1d386d81c65d/7792d9ce-355a-493c-afbd-768f4a77c3b0/1.26.6501.0.2e8f9d04-0703-4a00-a3fd-2af9560248db/Microsoft.MinecraftUWP_1.26.6501.0_x64__8wekyb3d8bbwe.msixvc",
+          "count_key": "5b249265e1c1c8df",
+          "presentation": {
+            "source_label": "MCBED Archiver GDK",
+            "ancestors": [
+              "MCBED Archiver GDK",
+              "默认"
+            ],
+            "label": "1.26.65.1 · 1.94 GB 0"
+          }
+        },
+        {
+          "source_id": "gdklinks",
+          "url": "http://assets2.xboxlive.com/8/19ef2a46-d048-420e-93f1-1d386d81c65d/7792d9ce-355a-493c-afbd-768f4a77c3b0/1.26.6501.0.2e8f9d04-0703-4a00-a3fd-2af9560248db/Microsoft.MinecraftUWP_1.26.6501.0_x64__8wekyb3d8bbwe.msixvc",
+          "count_key": "5dd17d8de30db6ab",
+          "presentation": {
+            "source_label": "MCBED Archiver GDK",
+            "ancestors": [
+              "MCBED Archiver GDK",
+              "CDN 2"
+            ],
+            "label": "1.26.65.1 · 1.94 GB 0"
+          }
+        },
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/stable?v=1.26.65.1",
+          "count_key": "2c14eb0d4f4de33a",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.26.65.1 0"
+          }
+        }
+      ]
+    }
+  ]
+}

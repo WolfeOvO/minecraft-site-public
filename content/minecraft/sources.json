@@ -1,0 +1,340 @@
+{
+  "sources": [
+    {
+      "id": "mcnav",
+      "name": "MCNav",
+      "content_relationship": "scraped_navigation_merged_with_local_curation",
+      "classification": "automatic_candidate_discovery_manual_merge",
+      "pages": [
+        "clients.md",
+        "community.md",
+        "dev.md",
+        "download.md",
+        "find.md",
+        "mods.md",
+        "official.md",
+        "server.md",
+        "tools.md",
+        "videos.md",
+        "wiki.md"
+      ],
+      "page_count": 12,
+      "upstream_urls": [
+        "https://www.mcnav.net/"
+      ],
+      "raw_paths": [
+        {
+          "path": "/tmp/mcnav_home.html",
+          "exists": false,
+          "role": "historical raw HTML"
+        },
+        {
+          "path": "/tmp/mcnav-work/mcnav.json",
+          "exists": false,
+          "role": "historical extraction"
+        }
+      ],
+      "generator_paths": [],
+      "refresh_route": {
+        "safe_automatic": "Fetch homepage with conditional requests, parse sites-list category markers and card title as real URL, strong/p labels; stage candidate delta with source URL, capture time, SHA256. Never crawl destination sites as content.",
+        "manual": "Map additions into existing games categories; retain curated descriptions and manual redirects; domain equivalence is a review aid, not a destructive dedupe key.",
+        "publish": "Only after reviewed merge, run common gates; audit did not execute."
+      },
+      "blocking_gaps": [
+        "Historical parser, raw and apply script were under /tmp and are absent; no durable entry-level source IDs in docs.",
+        "Affected pages are mixed-origin; page_count is affected scope, not all content attributed to MCNav."
+      ],
+      "evidence": [
+        "docs/games/index.md:11",
+        "state.db session 20261028_174741_10b59586 user message 141114; parser message 141153; apply message 141257"
+      ],
+      "current_public_snapshot": {
+        "card_count": 256,
+        "expected_historical_card_count": 256,
+        "raw_sha256": "78af38a97c09e4ede8179919bbc44a18e1bcb352bcbfde9fa8094b47b8c4a7ac"
+      },
+      "source_page_examples": [
+        {
+          "page": "games/clients.md",
+          "upstream_url_overlap_examples": [
+            "https://www.badlion.net",
+            "https://www.lunarclient.com",
+            "https://feathermc.com"
+          ],
+          "caution": "Exact URL overlap is reproducible; not proof that this entry was originally imported from this source."
+        },
+        {
+          "page": "games/community.md",
+          "upstream_url_overlap_examples": [
+            "https://klpbbs.com",
+            "https://www.minebbs.com",
+            "https://bbsmc.net"
+          ],
+          "caution": "Exact URL overlap is reproducible; not proof that this entry was originally imported from this source."
+        },
+        {
+          "page": "games/dev.md",
+          "upstream_url_overlap_examples": [
+            "https://www.blockbench.net",
+            "https://mcreator.net",
+            "https://forums.minecraftforge.net"
+          ],
+          "caution": "Exact URL overlap is reproducible; not proof that this entry was originally imported from this source."
+        },
+        {
+          "page": "games/download.md",
+          "upstream_url_overlap_examples": [
+            "https://www.bakaxl.com",
+            "https://www.nsiso.com/launcher/index.html",
+            "https://corona.studio/lx"
+          ],
+          "caution": "Exact URL overlap is reproducible; not proof that this entry was originally imported from this source."
+        },
+        {
+          "page": "games/find.md",
+          "upstream_url_overlap_examples": [
+            "https://www.fansmc.com",
+            "https://findmcserver.com",
+            "https://minecraftservers.org"
+          ],
+          "caution": "Exact URL overlap is reproducible; not proof that this entry was originally imported from this source."
+        },
+        {
+          "page": "games/mods.md",
+          "upstream_url_overlap_examples": [
+            "https://www.curseforge.com/minecraft",
+            "https://modrinth.com",
+            "https://www.feed-the-beast.com"
+          ],
+          "caution": "Exact URL overlap is reproducible; not proof that this entry was originally imported from this source."
+        },
+        {
+          "page": "games/official.md",
+          "upstream_url_overlap_examples": [
+            "https://www.minecraft.net",
+            "https://www.minecraft.net/download/server/bedrock",
+            "https://bugs.mojang.com"
+          ],
+          "caution": "Exact URL overlap is reproducible; not proof that this entry was originally imported from this source."
+        },
+        {
+          "page": "games/server.md",
+          "upstream_url_overlap_examples": [
+            "https://papermc.io",
+            "https://purpurmc.org",
+            "https://www.spigotmc.org"
+          ],
+          "caution": "Exact URL overlap is reproducible; not proof that this entry was originally imported from this source."
+        }
+      ],
+      "owner": "mc"
+    },
+    {
+      "id": "mcjpg",
+      "name": "MCJPG NAV_DATA",
+      "content_relationship": "structured_navigation_merged_with_local_curation",
+      "classification": "automatic_candidate_discovery_manual_merge",
+      "pages": [
+        "clients.md",
+        "community.md",
+        "dev.md",
+        "download.md",
+        "find.md",
+        "mods.md",
+        "official.md",
+        "server.md",
+        "tools.md",
+        "videos.md",
+        "wiki.md"
+      ],
+      "page_count": 12,
+      "upstream_urls": [
+        "https://mcjpg.org/nav",
+        "https://raw.githubusercontent.com/MineJPGcraft/MCJPG/main/docs/nav/data.ts"
+      ],
+      "raw_paths": [
+        {
+          "path": "/tmp/mcjpg_data.ts",
+          "exists": false
+        },
+        {
+          "path": "/tmp/mcnav-work/mcjpg.json",
+          "exists": false
+        }
+      ],
+      "generator_paths": [],
+      "refresh_route": {
+        "safe_automatic": "Read raw data.ts at pinned Git commit; parse NAV_DATA objects without eval/exec. Persist group/title/link/desc/icon and commit SHA in staging; compare delta.",
+        "manual": "Merge into mixed games pages with explicit review and stable provenance IDs; never replace whole pages from upstream."
+      },
+      "blocking_gaps": [
+        "No maintained parser; historical /tmp extraction gone.",
+        "MCNav/MCJPG historically merged together; exact per-source inserted entry attribution not stored."
+      ],
+      "evidence": [
+        "docs/games/index.md:11",
+        "state.db session 20261028_174741_10b59586 message 141141,141153,141502"
+      ],
+      "current_public_snapshot": {
+        "link_count": 96,
+        "group_titles": [
+          "MC官方网站",
+          "非官方论坛",
+          "百科",
+          "基岩版开发文档",
+          "资源站",
+          "服务器门户",
+          "功能性网站",
+          "模组和光影加载器",
+          "启动器和客户端",
+          "实用软件"
+        ],
+        "raw_sha256": "ac3ebb6ab2ce6dadb452d513bb7eb232437fb90f2a4adfe3bff9b19e583fa9b3"
+      },
+      "source_page_examples": [
+        {
+          "page": "games/clients.md",
+          "upstream_url_overlap_examples": [
+            "https://www.lunarclient.com",
+            "https://feathermc.com",
+            "https://client.badlion.net/zh-CN"
+          ],
+          "caution": "Exact URL overlap is reproducible; not proof that this entry was originally imported from this source."
+        },
+        {
+          "page": "games/community.md",
+          "upstream_url_overlap_examples": [
+            "https://klpbbs.com",
+            "https://www.minebbs.com",
+            "https://mc.netease.com"
+          ],
+          "caution": "Exact URL overlap is reproducible; not proof that this entry was originally imported from this source."
+        },
+        {
+          "page": "games/dev.md",
+          "upstream_url_overlap_examples": [
+            "https://www.blockbench.net",
+            "https://mcreator.net",
+            "https://forums.minecraftforge.net"
+          ],
+          "caution": "Exact URL overlap is reproducible; not proof that this entry was originally imported from this source."
+        },
+        {
+          "page": "games/download.md",
+          "upstream_url_overlap_examples": [
+            "https://afdian.com/p/0164034c016c11ebafcb52540025c377",
+            "https://hmcl.huangyuhui.net",
+            "https://www.bakaxl.com"
+          ],
+          "caution": "Exact URL overlap is reproducible; not proof that this entry was originally imported from this source."
+        },
+        {
+          "page": "games/find.md",
+          "upstream_url_overlap_examples": [
+            "https://www.mczfw.cn",
+            "https://minecraft-mp.com",
+            "https://play.mcmod.cn"
+          ],
+          "caution": "Exact URL overlap is reproducible; not proof that this entry was originally imported from this source."
+        },
+        {
+          "page": "games/mods.md",
+          "upstream_url_overlap_examples": [
+            "https://www.curseforge.com/minecraft",
+            "https://modrinth.com",
+            "https://fabricmc.net"
+          ],
+          "caution": "Exact URL overlap is reproducible; not proof that this entry was originally imported from this source."
+        },
+        {
+          "page": "games/official.md",
+          "upstream_url_overlap_examples": [
+            "https://www.minecraft.net",
+            "https://www.minecraft.net/zh-hans/download",
+            "https://feedback.minecraft.net"
+          ],
+          "caution": "Exact URL overlap is reproducible; not proof that this entry was originally imported from this source."
+        },
+        {
+          "page": "games/server.md",
+          "upstream_url_overlap_examples": [
+            "https://mcversions.net",
+            "https://mctools.org",
+            "https://mcstatus.io"
+          ],
+          "caution": "Exact URL overlap is reproducible; not proof that this entry was originally imported from this source."
+        }
+      ],
+      "owner": "mc"
+    },
+    {
+      "id": "mcisee",
+      "name": "MCiSEE",
+      "content_relationship": "structured_navigation_reference_with_selective_import",
+      "classification": "automatic_candidate_discovery_manual_merge",
+      "pages": [
+        "clients.md",
+        "community.md",
+        "dev.md",
+        "download.md",
+        "find.md",
+        "mods.md",
+        "official.md",
+        "server.md",
+        "tools.md",
+        "videos.md",
+        "wiki.md"
+      ],
+      "page_count": 12,
+      "upstream_urls": [
+        "https://mcisee.top/",
+        "https://github.com/teaSummer/MCiSEE",
+        "https://raw.githubusercontent.com/teaSummer/MCiSEE/main/data/forum.json",
+        "https://raw.githubusercontent.com/teaSummer/MCiSEE/main/data/launcher.json",
+        "https://raw.githubusercontent.com/teaSummer/MCiSEE/main/data/searchable.json",
+        "https://raw.githubusercontent.com/teaSummer/MCiSEE/main/data/utilityWebsite.json"
+      ],
+      "raw_paths": [
+        {
+          "path": "/home/build/mcisee-data",
+          "exists": false
+        },
+        {
+          "path": "/srv/mc/tmp_scan/mcisee",
+          "exists": false
+        }
+      ],
+      "generator_paths": [],
+      "refresh_route": {
+        "safe_automatic": "Poll four JSON files by pinned upstream commit; validate forum/utilityWebsite category+sites and platform launcher lists; stage URL/name/description candidates. Treat searchable query templates as data, never execute.",
+        "manual": "Only reviewed novel links; official GitHub release sources should override stale fixed-version launcher links; preserve locally curated names."
+      },
+      "blocking_gaps": [
+        "Old clone and four raw caches absent.",
+        "History describes 310 examined, 297 overlap, two accepted additions plus one correction; these are historical assertions, not a current one-to-one page mirror."
+      ],
+      "evidence": [
+        "docs/games/index.md:11",
+        "state.db message 72370 (historical handoff), source raw URLs confirmed live"
+      ],
+      "known_exact_examples": [
+        {
+          "page": "games/community.md",
+          "url": "https://mcbbs.space",
+          "relationship": "historical accepted addition"
+        },
+        {
+          "page": "games/find.md",
+          "url": "https://serverbuddy.net",
+          "relationship": "historical accepted addition"
+        },
+        {
+          "page": "games/dev.md",
+          "url": "https://projectxero.top/sapi/",
+          "relationship": "historical corrected link"
+        }
+      ],
+      "owner": "mc"
+    }
+  ]
+}

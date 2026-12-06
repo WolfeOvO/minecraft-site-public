@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "13w06a-1559",
+      "channel": "snapshot",
+      "route": "download/java/special/13w06a-1559/index.html",
+      "publication_sha256": "f56d88e32e3d8a2c32cdf86c6e6a0739b6d3ec04f7a08c57f91d608a4499a7eb",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w06a-1559.jar",
+          "count_key": "e6413f25af0c42db",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "13w06a-1559 · 6.15 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

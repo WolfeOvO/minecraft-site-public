@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.16.53.0",
+      "channel": "release",
+      "route": "download/windows/1-16/1-16-53-0/index.html",
+      "publication_sha256": "4c2684b75732b61f3ccc5ee98441343b9cf529b09b49fdceead68c18110cad05",
+      "offers": [
+        {
+          "source_id": "nullatom",
+          "url": "https://res.nullatom.com/Minecraft/UWP/1.16.53.0.appx",
+          "count_key": "fd88ce0ebfeca758",
+          "presentation": {
+            "source_label": "NullAtom",
+            "ancestors": [
+              "NullAtom",
+              "原站页面"
+            ],
+            "label": "1.16.53.0 · 194.8 MB 0"
+          }
+        },
+        {
+          "source_id": "nullatom",
+          "url": "https://res.nullatom.com/Minecraft/UWP/Others/1.16.53.0.cer",
+          "count_key": "037b4506a51bf7aa",
+          "presentation": {
+            "source_label": "NullAtom",
+            "ancestors": [
+              "NullAtom",
+              "侧载证书"
+            ],
+            "label": "1.16.53.0 · 1.07 KB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

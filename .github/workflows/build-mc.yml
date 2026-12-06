@@ -1,0 +1,41 @@
+name: MC source and security contracts
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mc-cloud-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ORE_WORKERS: '2'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: cloud/requirements.txt
+      - run: python -m pip install -r cloud/requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Five repaired historical pages and URL literal regressions
+        run: python -m unittest discover -s tests -p test_catalog_editorial.py -v
+      - name: Replay all 3718 typed editorial source pages
+        run: python cloud/replay_editorial.py --expected-pages 3718 --output build/editorial-replay.json
+      - name: Fail-closed public edge and anchor contracts
+        run: node --test cloud/edge/worker.test.mjs tests/test_edge_anchor.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editorial-merge-evidence-${{ github.run_id }}
+          path: build/editorial-replay.json
+          if-no-files-found: warn
+          retention-days: 14

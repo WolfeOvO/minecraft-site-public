@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "android",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.19.73 [MCARC trial]",
+      "channel": "unknown",
+      "route": "download/android/1-19/1-19-73-mcarc-trial/index.html",
+      "publication_sha256": "6cf0d04a0df846b0fd82e9d5396d0ca75326a681305d0d486fca6afc9ca6810b",
+      "offers": [
+        {
+          "source_id": "mcarc_static",
+          "url": "https://mcarc.projectxero.top/Minecraft-Trial_1.19.73.02_armv8_971907302.apk",
+          "count_key": "7d474b89bc9f5cc5",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档"
+            ],
+            "label": "v1.19.73 · 647.41 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

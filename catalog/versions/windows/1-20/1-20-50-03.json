@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.20.50.03",
+      "channel": "release",
+      "route": "download/windows/1-20/1-20-50-03/index.html",
+      "publication_sha256": "8afda79448f6678a700d04c20ba9a638f9a5833a69a11dbbdc0dceb854b4bf94",
+      "offers": [
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/s/JJmTg",
+          "count_key": "6efcb864f97a6d16",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "ARM64"
+            ],
+            "label": "1.20.50 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/s/JJmTg",
+          "count_key": "6efcb864f97a6d16",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "x64"
+            ],
+            "label": "1.20.50 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/s/JJmTg",
+          "count_key": "6efcb864f97a6d16",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "x86"
+            ],
+            "label": "1.20.50 0"
+          }
+        },
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/stable?v=1.20.50.03",
+          "count_key": "f478983d608c2530",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.20.50.03 0"
+          }
+        },
+        {
+          "source_id": "ganquan",
+          "url": "https://www.123912.com/s/ToF9-ZW5w3",
+          "count_key": "35dba9318edb1552",
+          "presentation": {
+            "source_label": "甘泉",
+            "ancestors": [
+              "甘泉"
+            ],
+            "label": "1.20.50.03 · 874.96 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

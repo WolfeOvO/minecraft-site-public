@@ -1,0 +1,19 @@
+[Unit]
+Description=Synchronize the sealed Minecraft static publication from GitHub
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=build
+Group=build
+WorkingDirectory=/srv/mc/build-server/source
+Environment=MC_SERVER_PUBLICATION=/srv/mc/build-server/publication
+Environment=MC_GITHUB_TOKEN_FILE=/home/build/.config/gh/hosts.yml
+ExecStart=/usr/bin/python3 /srv/mc/build-server/source/deploy/server-hosted/sync_publication.py --repo WolfeOvO/minecraft-site-public --ref pages-release --publication-root /srv/mc/build-server/publication --token-file /home/build/.config/gh/hosts.yml --receipt /srv/mc/build-server/receipts/last-sync.json
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/srv/mc/build-server
+UMask=0077

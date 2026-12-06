@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "2.0-purple",
+      "channel": "special",
+      "route": "download/java/2-0/2-0-purple/index.html",
+      "publication_sha256": "131e2f6d066bdfe9e6cc770aac728e6ebcd78d21cb34f8968fbafb50e9194ed3",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-april-fools/2.0-purple.jar",
+          "count_key": "b21e67524911a332",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "2.0-purple · 5.36 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "b1.9-pre6",
+      "channel": "old",
+      "route": "download/java/legacy/b1-9-pre6/index.html",
+      "publication_sha256": "4f02f1c4126b23004a261e3f3aa26befcf9d2f9ef1c7627f4b59e6296e774471",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.9/pre/b1.9-pre6.jar",
+          "count_key": "032eb7146b944bea",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "b1.9-pre6 · 2.14 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

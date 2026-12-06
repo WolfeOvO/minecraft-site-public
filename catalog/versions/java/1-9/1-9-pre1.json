@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.9-pre1",
+      "channel": "snapshot",
+      "route": "download/java/1-9/1-9-pre1/index.html",
+      "publication_sha256": "8eaae153a53b2bd564fb84e05b5ee6bd34e39e3419c7f57b1ab69e10e8a268ad",
+      "offers": [
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/fa13948aa05aaa99b5f9d1700bbbdb2b6ecc59b1/client.jar",
+          "count_key": "ef2a543626be85c6",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "客户端 JAR"
+            ],
+            "label": "1.9-pre1 · 8.29 MB 0"
+          }
+        },
+        {
+          "source_id": "mojang",
+          "url": "https://piston-data.mojang.com/v1/objects/e166c9863dc5a6444d8260b46423325d4130b429/server.jar",
+          "count_key": "b75b2f742bd2d107",
+          "presentation": {
+            "source_label": "Mojang 官方",
+            "ancestors": [
+              "Mojang 官方",
+              "服务端 JAR"
+            ],
+            "label": "1.9-pre1 · 8.44 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.9-pre1/client",
+          "count_key": "ad07e8f4999d37f2",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "客户端 JAR"
+            ],
+            "label": "1.9-pre1 · 8.29 MB 0"
+          }
+        },
+        {
+          "source_id": "bmclapi",
+          "url": "https://bmclapi2.bangbang93.com/version/1.9-pre1/server",
+          "count_key": "52514e3de1ab4975",
+          "presentation": {
+            "source_label": "BMCLAPI 镜像",
+            "ancestors": [
+              "BMCLAPI 镜像",
+              "服务端 JAR"
+            ],
+            "label": "1.9-pre1 · 8.44 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

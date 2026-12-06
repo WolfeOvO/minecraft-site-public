@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "0.12.0.1",
+      "channel": "release",
+      "route": "download/windows/0-12/0-12-0-1/index.html",
+      "publication_sha256": "ea076af5b6853a57c463812fdb0e8679f93c732e4df4154e8d9b204230207379",
+      "offers": [
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/s/P7GFe",
+          "count_key": "d7f5a2d1d880d4ff",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL"
+            ],
+            "label": "正式版 2"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://yun.139.com/shareweb/#/w/i/2yA8wbDNs5Nts",
+          "count_key": "f6f8f4b483a8b642",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "分享页"
+            ],
+            "label": "0.12.0.1 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yA8wbDNs5Nts",
+          "count_key": "11d80283be10b6db",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "本站解析页"
+            ],
+            "label": "0.12.0.1 0"
+          }
+        }
+      ]
+    }
+  ]
+}

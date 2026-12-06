@@ -1,0 +1,32 @@
+[Unit]
+Description=MC-PROD audited candidate build %i
+After=network-online.target
+Wants=network-online.target
+# Add `ConditionHost=<build-host>` (short hostname) before installing on a real host;
+# the host identity is also enforced by cloud/execution.py from MC_SERVER_HOST.
+
+[Service]
+Type=oneshot
+User=build
+Group=build
+WorkingDirectory=/srv/mc/build-server/runs/%i/source
+Environment=MC_SERVER_BUILD=mc-prod
+Environment=MC_SERVER_RUN_ROOT=/srv/mc/build-server/runs/%i
+Environment=PATH=/srv/mc/build-server/venv/bin:/usr/bin:/bin
+Environment=TMPDIR=/srv/mc/build-server/tmp
+Environment=PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=/srv/mc/build-server/runs/%i/build.env
+ExecStart=/srv/mc/build-server/venv/bin/python cloud/server_build.py --state ${MC_BUILD_STATE} --sha256 ${MC_BUILD_SHA256} --base ${MC_BUILD_BASE} --run-id %i --mode ${MC_BUILD_MODE}
+Delegate=yes
+KillMode=control-group
+CPUQuota=150%
+MemoryMax=4G
+TasksMax=96
+Nice=10
+TimeoutStartSec=6h
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/srv/mc/build-server
+UMask=0077

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.15.54.0",
+      "channel": "release",
+      "route": "download/windows/1-15/1-15-54-0/index.html",
+      "publication_sha256": "b5fa12bd3827aa4f385ddb4df179fe581b5631e5cbba10f13eed683b3ea1c137",
+      "offers": [
+        {
+          "source_id": "nullatom",
+          "url": "https://res.nullatom.com/Minecraft/UWP/1.15.54.0.Appx",
+          "count_key": "9dc27ab37c17da96",
+          "presentation": {
+            "source_label": "NullAtom",
+            "ancestors": [
+              "NullAtom"
+            ],
+            "label": "1.15.54.0 · 194.17 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

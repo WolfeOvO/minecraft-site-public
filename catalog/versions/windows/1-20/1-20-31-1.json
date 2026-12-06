@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.20.31.1",
+      "channel": "release",
+      "route": "download/windows/1-20/1-20-31-1/index.html",
+      "publication_sha256": "f1e1c1b0df1747c94e37fd24b3b912350cc95d2300ad2c54212c84d2c91224da",
+      "offers": [
+        {
+          "source_id": "mcdl",
+          "url": "https://mc.minebbs.com/#/resources/299",
+          "count_key": "c1223c980aa68846",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "已收录渠道",
+              "MineBBS 原帖"
+            ],
+            "label": "1.20.3101.0 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://www.123pan.com/s/N6mrVv-LqY23.html",
+          "count_key": "36c4aa54c694edd6",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "已收录渠道",
+              "123 云盘"
+            ],
+            "label": "1.20.31 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/s/xMzHW",
+          "count_key": "2e42b9cad9863cfd",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "已收录渠道",
+              "猫盘"
+            ],
+            "label": "1.20.31 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/f/ry6SD/Microsoft.MinecraftUWP_1.20.3101.0_x64__8wekyb3d8bbwe.Appx",
+          "count_key": "10a75cd7c58065dc",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "猫盘"
+            ],
+            "label": "1.20.3101.0 0"
+          }
+        },
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/stable?v=1.20.31.01",
+          "count_key": "1adeb245cc14bec8",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.20.31.01 0"
+          }
+        }
+      ]
+    }
+  ]
+}

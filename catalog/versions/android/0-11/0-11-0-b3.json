@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "android",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "0.11.0.b3",
+      "channel": "release",
+      "route": "download/android/0-11/0-11-0-b3/index.html",
+      "publication_sha256": "fd1f950e46ebb9fc87487305cfc2f5dbad545ef406d0a8bbedc15839c9c71cda",
+      "offers": [
+        {
+          "source_id": "mcdwei",
+          "url": "https://yun.139.com/shareweb/#/w/i/2yA8FVnw9h3oy",
+          "count_key": "1756d586f9e716c8",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "存档分享页"
+            ],
+            "label": "0.11.0.b3 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yA8FVnw9h3oy",
+          "count_key": "d99d81710c8ebd7c",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "解析页"
+            ],
+            "label": "0.11.0.b3 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://yun.139.com/shareweb/#/w/i/2yA8FVnw9h3oy",
+          "count_key": "1756d586f9e716c8",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "分享页"
+            ],
+            "label": "0.11.0.b3 0"
+          }
+        },
+        {
+          "source_id": "wolfe",
+          "url": "https://pan.cdn.ad/f/OAyg4Sq/Minecraft-Android-0.11.0.b3-beta-ARMv7.apk",
+          "count_key": "532a93612e71e56a",
+          "presentation": {
+            "source_label": "Wolfe",
+            "ancestors": [
+              "Wolfe",
+              "香港节点",
+              "ARMv7"
+            ],
+            "label": "0.11.0.b3 · 14 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

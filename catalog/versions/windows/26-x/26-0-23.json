@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "26.0.23",
+      "channel": "preview",
+      "route": "download/windows/26-x/26-0-23/index.html",
+      "publication_sha256": "aa2af10ad933a178856d6efdd8012e502271b868d2677ef168d8ec36164b18e9",
+      "offers": [
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/beta?v=1.26.0.23",
+          "count_key": "8003abaf15276153",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.26.0.23 0"
+          }
+        },
+        {
+          "source_id": "ganquan",
+          "url": "https://www.123865.com/s/ToF9-zdqw3",
+          "count_key": "b44c903e6533b2d4",
+          "presentation": {
+            "source_label": "甘泉",
+            "ancestors": [
+              "甘泉"
+            ],
+            "label": "26.0.23 · 756.79 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

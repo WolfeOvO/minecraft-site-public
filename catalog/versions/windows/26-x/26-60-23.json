@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "26.60.23",
+      "channel": "preview",
+      "route": "download/windows/26-x/26-60-23/index.html",
+      "publication_sha256": "d5bbeba2b1df67117dfc3787de6e90db6909411d39ae39e1c1f2133cf12d7f71",
+      "offers": [
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/beta?v=1.26.60.23",
+          "count_key": "abfeabb19125cbfd",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.26.60.23 0"
+          }
+        }
+      ]
+    }
+  ]
+}

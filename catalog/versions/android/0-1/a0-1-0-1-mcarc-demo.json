@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "android",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "a0.1.0-1 [MCARC demo]",
+      "channel": "unknown",
+      "route": "download/android/0-1/a0-1-0-1-mcarc-demo/index.html",
+      "publication_sha256": "38f18e8618a6081190da07ea9a465ae25c8d0d3c943a402ffec05055b51438ba",
+      "offers": [
+        {
+          "source_id": "iaarchive",
+          "url": "https://archive.org/download/minecraft-apk-archive/PE-a0.1.0-demo.apk",
+          "count_key": "4370bb95ec87abe6",
+          "presentation": {
+            "source_label": "互联网档案馆",
+            "ancestors": [
+              "互联网档案馆"
+            ],
+            "label": "a0.1.0-1 [MCARC demo] · 1.6 MB 0"
+          }
+        },
+        {
+          "source_id": "floatingtrees",
+          "url": "https://download.floatingtrees.stary.pc.pl/minecraft/bedrock/pe_demo/google_play/4/full.apk",
+          "count_key": "5dc6d5c3f5a39932",
+          "presentation": {
+            "source_label": "Floating Trees",
+            "ancestors": [
+              "Floating Trees"
+            ],
+            "label": "a0.1.0-1 [MCARC demo] · 1.6 MB 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://0hqk5-my.sharepoint.com/:u:/g/personal/minecraftarchive_0hqk5_onmicrosoft_com/EY7Jcq03HrlAttfSwUrt1FEBdA2QZV2XvVH19ebJCrf93g?download=1",
+          "count_key": "54d59e70e96aeb5e",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档"
+            ],
+            "label": "a0.1.0-1 0"
+          }
+        }
+      ]
+    }
+  ]
+}

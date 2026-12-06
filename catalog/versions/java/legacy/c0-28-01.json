@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "c0.28_01",
+      "channel": "old",
+      "route": "download/java/legacy/c0-28-01/index.html",
+      "publication_sha256": "88db2dfb2f18bab4492b78c9c89be18d33bc55aba8156d7443301399e223911a",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-classic/c0.28_01.jar",
+          "count_key": "852c02dd775ef854",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "c0.28_01 · 278.17 KB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

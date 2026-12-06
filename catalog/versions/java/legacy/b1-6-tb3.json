@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "b1.6-tb3",
+      "channel": "old",
+      "route": "download/java/legacy/b1-6-tb3/index.html",
+      "publication_sha256": "a338a2105d3ff0eba8a5a923b51201dda0dc4d3edf4805b355346d9d61b6da3a",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.6/pre/b1.6-tb3.jar",
+          "count_key": "74decca6f75d6645",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "b1.6-tb3 · 1.36 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

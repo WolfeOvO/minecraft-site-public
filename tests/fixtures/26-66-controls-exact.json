@@ -1,0 +1,2244 @@
+{
+  "scope": "Exact frozen compiled controls for one bounded regression, not a full catalog",
+  "run_id": "45485276514",
+  "head": "98e80ad642617a21d93261226f72e87ada3e2225",
+  "catalog_revision": "f5cd41c01105288e6dd3ecd56d418c94679bc8def5f62ea3021242a9473a9d7c",
+  "render_contract_sha256": "3523a08028622d3326bb1383304095a590739e2270ad0effe33f7743dcca9189",
+  "route": "mc/download/android/26-x/26-66-1/index.html",
+  "controls": [
+    {
+      "access": "unknown",
+      "arch": "armeabi-v7a",
+      "count_key": "1f8eb2f870ee1676",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:bc4111316f578d47a877c82c6b75919d5bfca05f9e55050a36281eb8b2b678a9"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://dl.minecraftandroid.net/minecraft-pe/1-26-66-1/minecraft-1.26.66.1-armeabi-v7a.apk"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "minecraft-1.26.66.1-armeabi-v7a.apk",
+            "size": 718924677,
+            "type": "file"
+          },
+          "network_observed": false,
+          "raw_version": "",
+          "status": "upstream_fields",
+          "tree_complete": false
+        }
+      ],
+      "href": "https://dl.minecraftandroid.net/minecraft-pe/1-26-66-1/minecraft-1.26.66.1-armeabi-v7a.apk",
+      "kind": "direct",
+      "label": "26.66.1",
+      "offer_ids": [
+        "offer:128c800d5ec8adadf0163909a550e2257a3daa36cb03e6105a7400d336bb5c9e"
+      ],
+      "password": "",
+      "path": [
+        "MCPELIFE",
+        "ARMv7",
+        "APK "
+      ],
+      "presentation_id": "presentation:93b29ec4071079157cd80febffecf2e4a7a8969c1ad7f9ef3db42a73a7b7014a",
+      "provider": "MCPELIFE · APK 直链",
+      "scope": "file",
+      "source_id": "mcpelife",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "armeabi-v7a",
+      "count_key": "96097afd17a2da23",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:beb7bc936fbd1b091157b97a33562ba738f436acea8bd46999e18164eb9a733e"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://1714674.share.123pan.cn/123pan/dhm9-iL2ZA"
+          },
+          "item": {
+            "created": "2026-11-19T18:44:15+08:00",
+            "modified": "2026-11-19T18:44:15+08:00",
+            "name": "Minecraft PE 1.26.66.1 v7a.apk",
+            "size": 756071999,
+            "type": "file"
+          },
+          "network_observed": true,
+          "raw_version": "1.26.66.1",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://1714674.share.123pan.cn/123pan/dhm9-iL2ZA",
+      "kind": "share",
+      "label": "1.26.66.1 · 721.05 MB",
+      "offer_ids": [
+        "offer:14ce21179da9424a5069a3d02edd7d3683c2a2cafe29e0fab80aab60367dbf55"
+      ],
+      "password": "",
+      "path": [
+        "MCARC / zihao_il",
+        "ARMv7",
+        "123 云盘",
+        "默认"
+      ],
+      "presentation_id": "presentation:2ef0bb0ce7f3780c056a550e1e481ce7b256bad51a315f4b0a93c9bee6840f97",
+      "provider": "MCARC · 123云盘",
+      "scope": "file",
+      "source_id": "mcarc",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "armeabi-v7a",
+      "count_key": "fee40f7cb6ebc9db",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:f3fdfe8d480611276fe6c8ee758f0ca10868247bcbb696d709b21d7a3d034b51"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [
+            "object_binding"
+          ],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://mcdl.xbu.hk/#/stable?v=1.26.66.1"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "",
+            "size": null,
+            "type": "file"
+          },
+          "network_observed": false,
+          "raw_version": "",
+          "status": "upstream_fields",
+          "tree_complete": false
+        }
+      ],
+      "href": "https://mcdl.xbu.hk/#/stable?v=1.26.66.1",
+      "kind": "site",
+      "label": "下载",
+      "offer_ids": [
+        "offer:1ea97788100cc3d74976251e33f1eed7b1c4713dc7b7cc951337ce2cbf106895"
+      ],
+      "password": "",
+      "path": [
+        "小布",
+        "ARMv7",
+        "去音乐包"
+      ],
+      "presentation_id": "presentation:e5d8ac9b2e03e3b8ce7f8b36eba880eef2079b0664fa9800e95718f70141cbab",
+      "provider": "小布 · 去音乐包",
+      "scope": "file",
+      "source_id": "xiaobu",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "arm64-v8a",
+      "count_key": "cb230a232847507a",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:80e8e9e66482b8777855c0eb3b7a4da93514c64af11d4b1eaedfacb236cff291"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://dl.minecraftandroid.net/minecraft-pe/1-26-66-1/minecraft-1.26.66.1-arm64-v8a-clone.apk"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "minecraft-1.26.66.1-arm64-v8a-clone.apk",
+            "size": 1063801323,
+            "type": "file"
+          },
+          "network_observed": false,
+          "raw_version": "",
+          "status": "upstream_fields",
+          "tree_complete": false
+        }
+      ],
+      "href": "https://dl.minecraftandroid.net/minecraft-pe/1-26-66-1/minecraft-1.26.66.1-arm64-v8a-clone.apk",
+      "kind": "direct",
+      "label": "26.66.1",
+      "offer_ids": [
+        "offer:299ea19f7d2d1353b57e3502c964734039aa6c85d29f540d56b1d70b6d9f186f"
+      ],
+      "password": "",
+      "path": [
+        "MCPELIFE",
+        "ARMv8",
+        "APK "
+      ],
+      "presentation_id": "presentation:9ab9b8a878bf95cec2d48825fc6908b59bf7fcea4f983c1190412d5825cccafd",
+      "provider": "MCPELIFE · APK 直链",
+      "scope": "file",
+      "source_id": "mcpelife",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "x86",
+      "count_key": "8f2d9b82e1381cf5",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:055e5a414cf28de8785a2094979206a9f2de45cb11baca15fd2575d10056ef36"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://dl.minecraftandroid.net/minecraft-pe/1-26-66-1/minecraft-1.26.66.1-x86_64.apk"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "minecraft-1.26.66.1-x86_64.apk",
+            "size": 1063801323,
+            "type": "file"
+          },
+          "network_observed": false,
+          "raw_version": "",
+          "status": "upstream_fields",
+          "tree_complete": false
+        }
+      ],
+      "href": "https://dl.minecraftandroid.net/minecraft-pe/1-26-66-1/minecraft-1.26.66.1-x86_64.apk",
+      "kind": "direct",
+      "label": "26.66.1",
+      "offer_ids": [
+        "offer:2e985226e7d2f8536e75d04df94221e068ff9e59a4d95ed067e3baa840ebd812"
+      ],
+      "password": "",
+      "path": [
+        "MCPELIFE",
+        "x86",
+        "APK "
+      ],
+      "presentation_id": "presentation:ff2fa397123cc669a33a9806956cfb7362329a2db2da256a228d3fd01a351ead",
+      "provider": "MCPELIFE · APK 直链",
+      "scope": "file",
+      "source_id": "mcpelife",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "arm64-v8a",
+      "count_key": "eb13dc7770cfe5a2",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:f0f8f547a604f4d7a32b1137ed5c27214c7bc9324933de7544bea5d0bc4a9f4f"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yA8JPAhjAKnw"
+          },
+          "item": {
+            "created": "",
+            "modified": "2026-11-19T21:49:06+08:00",
+            "name": "Minecraft PE 1.26.66.1 v8a.apk",
+            "size": 766737967,
+            "type": "file"
+          },
+          "network_observed": true,
+          "raw_version": "26.66",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yA8JPAhjAKnw",
+      "kind": "page",
+      "label": "下载",
+      "offer_ids": [
+        "offer:313cf2b59647d6afe77e9283571b1827a2f89bf3d2b84f35ebbf84e010fc6e3a"
+      ],
+      "password": "",
+      "path": [
+        "MCDownload",
+        "ARMv8",
+        "移动云盘",
+        "本站解析页"
+      ],
+      "presentation_id": "presentation:35350059efed75816fed896d61ccb23c96740e2eb90a2facde7f2977115ff0fd",
+      "provider": "移动云盘 · 本站解析页",
+      "scope": "file",
+      "source_id": "mcdwei",
+      "variant": "本站解析页"
+    },
+    {
+      "access": "unknown",
+      "arch": "armeabi-v7a",
+      "count_key": "59880aae5ccf4a9f",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:4426f8293f99a91092e12ae3f54db6c47df5b7a4a987a7e774f0532bd2ffd05f"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://pan.quark.cn/s/0a658bb995c8"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "Minecraft PE 1.26.66.1 v7a原版.apks",
+            "size": null,
+            "type": "collection"
+          },
+          "network_observed": true,
+          "raw_version": "26.66",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://pan.quark.cn/s/0a658bb995c8",
+      "kind": "share",
+      "label": "下载",
+      "offer_ids": [
+        "offer:36eee82c3116c58b3b8991ba9027c63075dee2d6f66a0ecab51b6ea393e432e4"
+      ],
+      "password": "",
+      "path": [
+        "MCDownload",
+        "ARMv7",
+        "夸克网盘（原 OneDrive_365）"
+      ],
+      "presentation_id": "presentation:2f36e44d3b9f1eb5d54b8d9e260643c77b6340243bd665c1eb8d9735cd29909f",
+      "provider": "夸克网盘（原 OneDrive_365）",
+      "scope": "file",
+      "source_id": "mcdwei",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "arm64-v8a",
+      "count_key": "fee40f7cb6ebc9db",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:cdb1dff78441303f3e2e63a8b149eea0b4546cf159815c676a63639b56d903f3"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [
+            "object_binding"
+          ],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://mcdl.xbu.hk/#/stable?v=1.26.66.1"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "",
+            "size": null,
+            "type": "file"
+          },
+          "network_observed": false,
+          "raw_version": "",
+          "status": "upstream_fields",
+          "tree_complete": false
+        }
+      ],
+      "href": "https://mcdl.xbu.hk/#/stable?v=1.26.66.1",
+      "kind": "site",
+      "label": "下载",
+      "offer_ids": [
+        "offer:3e1496f0a7bb0daa7e3a1795feab5e68b6ce7ea2aad196a57cb9a0eec9b600f6"
+      ],
+      "password": "",
+      "path": [
+        "小布",
+        "ARMv8",
+        "去验证版"
+      ],
+      "presentation_id": "presentation:a8e741e9b1071c39dfeac53a46430af39b181451909cc6982b46ada5e37f63a1",
+      "provider": "小布 · 去验证版",
+      "scope": "file",
+      "source_id": "xiaobu",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "arm64-v8a",
+      "count_key": "cbe26f6fc365ca30",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:6a48c8c3731c855ac5a159bb88e4d98e185a08b06ff4c26943c759bd54602fb8"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://dl.minecraftandroid.net/minecraft-pe/1-26-66-1/minecraft-1.26.66.1-arm64-v8a.apk"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "minecraft-1.26.66.1-arm64-v8a.apk",
+            "size": 1063801323,
+            "type": "file"
+          },
+          "network_observed": false,
+          "raw_version": "",
+          "status": "upstream_fields",
+          "tree_complete": false
+        }
+      ],
+      "href": "https://dl.minecraftandroid.net/minecraft-pe/1-26-66-1/minecraft-1.26.66.1-arm64-v8a.apk",
+      "kind": "direct",
+      "label": "26.66.1",
+      "offer_ids": [
+        "offer:43cd2e3beb1c8387df72cf507513739d9cfb17b9c595b1cbe8ca3feddfafe598"
+      ],
+      "password": "",
+      "path": [
+        "MCPELIFE",
+        "ARMv8",
+        "APK "
+      ],
+      "presentation_id": "presentation:164e2f1f37742957138d5c31929f2c1943a7f59101fa8e2b75535b10c371d985",
+      "provider": "MCPELIFE · APK 直链",
+      "scope": "file",
+      "source_id": "mcpelife",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "armeabi-v7a",
+      "count_key": "96097afd17a2da23",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:1bb3c8d48e466a16e3aa5019a16c96a899c892d017b96716de001268209736c3"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://1714674.share.123pan.cn/123pan/dhm9-iL2ZA"
+          },
+          "item": {
+            "created": "2026-11-19T18:44:15+08:00",
+            "modified": "2026-11-19T18:44:15+08:00",
+            "name": "Minecraft PE 1.26.66.1 v7a.apk",
+            "size": 756071999,
+            "type": "file"
+          },
+          "network_observed": true,
+          "raw_version": "26.66",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://1714674.share.123pan.cn/123pan/dhm9-iL2ZA",
+      "kind": "share",
+      "label": "下载",
+      "offer_ids": [
+        "offer:4d74e2687b4867774fa25efff090df56166e41d96090bb27f7a54b7281ab9c23"
+      ],
+      "password": "",
+      "path": [
+        "MCDownload",
+        "ARMv7",
+        "123云盘"
+      ],
+      "presentation_id": "presentation:32be17b57be997a4fca8ffb708aafb3aa041100ecacbbd8140cd2af63a072e42",
+      "provider": "123云盘",
+      "scope": "file",
+      "source_id": "mcdwei",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "",
+      "count_key": "fee40f7cb6ebc9db",
+      "delivery_options": [],
+      "evidence_level": "legacy_publication_only",
+      "evidence_refs": [
+        "publication:7ff8f65e66ec4e0eea426df0fe4021759b7c127967d4c1e407086f4b4baf8df0"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [
+            "object_binding"
+          ],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://mcdl.xbu.hk/#/stable?v=1.26.66.1"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "",
+            "size": null,
+            "type": "file"
+          },
+          "network_observed": false,
+          "raw_version": "",
+          "status": "upstream_fields",
+          "tree_complete": false
+        }
+      ],
+      "href": "https://mcdl.xbu.hk/#/stable?v=1.26.66.1",
+      "kind": "page",
+      "label": "1.26.66.1",
+      "offer_ids": [
+        "offer:542edf08984a9fdd7a50963bd82e9e0462c446b7230be7cae7a39b632dfbbfca"
+      ],
+      "password": "",
+      "path": [
+        "小布"
+      ],
+      "presentation_id": "presentation:d093ab64ad98d75466b4abdd94e94087a2a7e7292c2bcc88fd2b135f54933985",
+      "provider": "小布",
+      "scope": "source_entry",
+      "source_id": "xiaobu",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "armeabi-v7a",
+      "count_key": "fee40f7cb6ebc9db",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:8a89dd89d7ec7cdff0f6646ad868e96056c74eab1fb6b06fd4348737253e5fd4"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [
+            "object_binding"
+          ],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://mcdl.xbu.hk/#/stable?v=1.26.66.1"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "",
+            "size": null,
+            "type": "file"
+          },
+          "network_observed": false,
+          "raw_version": "",
+          "status": "upstream_fields",
+          "tree_complete": false
+        }
+      ],
+      "href": "https://mcdl.xbu.hk/#/stable?v=1.26.66.1",
+      "kind": "site",
+      "label": "下载",
+      "offer_ids": [
+        "offer:6243d100ae2eabd814d3ea21522e569903585ecc14e1efbffa685aeba6f4e2b1"
+      ],
+      "password": "",
+      "path": [
+        "小布",
+        "ARMv7",
+        "去验证版"
+      ],
+      "presentation_id": "presentation:f1b86e451f5a145cc9e93187892753c63639ad48983a74c12048d478d5f1ae03",
+      "provider": "小布 · 去验证版",
+      "scope": "file",
+      "source_id": "xiaobu",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "armeabi-v7a",
+      "count_key": "113599fa54317501",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:58f8515ab56e5ceae71606bfda506b0e2b13f9407006c08688aaa6dd82d23054"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://yun.139.com/shareweb/#/w/i/2yA8HXwt0iL85"
+          },
+          "item": {
+            "created": "",
+            "modified": "2026-11-19T21:38:36+08:00",
+            "name": "Minecraft PE 1.26.66.1 v7a.apk",
+            "size": 756071999,
+            "type": "file"
+          },
+          "network_observed": true,
+          "raw_version": "26.66",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://yun.139.com/shareweb/#/w/i/2yA8HXwt0iL85",
+      "kind": "share",
+      "label": "下载",
+      "offer_ids": [
+        "offer:628290432dbd53968f79d89ad2cf93199356541b402361d3aa43dbfd3b7972cc"
+      ],
+      "password": "",
+      "path": [
+        "MCDownload",
+        "ARMv7",
+        "移动云盘"
+      ],
+      "presentation_id": "presentation:030a8eb81ee94e109964e5c79439f08ea3441d373fdc0bcd0d35358f6ae4112e",
+      "provider": "移动云盘",
+      "scope": "file",
+      "source_id": "mcdwei",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "arm64-v8a",
+      "count_key": "4320f5e50e0c24a9",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:4ee429da0471fa2297758cc04b14ea634e5afaf42ab208b70742fb7db8101e4a"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://1714674.share.123pan.cn/123pan/dhm9-Nh7bA"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "",
+            "size": null,
+            "type": "collection"
+          },
+          "network_observed": true,
+          "raw_version": "26.66",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://1714674.share.123pan.cn/123pan/dhm9-Nh7bA",
+      "kind": "share",
+      "label": "下载",
+      "offer_ids": [
+        "offer:628b49589944df2c9ae1ccee10e12958f2f89ab8675809feb4e6fa08aee039ef"
+      ],
+      "password": "",
+      "path": [
+        "MCDownload",
+        "ARMv8",
+        "123云盘（原 OneDrive_365）"
+      ],
+      "presentation_id": "presentation:9ffa1d7e931880fa220bb8ed561b58b2cdbac00d056468c3542616534a0d7027",
+      "provider": "123云盘（原 OneDrive_365）",
+      "scope": "file",
+      "source_id": "mcdwei",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "arm64-v8a",
+      "count_key": "fee40f7cb6ebc9db",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:4c99d1338b81c6656df11315c2af9a375cd6c08134f33dfa31b82252f0094cbf"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [
+            "object_binding"
+          ],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://mcdl.xbu.hk/#/stable?v=1.26.66.1"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "",
+            "size": null,
+            "type": "file"
+          },
+          "network_observed": false,
+          "raw_version": "",
+          "status": "upstream_fields",
+          "tree_complete": false
+        }
+      ],
+      "href": "https://mcdl.xbu.hk/#/stable?v=1.26.66.1",
+      "kind": "site",
+      "label": "下载",
+      "offer_ids": [
+        "offer:68844845428e79b377ff4721def8996132e217d5f1b766292fb9763ab9c147a3"
+      ],
+      "password": "",
+      "path": [
+        "小布",
+        "ARMv8",
+        "原版 (APKS)"
+      ],
+      "presentation_id": "presentation:968c9bf2375f3fcce83aa5770707c59e89e9fc40a2385ca67b93b15ff1f0d42e",
+      "provider": "小布 · 原版 (APKS)",
+      "scope": "file",
+      "source_id": "xiaobu",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "arm64-v8a",
+      "count_key": "21965bdeec4d9bc9",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:7e9111ab32a2b021629b5c34dd8f85e52b0dc99606bd7d7356ef6f6c67574e8b"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://1714674.share.123pan.cn/123pan/dhm9-YQfeA"
+          },
+          "item": {
+            "created": "2026-11-19T18:44:26+08:00",
+            "modified": "2026-11-19T18:44:26+08:00",
+            "name": "Minecraft PE 1.26.66.1 v8a.apk",
+            "size": 766737967,
+            "type": "file"
+          },
+          "network_observed": true,
+          "raw_version": "1.26.66.1",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://1714674.share.123pan.cn/123pan/dhm9-YQfeA",
+      "kind": "share",
+      "label": "1.26.66.1 · 731.22 MB",
+      "offer_ids": [
+        "offer:692cc5a2ce15ba6e5d0ace6208e0aa98f1007bc7a6c897ed525acc44f9623df8"
+      ],
+      "password": "",
+      "path": [
+        "MCARC / zihao_il",
+        "ARMv8",
+        "123 云盘",
+        "默认"
+      ],
+      "presentation_id": "presentation:4971a1df31d46eb94a9d3525712a7d8a4d92fa2f1200ec90274787d46ab59115",
+      "provider": "MCARC · 123云盘",
+      "scope": "file",
+      "source_id": "mcarc",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "armeabi-v7a",
+      "count_key": "30898a735480004a",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:b1b029631150130974d749d62cd402013d65ba704c3e1a80969038d15b2c845b"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://pan.quark.cn/s/0b2ccc1a7da1"
+          },
+          "item": {
+            "created": "2026-11-19T10:49:32.510000+00:00",
+            "modified": "2026-11-19T10:49:32.510000+00:00",
+            "name": "Minecraft PE 1.26.66.1 v7a.apk",
+            "size": 756071999,
+            "type": "file"
+          },
+          "network_observed": true,
+          "raw_version": "26.66",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://pan.quark.cn/s/0b2ccc1a7da1",
+      "kind": "share",
+      "label": "下载",
+      "offer_ids": [
+        "offer:69fb79ac940e558a6c3379070182b3fc97aea320efd7ab2f0058062ee9af8438"
+      ],
+      "password": "",
+      "path": [
+        "MCDownload",
+        "ARMv7",
+        "夸克网盘"
+      ],
+      "presentation_id": "presentation:e4d62e56164e95530a5a88538da3191ff6675bb540a1367d065315d8d96c7651",
+      "provider": "夸克网盘",
+      "scope": "file",
+      "source_id": "mcdwei",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "arm64-v8a",
+      "count_key": "056de3e8c1706044",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:1b5764bc1c61618ef582e5a1be9775a327f289cd63db62afb67981340f00163a"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://drive.uc.cn/s/a260c8d2eaa94?public=1"
+          },
+          "item": {
+            "created": "2026-11-19T11:12:51.535000+00:00",
+            "modified": "2026-11-19T11:12:51.535000+00:00",
+            "name": "Minecraft PE 1.26.66.1 v8a.apk",
+            "size": 766737967,
+            "type": "file"
+          },
+          "network_observed": true,
+          "raw_version": "1.26.66.1",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://drive.uc.cn/s/a260c8d2eaa94?public=1",
+      "kind": "share",
+      "label": "1.26.66.1 · 731.22 MB",
+      "offer_ids": [
+        "offer:6bc68d32a52e698eb70f3c5e57f2f67b2855d3f771a0f6c6f3f717acacdf5dc7"
+      ],
+      "password": "",
+      "path": [
+        "MCARC / zihao_il",
+        "ARMv8",
+        "UC 网盘"
+      ],
+      "presentation_id": "presentation:95ae67875c5ee8230c1c64818b122a8d04c1d0b219572bdd405656f019b2006c",
+      "provider": "MCARC · UC网盘",
+      "scope": "file",
+      "source_id": "mcarc",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "armeabi-v7a",
+      "count_key": "4e4794198eed2532",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:8cf309f76e3e34f7c3e12a5165127448b3bea6260d58ae8236c390bf8bf51d2a"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://dl.minecraftandroid.net/minecraft-pe/1-26-66-1/minecraft-1.26.66.1-armeabi-v7a-compressed.apk"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "minecraft-1.26.66.1-armeabi-v7a-compressed.apk",
+            "size": 718924677,
+            "type": "file"
+          },
+          "network_observed": false,
+          "raw_version": "",
+          "status": "upstream_fields",
+          "tree_complete": false
+        }
+      ],
+      "href": "https://dl.minecraftandroid.net/minecraft-pe/1-26-66-1/minecraft-1.26.66.1-armeabi-v7a-compressed.apk",
+      "kind": "direct",
+      "label": "26.66.1",
+      "offer_ids": [
+        "offer:6cb0fa8fa1827aa0a8d9fab4b7b9bbce3df15aa2bcebf7cfcce3e34755123efe"
+      ],
+      "password": "",
+      "path": [
+        "MCPELIFE",
+        "ARMv7",
+        "APK "
+      ],
+      "presentation_id": "presentation:415cb77f14202a5bdd58ed322cc58384eba657d2d93f35c6901bf0a51cc2ffcd",
+      "provider": "MCPELIFE · APK 直链",
+      "scope": "file",
+      "source_id": "mcpelife",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "armeabi-v7a",
+      "count_key": "52805d44ce823deb",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:973a1207ecf813351213da26bd47acd7c4705b8f68c0b934bd9620c94631b31f"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://bbk.endyun.ltd/s/1-26-66-1v7"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "Minecraft PE 1.26.66.1 v7a.apk",
+            "size": 756071999,
+            "type": "file"
+          },
+          "network_observed": true,
+          "raw_version": "1.26.66.1",
+          "status": "metadata_read",
+          "tree_complete": false
+        }
+      ],
+      "href": "https://bbk.endyun.ltd/s/1-26-66-1v7",
+      "kind": "share",
+      "label": "1.26.66.1 · 721.05 MB",
+      "offer_ids": [
+        "offer:73c03ba16d8cda3fa69a712f1677a1d2ef28759f2ec9f325e9918a0fa7322eb0"
+      ],
+      "password": "",
+      "path": [
+        "MCARC / zihao_il",
+        "ARMv7",
+        "OneDrive"
+      ],
+      "presentation_id": "presentation:928c7ecf49fc49a89187ca3c9450eba9bb213c33930e92013df843ac971eeb9c",
+      "provider": "MCARC · OneDrive",
+      "scope": "file",
+      "source_id": "mcarc",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "armeabi-v7a",
+      "count_key": "c8165c94886ace52",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:5848002364ca2c1d05f700d78e5ae4989ac8e3ed0ab8a7ea635320817e48f5f9"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://dl.minecraftandroid.net/minecraft-pe/1-26-66-1/minecraft-1.26.66.1-armeabi-v7a-clone-compressed.apk"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "minecraft-1.26.66.1-armeabi-v7a-clone-compressed.apk",
+            "size": 718924677,
+            "type": "file"
+          },
+          "network_observed": false,
+          "raw_version": "",
+          "status": "upstream_fields",
+          "tree_complete": false
+        }
+      ],
+      "href": "https://dl.minecraftandroid.net/minecraft-pe/1-26-66-1/minecraft-1.26.66.1-armeabi-v7a-clone-compressed.apk",
+      "kind": "direct",
+      "label": "26.66.1",
+      "offer_ids": [
+        "offer:7adca73da940c623be9dd4993b2967a4397f7fbcc5cd12e5c3a317bfd0375704"
+      ],
+      "password": "",
+      "path": [
+        "MCPELIFE",
+        "ARMv7",
+        "APK "
+      ],
+      "presentation_id": "presentation:6afa4deba9bf6c8749984cc429f2785d226a2cf45a928c283b7ceaa7b080bd9f",
+      "provider": "MCPELIFE · APK 直链",
+      "scope": "file",
+      "source_id": "mcpelife",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "arm64-v8a",
+      "count_key": "23157d536d105d71",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:2553a5bbeeb5692b03049e966fc68eff0d8747b60da5fb83dd467daa8b10ad99"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://yun.139.com/shareweb/#/w/i/2yA8JPAhjAKnw"
+          },
+          "item": {
+            "created": "",
+            "modified": "2026-11-19T21:49:06+08:00",
+            "name": "Minecraft PE 1.26.66.1 v8a.apk",
+            "size": 766737967,
+            "type": "file"
+          },
+          "network_observed": true,
+          "raw_version": "26.66",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://yun.139.com/shareweb/#/w/i/2yA8JPAhjAKnw",
+      "kind": "share",
+      "label": "下载",
+      "offer_ids": [
+        "offer:8510cf5ea1e317f6058b092f500af22609480785b0c8ec6e601c2d977b749b71"
+      ],
+      "password": "",
+      "path": [
+        "MCDownload",
+        "ARMv8",
+        "移动云盘"
+      ],
+      "presentation_id": "presentation:af3b5560cf62571aab3a1db290b3238b913267ef0529e259eac162da631a19a5",
+      "provider": "移动云盘",
+      "scope": "file",
+      "source_id": "mcdwei",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "arm64-v8a",
+      "count_key": "fe1f85dcf6c93a43",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:29d88447e80f501c84b64862e3307a96e3a459b2af2bcc84c16caee9db8aa591"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://pan.quark.cn/s/dd91a50e82e8"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "Minecraft PE 1.26.66.1 v8a原版.apks",
+            "size": null,
+            "type": "collection"
+          },
+          "network_observed": true,
+          "raw_version": "1.26.66.1",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://pan.quark.cn/s/dd91a50e82e8",
+      "kind": "share",
+      "label": "Minecraft PE 1.26.66.1 v8a 原版.apks",
+      "offer_ids": [
+        "offer:8d57523b688eeb213aadd45f5f73275934c7afdbe1a1494a5efbe596a4f04e73"
+      ],
+      "password": "",
+      "path": [
+        "MCARC / zihao_il",
+        "ARMv8",
+        "夸克网盘",
+        "原 OneDrive_365"
+      ],
+      "presentation_id": "presentation:3182d366c0a16605c6273a2db503f130b991407767499368246fc220db4026db",
+      "provider": "MCARC · 夸克网盘(原OneDrive_365)",
+      "scope": "file",
+      "source_id": "mcarc",
+      "variant": "原OneDrive_365"
+    },
+    {
+      "access": "unknown",
+      "arch": "arm64-v8a",
+      "count_key": "fe1f85dcf6c93a43",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:6c6ecb802037cfdc93f91e94d958339b63375e100cfc1e72baf15f0213ec86a6"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://pan.quark.cn/s/dd91a50e82e8"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "Minecraft PE 1.26.66.1 v8a原版.apks",
+            "size": null,
+            "type": "collection"
+          },
+          "network_observed": true,
+          "raw_version": "26.66",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://pan.quark.cn/s/dd91a50e82e8",
+      "kind": "share",
+      "label": "下载",
+      "offer_ids": [
+        "offer:a329a7127865a2796f67f4d1ca8ac61fe6eb77f0d9ed6cc2c1bb2e8b20b1d178"
+      ],
+      "password": "",
+      "path": [
+        "MCDownload",
+        "ARMv8",
+        "夸克网盘（原 OneDrive_365）"
+      ],
+      "presentation_id": "presentation:3096f90b4d820d394be72c18555f8f3e4c63879a152473935cf9a01fddec12ba",
+      "provider": "夸克网盘（原 OneDrive_365）",
+      "scope": "file",
+      "source_id": "mcdwei",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "armeabi-v7a",
+      "count_key": "30898a735480004a",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:eb768d93d0365eb21ea235868514bf7d46d8c10847f83a7a910b7644255b41d2"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://pan.quark.cn/s/0b2ccc1a7da1"
+          },
+          "item": {
+            "created": "2026-11-19T10:49:32.510000+00:00",
+            "modified": "2026-11-19T10:49:32.510000+00:00",
+            "name": "Minecraft PE 1.26.66.1 v7a.apk",
+            "size": 756071999,
+            "type": "file"
+          },
+          "network_observed": true,
+          "raw_version": "1.26.66.1",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://pan.quark.cn/s/0b2ccc1a7da1",
+      "kind": "share",
+      "label": "1.26.66.1 · 721.05 MB",
+      "offer_ids": [
+        "offer:a84188d5c2c363682cf9339bfa9df3dff7642c48efe79d2bfb5b4fee45e7700b"
+      ],
+      "password": "",
+      "path": [
+        "MCARC / zihao_il",
+        "ARMv7",
+        "夸克网盘",
+        "默认"
+      ],
+      "presentation_id": "presentation:c603f0c2f5f8e381b9c18c39a8162684854932ab49643ce93aa65769572cb493",
+      "provider": "MCARC · 夸克网盘",
+      "scope": "file",
+      "source_id": "mcarc",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "armeabi-v7a",
+      "count_key": "52805d44ce823deb",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:64e6361411ae605b1652a9427dc9ff976d3a07c29917c3b5bb024c11af201014"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://bbk.endyun.ltd/s/1-26-66-1v7"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "Minecraft PE 1.26.66.1 v7a.apk",
+            "size": 756071999,
+            "type": "file"
+          },
+          "network_observed": true,
+          "raw_version": "26.66",
+          "status": "metadata_read",
+          "tree_complete": false
+        }
+      ],
+      "href": "https://bbk.endyun.ltd/s/1-26-66-1v7",
+      "kind": "share",
+      "label": "下载",
+      "offer_ids": [
+        "offer:acad09c262354140baae04c2bbc14cddac8e8bff16525bf39fbe2df0f4da2ee0"
+      ],
+      "password": "",
+      "path": [
+        "MCDownload",
+        "ARMv7",
+        "OneDrive"
+      ],
+      "presentation_id": "presentation:ce37c82b54f97103dbe6d98a05976a70d5a2eec02d066b2a688aa378ba9bce30",
+      "provider": "OneDrive",
+      "scope": "file",
+      "source_id": "mcdwei",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "arm64-v8a",
+      "count_key": "109e58bcc91846dd",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:f73b36b1dd38d949552460af143d6931443038cabeb17eed4a1a108192611ed7"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://pan.quark.cn/s/d66538f91cc7"
+          },
+          "item": {
+            "created": "2026-11-19T10:49:17.830000+00:00",
+            "modified": "2026-11-19T10:49:17.830000+00:00",
+            "name": "Minecraft PE 1.26.66.1 v8a.apk",
+            "size": 766737967,
+            "type": "file"
+          },
+          "network_observed": true,
+          "raw_version": "26.66",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://pan.quark.cn/s/d66538f91cc7",
+      "kind": "share",
+      "label": "下载",
+      "offer_ids": [
+        "offer:b179822cf42d3e50fc718f9e48f2094a5d4009a79c2396872a85731572c270f3"
+      ],
+      "password": "",
+      "path": [
+        "MCDownload",
+        "ARMv8",
+        "夸克网盘"
+      ],
+      "presentation_id": "presentation:7ca5eab8ca7ce2f583f8768ebc7a122beae92a5d004e73546e166e3c66b276fe",
+      "provider": "夸克网盘",
+      "scope": "file",
+      "source_id": "mcdwei",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "arm64-v8a",
+      "count_key": "47090693d1ad717b",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:f5cc33eb13f749f00d3cf6f6639dd86b1c9777a200571d2505ffc146f71de996"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://bbk.endyun.ltd/s/1-26-66-1v8"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "Minecraft PE 1.26.66.1 v8a.apk",
+            "size": 766737967,
+            "type": "file"
+          },
+          "network_observed": true,
+          "raw_version": "1.26.66.1",
+          "status": "metadata_read",
+          "tree_complete": false
+        }
+      ],
+      "href": "https://bbk.endyun.ltd/s/1-26-66-1v8",
+      "kind": "share",
+      "label": "1.26.66.1 · 731.22 MB",
+      "offer_ids": [
+        "offer:b38fb772734a828090826e72f3f775c7dd533de382c45039532a472009294bed"
+      ],
+      "password": "",
+      "path": [
+        "MCARC / zihao_il",
+        "ARMv8",
+        "OneDrive"
+      ],
+      "presentation_id": "presentation:2583e7088bf23acb36b672aa571bee54775bf028613821964bae464958e2271c",
+      "provider": "MCARC · OneDrive",
+      "scope": "file",
+      "source_id": "mcarc",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "armeabi-v7a",
+      "count_key": "dee3f9b16acd2d62",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:70e228007f6f3ade7e40f25d82beb9bb453bf24d8303e3c75487b8fa40b42a43"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://dl.minecraftandroid.net/minecraft-pe/1-26-66-1/minecraft-1.26.66.1-armeabi-v7a-clone.apk"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "minecraft-1.26.66.1-armeabi-v7a-clone.apk",
+            "size": 718924677,
+            "type": "file"
+          },
+          "network_observed": false,
+          "raw_version": "",
+          "status": "upstream_fields",
+          "tree_complete": false
+        }
+      ],
+      "href": "https://dl.minecraftandroid.net/minecraft-pe/1-26-66-1/minecraft-1.26.66.1-armeabi-v7a-clone.apk",
+      "kind": "direct",
+      "label": "26.66.1",
+      "offer_ids": [
+        "offer:ba1da004b5f4b69142858985eb746d0ca1626f27193a088a7a296745eafc1aac"
+      ],
+      "password": "",
+      "path": [
+        "MCPELIFE",
+        "ARMv7",
+        "APK "
+      ],
+      "presentation_id": "presentation:7fd1c39f301d9407571521e403ce369fef206148a2e201b9472df3654e54ce8f",
+      "provider": "MCPELIFE · APK 直链",
+      "scope": "file",
+      "source_id": "mcpelife",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "armeabi-v7a",
+      "count_key": "012e74def4eef72a",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:cdd1752cbf7483cda93f45026c121f03302b23827a22e6f7b74e25d971f7753a"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://1714674.share.123pan.cn/123pan/dhm9-FQfeA"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "",
+            "size": null,
+            "type": "collection"
+          },
+          "network_observed": true,
+          "raw_version": "26.66",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://1714674.share.123pan.cn/123pan/dhm9-FQfeA",
+      "kind": "share",
+      "label": "下载",
+      "offer_ids": [
+        "offer:c5507cbd2f76e1abc0901edf43e214877a05f163f7d780357ef2bda75094e8d0"
+      ],
+      "password": "",
+      "path": [
+        "MCDownload",
+        "ARMv7",
+        "123云盘（原 OneDrive_365）"
+      ],
+      "presentation_id": "presentation:b05828080a5cd5c6736497c87eda34f8aaf19fb1eb8b15386597bcb5b54883cf",
+      "provider": "123云盘（原 OneDrive_365）",
+      "scope": "file",
+      "source_id": "mcdwei",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "armeabi-v7a",
+      "count_key": "fee40f7cb6ebc9db",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:7d85be87072fe5a422a1f09c45d081304e4d3b1df26931d3462995968a5d0be3"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [
+            "object_binding"
+          ],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://mcdl.xbu.hk/#/stable?v=1.26.66.1"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "",
+            "size": null,
+            "type": "file"
+          },
+          "network_observed": false,
+          "raw_version": "",
+          "status": "upstream_fields",
+          "tree_complete": false
+        }
+      ],
+      "href": "https://mcdl.xbu.hk/#/stable?v=1.26.66.1",
+      "kind": "site",
+      "label": "下载",
+      "offer_ids": [
+        "offer:c600a8e4a333587162ffbde7d0072fd108deaa9fccd09cd09b3545d7ebe15635"
+      ],
+      "password": "",
+      "path": [
+        "小布",
+        "ARMv7",
+        "路径修改去音乐包"
+      ],
+      "presentation_id": "presentation:779eda130a63b6f7d669d2e67379fde5bdb934750a92b698b7a598de7377da48",
+      "provider": "小布 · 路径修改去音乐包",
+      "scope": "file",
+      "source_id": "xiaobu",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "arm64-v8a",
+      "count_key": "a044ab7aa4427e56",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:0536a5d99254e9628af22cac2fbe495297e8eb309612dcc5b3c4c161bee2a0a9"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://dl.minecraftandroid.net/minecraft-pe/1-26-66-1/minecraft-1.26.66.1-arm64-v8a-clone-compressed.apk"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "minecraft-1.26.66.1-arm64-v8a-clone-compressed.apk",
+            "size": 1063801323,
+            "type": "file"
+          },
+          "network_observed": false,
+          "raw_version": "",
+          "status": "upstream_fields",
+          "tree_complete": false
+        }
+      ],
+      "href": "https://dl.minecraftandroid.net/minecraft-pe/1-26-66-1/minecraft-1.26.66.1-arm64-v8a-clone-compressed.apk",
+      "kind": "direct",
+      "label": "26.66.1",
+      "offer_ids": [
+        "offer:c9a9d72802e2bafddedf1163e2233187ea9a3f56bb76828785884ffa3f13b06c"
+      ],
+      "password": "",
+      "path": [
+        "MCPELIFE",
+        "ARMv8",
+        "APK "
+      ],
+      "presentation_id": "presentation:a9b67557e79489fe1a012e5f0979b80a3512b25eac25d9465abb6f570666d78b",
+      "provider": "MCPELIFE · APK 直链",
+      "scope": "file",
+      "source_id": "mcpelife",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "arm64-v8a",
+      "count_key": "4320f5e50e0c24a9",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:872d7985cbfd24c83f8fa2e00680179a927139cae3697dffd52877370393201e"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://1714674.share.123pan.cn/123pan/dhm9-Nh7bA"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "",
+            "size": null,
+            "type": "collection"
+          },
+          "network_observed": true,
+          "raw_version": "1.26.66.1",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://1714674.share.123pan.cn/123pan/dhm9-Nh7bA",
+      "kind": "share",
+      "label": "下载",
+      "offer_ids": [
+        "offer:cb1bd5342910e456c5088a3e963e9d9e3418952051c3329e4110a163b7f6ba0e"
+      ],
+      "password": "",
+      "path": [
+        "MCARC / zihao_il",
+        "ARMv8",
+        "123 云盘",
+        "原 OneDrive_365"
+      ],
+      "presentation_id": "presentation:6d16db520d384bc22cf7345b3a28ae58d288741e4e71c8e101695b9bbacbfe32",
+      "provider": "MCARC · 123云盘(原OneDrive_365)",
+      "scope": "file",
+      "source_id": "mcarc",
+      "variant": "原OneDrive_365"
+    },
+    {
+      "access": "unknown",
+      "arch": "arm64-v8a",
+      "count_key": "109e58bcc91846dd",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:644145051005cecd4c64e31d4a8da1a77692d19a30fda83ef091b7b049a3fab1"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://pan.quark.cn/s/d66538f91cc7"
+          },
+          "item": {
+            "created": "2026-11-19T10:49:17.830000+00:00",
+            "modified": "2026-11-19T10:49:17.830000+00:00",
+            "name": "Minecraft PE 1.26.66.1 v8a.apk",
+            "size": 766737967,
+            "type": "file"
+          },
+          "network_observed": true,
+          "raw_version": "1.26.66.1",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://pan.quark.cn/s/d66538f91cc7",
+      "kind": "share",
+      "label": "1.26.66.1 · 731.22 MB",
+      "offer_ids": [
+        "offer:cdd262560086af3331b92ffed79396b06b6c99378c93d2e1ebf9a10a7bd3d808"
+      ],
+      "password": "",
+      "path": [
+        "MCARC / zihao_il",
+        "ARMv8",
+        "夸克网盘",
+        "默认"
+      ],
+      "presentation_id": "presentation:d510d4e0a7db8c4be943e1af69f59b08770b250752d8977d47ac6ddad7b6cc5c",
+      "provider": "MCARC · 夸克网盘",
+      "scope": "file",
+      "source_id": "mcarc",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "arm64-v8a",
+      "count_key": "47090693d1ad717b",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:8d4f13d553d45602fd04262f8bd616d65078ae3d25d7bb17369378cd90d6c9b5"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://bbk.endyun.ltd/s/1-26-66-1v8"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "Minecraft PE 1.26.66.1 v8a.apk",
+            "size": 766737967,
+            "type": "file"
+          },
+          "network_observed": true,
+          "raw_version": "26.66",
+          "status": "metadata_read",
+          "tree_complete": false
+        }
+      ],
+      "href": "https://bbk.endyun.ltd/s/1-26-66-1v8",
+      "kind": "share",
+      "label": "下载",
+      "offer_ids": [
+        "offer:d6f3199f4bd65b73cefb0520359f5868ef67a781d3db38177a52d9211bdb0fbe"
+      ],
+      "password": "",
+      "path": [
+        "MCDownload",
+        "ARMv8",
+        "OneDrive"
+      ],
+      "presentation_id": "presentation:8e117639e42551d67de3456ae71804db50d3069079f6a7eba63c2e6e2f276a0d",
+      "provider": "OneDrive",
+      "scope": "file",
+      "source_id": "mcdwei",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "arm64-v8a",
+      "count_key": "fee40f7cb6ebc9db",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:bc869323f8d50e42a7a1a2a40be2bf5ec329e87f2324a95d10825f676b18569f"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [
+            "object_binding"
+          ],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://mcdl.xbu.hk/#/stable?v=1.26.66.1"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "",
+            "size": null,
+            "type": "file"
+          },
+          "network_observed": false,
+          "raw_version": "",
+          "status": "upstream_fields",
+          "tree_complete": false
+        }
+      ],
+      "href": "https://mcdl.xbu.hk/#/stable?v=1.26.66.1",
+      "kind": "site",
+      "label": "下载",
+      "offer_ids": [
+        "offer:de044271039cfb0169f02de2a87953796fcfccf23f85d85ec6810a557cb9ec3b"
+      ],
+      "password": "",
+      "path": [
+        "小布",
+        "ARMv8",
+        "路径修改去音乐包"
+      ],
+      "presentation_id": "presentation:2ebc176270c31e8287a9063c8448c38d8549355fba3069e36bb85808d5a0aa61",
+      "provider": "小布 · 路径修改去音乐包",
+      "scope": "file",
+      "source_id": "xiaobu",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "arm64-v8a",
+      "count_key": "6275d935655cf274",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:83672a403294dae0faadd6aefa5dd81c429ef56ba59937871baa7d3bb29cf2a2"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://dl.minecraftandroid.net/minecraft-pe/1-26-66-1/minecraft-1.26.66.1-arm64-v8a-compressed.apk"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "minecraft-1.26.66.1-arm64-v8a-compressed.apk",
+            "size": 1063801323,
+            "type": "file"
+          },
+          "network_observed": false,
+          "raw_version": "",
+          "status": "upstream_fields",
+          "tree_complete": false
+        }
+      ],
+      "href": "https://dl.minecraftandroid.net/minecraft-pe/1-26-66-1/minecraft-1.26.66.1-arm64-v8a-compressed.apk",
+      "kind": "direct",
+      "label": "26.66.1",
+      "offer_ids": [
+        "offer:de5fdc1111ce24de93753d61292b3e1686e5cda0f5ca8a28100aa0af930ed2b4"
+      ],
+      "password": "",
+      "path": [
+        "MCPELIFE",
+        "ARMv8",
+        "APK "
+      ],
+      "presentation_id": "presentation:2ab2d0e6f85b80e1cf547885b7767a21d052a4703a17423ed019fdec2ae106bf",
+      "provider": "MCPELIFE · APK 直链",
+      "scope": "file",
+      "source_id": "mcpelife",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "arm64-v8a",
+      "count_key": "21965bdeec4d9bc9",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:921388a79d51cb782a0a4f5eba43193e35db952c607967b7acd8afcdc293f77f"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://1714674.share.123pan.cn/123pan/dhm9-YQfeA"
+          },
+          "item": {
+            "created": "2026-11-19T18:44:26+08:00",
+            "modified": "2026-11-19T18:44:26+08:00",
+            "name": "Minecraft PE 1.26.66.1 v8a.apk",
+            "size": 766737967,
+            "type": "file"
+          },
+          "network_observed": true,
+          "raw_version": "26.66",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://1714674.share.123pan.cn/123pan/dhm9-YQfeA",
+      "kind": "share",
+      "label": "下载",
+      "offer_ids": [
+        "offer:e473ac55cb68c122424a15eedbceb0f347f990ca4a88e8803a0d287b8d05e324"
+      ],
+      "password": "",
+      "path": [
+        "MCDownload",
+        "ARMv8",
+        "123云盘"
+      ],
+      "presentation_id": "presentation:8054adeddb57d9f30aab9a5ec532c9bcf24dc3b43693831c31f4a3755830f6d6",
+      "provider": "123云盘",
+      "scope": "file",
+      "source_id": "mcdwei",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "armeabi-v7a",
+      "count_key": "012e74def4eef72a",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:21b035903097ceb5280c27f56f81edaf6948197053b86ed0b394254e76651e3e"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://1714674.share.123pan.cn/123pan/dhm9-FQfeA"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "",
+            "size": null,
+            "type": "collection"
+          },
+          "network_observed": true,
+          "raw_version": "1.26.66.1",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://1714674.share.123pan.cn/123pan/dhm9-FQfeA",
+      "kind": "share",
+      "label": "下载",
+      "offer_ids": [
+        "offer:eba09e5ddd6dd5e97a1018924cf4b51e931321f7c54f2965e2b5698df7fa6350"
+      ],
+      "password": "",
+      "path": [
+        "MCARC / zihao_il",
+        "ARMv7",
+        "123 云盘",
+        "原 OneDrive_365"
+      ],
+      "presentation_id": "presentation:253c266bc14de2ea0de5d85e1163beb0c513d5ce4c1f72475abff50f7894185b",
+      "provider": "MCARC · 123云盘(原OneDrive_365)",
+      "scope": "file",
+      "source_id": "mcarc",
+      "variant": "原OneDrive_365"
+    },
+    {
+      "access": "unknown",
+      "arch": "arm64-v8a",
+      "count_key": "056de3e8c1706044",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:429b1c2ebb9e5cee2910dc49b8e39eac1b490af5f1d148b4343f247f968e3088"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://drive.uc.cn/s/a260c8d2eaa94?public=1"
+          },
+          "item": {
+            "created": "2026-11-19T11:12:51.535000+00:00",
+            "modified": "2026-11-19T11:12:51.535000+00:00",
+            "name": "Minecraft PE 1.26.66.1 v8a.apk",
+            "size": 766737967,
+            "type": "file"
+          },
+          "network_observed": true,
+          "raw_version": "26.66",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://drive.uc.cn/s/a260c8d2eaa94?public=1",
+      "kind": "share",
+      "label": "下载",
+      "offer_ids": [
+        "offer:ee94418a1b586d860b41fdcd67b281ea08df91d8aab25e44a54220cf6dfbeb12"
+      ],
+      "password": "",
+      "path": [
+        "MCDownload",
+        "ARMv8",
+        "UC 网盘"
+      ],
+      "presentation_id": "presentation:3fada51b7a38edade731c65eb8ecbc414b789a17cfdc6d359579044fc8e95978",
+      "provider": "UC 网盘",
+      "scope": "file",
+      "source_id": "mcdwei",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "armeabi-v7a",
+      "count_key": "59880aae5ccf4a9f",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:e1b2c8121dc5c5671259e87be7c7d15a1716c324765c175ead887214a1361960"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://pan.quark.cn/s/0a658bb995c8"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "Minecraft PE 1.26.66.1 v7a原版.apks",
+            "size": null,
+            "type": "collection"
+          },
+          "network_observed": true,
+          "raw_version": "1.26.66.1",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://pan.quark.cn/s/0a658bb995c8",
+      "kind": "share",
+      "label": "Minecraft PE 1.26.66.1 v7a 原版.apks",
+      "offer_ids": [
+        "offer:efa29aa5943b083830dd4816f08f0c3e02426caa383a7c44bb9a5e0eac11301f"
+      ],
+      "password": "",
+      "path": [
+        "MCARC / zihao_il",
+        "ARMv7",
+        "夸克网盘",
+        "原 OneDrive_365"
+      ],
+      "presentation_id": "presentation:6eddca8a9c577eb32ad1b22227f8cbc08f51f3f360c24062cb22a92341f451b8",
+      "provider": "MCARC · 夸克网盘(原OneDrive_365)",
+      "scope": "file",
+      "source_id": "mcarc",
+      "variant": "原OneDrive_365"
+    },
+    {
+      "access": "unknown",
+      "arch": "armeabi-v7a",
+      "count_key": "de0da0a6c49cf365",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:24f56dc06aed3f8d2d62adc31c153a8bc7d49877b1dbf8a4b704309f8a37edb9"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://drive.uc.cn/s/95016d722d8b4?public=1"
+          },
+          "item": {
+            "created": "2026-11-19T11:12:51.758000+00:00",
+            "modified": "2026-11-19T11:12:51.758000+00:00",
+            "name": "Minecraft PE 1.26.66.1 v7a.apk",
+            "size": 756071999,
+            "type": "file"
+          },
+          "network_observed": true,
+          "raw_version": "1.26.66.1",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://drive.uc.cn/s/95016d722d8b4?public=1",
+      "kind": "share",
+      "label": "1.26.66.1 · 721.05 MB",
+      "offer_ids": [
+        "offer:f2c1d7c36964468fc446c01792210381f293388afd9a071954f10b712d5d8773"
+      ],
+      "password": "",
+      "path": [
+        "MCARC / zihao_il",
+        "ARMv7",
+        "UC 网盘"
+      ],
+      "presentation_id": "presentation:6a336223ff6815f7957e0066c080de3fb97a4a722417c1a9d058cbc18ffa26ea",
+      "provider": "MCARC · UC网盘",
+      "scope": "file",
+      "source_id": "mcarc",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "armeabi-v7a",
+      "count_key": "de0da0a6c49cf365",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:4aba653fbb855a688ef85dda31ca7821b8450dab94e886ddc43a571e4bfd7ad0"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://drive.uc.cn/s/95016d722d8b4?public=1"
+          },
+          "item": {
+            "created": "2026-11-19T11:12:51.758000+00:00",
+            "modified": "2026-11-19T11:12:51.758000+00:00",
+            "name": "Minecraft PE 1.26.66.1 v7a.apk",
+            "size": 756071999,
+            "type": "file"
+          },
+          "network_observed": true,
+          "raw_version": "26.66",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://drive.uc.cn/s/95016d722d8b4?public=1",
+      "kind": "share",
+      "label": "下载",
+      "offer_ids": [
+        "offer:f751f60f373d54fbf5ecee04e0a93c1ce50d1cb859413b28c9978b3f873824ac"
+      ],
+      "password": "",
+      "path": [
+        "MCDownload",
+        "ARMv7",
+        "UC 网盘"
+      ],
+      "presentation_id": "presentation:34adda955fbc5800633c65c55db4d80afb38bc465f38604b13b1bb363fb2baba",
+      "provider": "UC 网盘",
+      "scope": "file",
+      "source_id": "mcdwei",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "armeabi-v7a",
+      "count_key": "9d4b5736f169c492",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:8972a64047fe201551c18cabcba42b99392b6831284108360378ef2c35d78f04"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yA8HXwt0iL85"
+          },
+          "item": {
+            "created": "",
+            "modified": "2026-11-19T21:38:36+08:00",
+            "name": "Minecraft PE 1.26.66.1 v7a.apk",
+            "size": 756071999,
+            "type": "file"
+          },
+          "network_observed": true,
+          "raw_version": "26.66",
+          "status": "metadata_read",
+          "tree_complete": true
+        }
+      ],
+      "href": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yA8HXwt0iL85",
+      "kind": "page",
+      "label": "下载",
+      "offer_ids": [
+        "offer:f7f3c4762088074e17c3e81d87e1953f33356818e28bb903a8efd4e894140f2f"
+      ],
+      "password": "",
+      "path": [
+        "MCDownload",
+        "ARMv7",
+        "移动云盘",
+        "本站解析页"
+      ],
+      "presentation_id": "presentation:9503bd1ffbcd2ab10c4a1f3016ad4036c009be0c8f4bacf38ab412fe2adef65a",
+      "provider": "移动云盘 · 本站解析页",
+      "scope": "file",
+      "source_id": "mcdwei",
+      "variant": "本站解析页"
+    },
+    {
+      "access": "unknown",
+      "arch": "armeabi-v7a",
+      "count_key": "fee40f7cb6ebc9db",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:630dde6859f55e17038591cff06a36a5e78846020aca0ec597b384b4ec5b3000"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [
+            "object_binding"
+          ],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://mcdl.xbu.hk/#/stable?v=1.26.66.1"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "",
+            "size": null,
+            "type": "file"
+          },
+          "network_observed": false,
+          "raw_version": "",
+          "status": "upstream_fields",
+          "tree_complete": false
+        }
+      ],
+      "href": "https://mcdl.xbu.hk/#/stable?v=1.26.66.1",
+      "kind": "site",
+      "label": "下载",
+      "offer_ids": [
+        "offer:f8df8b349ee52da628c2397a869ce277f0dca215b6684f319dd3dcb14be47dcb"
+      ],
+      "password": "",
+      "path": [
+        "小布",
+        "ARMv7",
+        "原版 (APKS)"
+      ],
+      "presentation_id": "presentation:2d61013519f6682a761d135a68564f9ec20cfa05b8409eacd7abd9f89a687de9",
+      "provider": "小布 · 原版 (APKS)",
+      "scope": "file",
+      "source_id": "xiaobu",
+      "variant": ""
+    },
+    {
+      "access": "unknown",
+      "arch": "arm64-v8a",
+      "count_key": "fee40f7cb6ebc9db",
+      "delivery_options": [],
+      "evidence_level": "retained_source_metadata",
+      "evidence_refs": [
+        "evidence:4abd51c2292e8cc049789a7721a81f34822ce28692e64693672e0820f2eea222"
+      ],
+      "file_facts": [
+        {
+          "conflicts": [
+            "object_binding"
+          ],
+          "directory_matches": [],
+          "files_ref": {
+            "payload": "download_file_metadata.json",
+            "url": "https://mcdl.xbu.hk/#/stable?v=1.26.66.1"
+          },
+          "item": {
+            "created": "",
+            "modified": "",
+            "name": "",
+            "size": null,
+            "type": "file"
+          },
+          "network_observed": false,
+          "raw_version": "",
+          "status": "upstream_fields",
+          "tree_complete": false
+        }
+      ],
+      "href": "https://mcdl.xbu.hk/#/stable?v=1.26.66.1",
+      "kind": "site",
+      "label": "下载",
+      "offer_ids": [
+        "offer:fd80b5d1dc19e4dd68612bbfec937cf4f3237cd0b03e9259c8ac7d695720d41a"
+      ],
+      "password": "",
+      "path": [
+        "小布",
+        "ARMv8",
+        "去音乐包"
+      ],
+      "presentation_id": "presentation:a717b7dcf6cdb712eb9c582434309f7f9896295d50b75a01ed936813700e92bd",
+      "provider": "小布 · 去音乐包",
+      "scope": "file",
+      "source_id": "xiaobu",
+      "variant": ""
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "13w05a-1504",
+      "channel": "snapshot",
+      "route": "download/java/special/13w05a-1504/index.html",
+      "publication_sha256": "02f3e424a1e13022302f1e03bf9777edaeedf9b0313ab55a2c4611108ab2c09c",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w05a-1504.jar",
+          "count_key": "ef5c0bf42b3e6c3d",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "13w05a-1504 · 6.14 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.20.73.1",
+      "channel": "release",
+      "route": "download/windows/1-20/1-20-73-1/index.html",
+      "publication_sha256": "2e59a80cd6c56a3beaaba765bc46efe40a2f5d2cf89723296c92859f879a4037",
+      "offers": [
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/s/0yRUN",
+          "count_key": "dff81e1cfe334d81",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "已收录渠道",
+              "ARM64"
+            ],
+            "label": "1.20.73 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/s/0yRUN",
+          "count_key": "dff81e1cfe334d81",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "已收录渠道",
+              "x64"
+            ],
+            "label": "1.20.73 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/s/0yRUN",
+          "count_key": "dff81e1cfe334d81",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "已收录渠道",
+              "x86"
+            ],
+            "label": "1.20.73 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://mc.minebbs.com/#/resources/374",
+          "count_key": "b4db75e7c647f69a",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "已收录渠道",
+              "通用",
+              "MineBBS 原帖"
+            ],
+            "label": "1.20.7301.0 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://www.123pan.com/s/N6mrVv-ykX23.html",
+          "count_key": "a9188f0cf85cf9c0",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "已收录渠道",
+              "通用",
+              "123 云盘"
+            ],
+            "label": "1.20.73 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/f/bzVsp/Microsoft.MinecraftUWP_1.20.7301.0_x64__8wekyb3d8bbwe.Appx",
+          "count_key": "d4a6da62f8845170",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "猫盘"
+            ],
+            "label": "1.20.7301.0 0"
+          }
+        },
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/stable?v=1.20.73.01",
+          "count_key": "3bc4d44ffae268f6",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.20.73.01 0"
+          }
+        }
+      ]
+    }
+  ]
+}

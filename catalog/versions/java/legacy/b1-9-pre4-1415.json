@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "b1.9-pre4-1415",
+      "channel": "old",
+      "route": "download/java/legacy/b1-9-pre4-1415/index.html",
+      "publication_sha256": "3fccc23065b4a0f5a3a5241bf33bb2a8b5fd2be9667f4445ccaefd0482fa11e5",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.9/pre/b1.9-pre4-1415.jar",
+          "count_key": "8cf0f89ce7318659",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "b1.9-pre4-1415 · 2.05 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

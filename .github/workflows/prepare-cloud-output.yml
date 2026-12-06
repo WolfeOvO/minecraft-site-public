@@ -1,0 +1,23 @@
+name: Prepare verified Cloudflare output
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: Successful private MC build run
+        required: true
+        default: '44908026978'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: complete-game-cloud-chain
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Reject retired pre-catalog output contract
+        run: |
+          printf '%s\n' 'Retired: use publish-cloud-transaction with a complete catalog-v2 producer.' >&2
+          exit 1

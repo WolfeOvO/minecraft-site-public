@@ -1,0 +1,668 @@
+<!--
+ * @Author: Spectrollay
+ * @WebUI: OreUI V1.1
+ -->
+<!--
+  ~ Copyright © 2020. Spectrollay
+  ~
+  ~ Permission is hereby granted, free of charge, to any person obtaining a copy
+  ~ of this software and associated documentation files (the "Software"), to deal
+  ~ in the Software without restriction, including without limitation the rights
+  ~ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  ~ copies of the Software, and to permit persons to whom the Software is
+  ~ furnished to do so, subject to the following conditions:
+  ~
+  ~ The above copyright notice and this permission notice shall be included in
+  ~ all copies or substantial portions of the Software.
+  ~
+  ~ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  ~ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  ~ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  ~ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  ~ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  ~ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  ~ SOFTWARE.
+  -->
+
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <base href="./"><!-- 项目根路径 -->
+    <meta charset="UTF-8">
+    <meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible">
+    <meta content="webkit" name="renderer">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Minecraft, MC, 我的世界, 版本库, 国际版, Minecraft Bedrock Edition, 基岩版, Minecraft Education Edition, 教育版, Minecraft Trial, 试玩版, Minecraft Demo, 演示版, Minecraft Legends, 传奇, Minecraft Dungeons, 地下城, Minecraft Story Mode, 故事模式, Minecraft Earth, 地球" name="keywords"/>
+    <meta content="星月Minecraft版本库是一个开放共享的资源站,专注于收录Minecraft发布过的所有版本." name="description"/>
+    <meta content="Spectrollay" name="author"/>
+    <link as="image" href="./images/Loading_white.gif" rel="preload">
+    <link as="font" crossorigin="anonymous" href="./fonts/NotoSans-Bold.ttf" rel="preload" type="font/ttf">
+    <link as="font" crossorigin="anonymous" href="./fonts/Minecraft-Ten.otf" rel="preload" type="font/otf">
+    <link as="font" crossorigin="anonymous" href="./fonts/Minecraft-Seven.otf" rel="preload" type="font/otf">
+    <link href="./stylesheet/loading_mask.css" rel="stylesheet">
+    <link href="./stylesheet/public_style.css" rel="stylesheet">
+    <link href="./stylesheet/advanced.css" rel="stylesheet">
+    <link href="./stylesheet/custom_elements.css" rel="stylesheet">
+    <link href="stylesheet/mcfc.css" rel="stylesheet">
+    <link href="./Feed/main.xml" rel="alternate" title="星月Minecraft版本库主要订阅" type="application/rss+xml">
+    <link href="./data/minecraft_repository/messages.xml" rel="alternate" title="星月Minecraft版本库通知订阅" type="application/rss+xml">
+    <link href="./Feed/update.xml" rel="alternate" title="星月Minecraft版本库更新订阅" type="application/rss+xml">
+    <link href="./data/minecraft_repository/database.xml" rel="alternate" title="星月Minecraft版本库数据库订阅" type="application/rss+xml">
+    <link href="./images/logo/Minecraft_Repository_icon.jpg" rel="icon">
+    <style>
+        /* TODO: 在移除预览提示块时移除该样式 */
+        .preview_block {
+            border-bottom: 4px solid #333334;
+            border-top: 4px solid #5A5B5C;
+        }
+
+        /* TODO: 在开放响应式布局测试时移除该样式 */
+        .responsive_design_test {
+            display: none;
+        }
+
+        .edition_block {
+            cursor: pointer;
+            height: 80px;
+            width: auto;
+        }
+
+        .edition_block:hover {
+            background-color: #58585A;
+        }
+
+        .edition_block:active {
+            background-color: #3D3E3F;
+            border: 2px solid #3D3E3F;
+        }
+
+        .main_page_alert {
+            text-align: left;
+        }
+
+        .notice_table {
+            width: auto;
+        }
+
+        .notice_table, .notice_table th, .notice_table td {
+            border: 0;
+        }
+
+        .notice_table td {
+            height: 25px;
+        }
+
+        .notice_table .left_table {
+            text-align: right;
+        }
+
+        .notice_table .right_table {
+            text-align: left;
+        }
+    </style>
+    <script defer>
+        const audios = {};
+
+        function registerAudio(name, path) {
+            const audio = new Audio(path);
+            audio.preload = 'auto';
+            audio.load();
+            audios[name] = audio;
+        }
+
+        registerAudio('click', './sounds/click.ogg');
+        registerAudio('button', './sounds/button.ogg');
+    </script>
+    <title>星月Minecraft版本库</title>
+</head>
+
+<div class="loading_mask" id="loading_mask">
+    <div>
+        <div class="spinner"><img alt="" id="spinner_img" src="./images/Loading_white.gif"/></div>
+        <div class="spinner">
+            <div class="spinner"><span class="spinner_text">生成世界中</span></div>
+        </div>
+        <noscript>
+            <style>
+                #spinner_img, .spinner_text {
+                    display: none;
+                }
+            </style>
+            <div class="spinner"><img alt="" id="spinner_img_error" src="./images/ErrorMessage.png"/></div>
+            <div class="spinner">
+                <div class="spinner"><span class="spinner_text_error">页面无法加载: 当前环境不支持或已禁用脚本.<br>请更换支持脚本的环境或在设置中允许脚本后访问本站.</span></div>
+            </div>
+        </noscript>
+    </div>
+</div>
+
+<body class="old">
+<header>
+    <div class="old header_item header_item_left" id="menu" onclick="clickedMenu();">
+        <img alt="" class="header_left_icon" id="menu_icon" src="./images/Menu.png"/>
+    </div>
+    <div class="header_logo">
+        <img alt="" class="title_icon" src="./images/logo/Minecraft_Repository_icon.jpg"/>
+        <div class="header_title">Repository</div>
+    </div>
+    <div class="header_item header_item_right" id="settings" onclick="playSoundType(this);settingsPage();">
+        <img alt="" class="header_right_icon" src="./images/Settings.png"/>
+    </div>
+</header>
+<scroll-view>
+    <scroll-container class="old primary_scroll_container">
+        <main class="scroll_container" id="main"><nav class="repository-parent-link" style="padding:12px 16px"><a href="/">← Minecraft 版本库</a></nav>
+            <div class="banner_area" id="event_tip1">
+                <div class="banner important_banner" style="margin-bottom: 0"></div>
+            </div>
+            <div class="banner_area" id="event_tip2">
+                <div class="banner important_banner" style="margin-bottom: 0"></div>
+            </div>
+            <div class="banner_area">
+                <div class="banner neutral_banner" id="banner_tip"></div>
+            </div>
+
+            <!-- TODO 在响应式开放测试时显示此提示 -->
+            <div class="responsive_design_test">
+                <div class="main preview_block">
+                    <div class="preview_title">体验响应式设计</div>
+                    <div class="preview_detail">响应式布局现已开启测试,欢迎体验!</div>
+                    <div class="preview_detail">不用担心,在测试期间你可以随时返回旧设计.</div>
+                    <div class="btn_group">
+                        <custom-button data="default|normal|large||false||" js="jumpToPage('./index_new.html');localStorage.setItem(`(${rootPath}/)new_home_test`, 'true');" text="前往新设计"></custom-button>
+                    </div>
+                </div>
+                <div class="block_spacing"></div>
+            </div>
+
+            <div class="block" id="header_notice">
+                <div class="main main-header">
+                    <div class="header_notice_title">
+                        <div class="repository_logo_area" id="repository_logo"></div>
+                    </div>
+                </div>
+                <div class="main header_notice_body">
+                    <div class="description2">
+                        <p>
+                            星月Minecraft版本库是一个开放共享的资源站, 专注于收录<a href="https://www.minecraft.net/" target="_blank">Minecraft</a>发布过的所有版本.
+                        </p>
+                    </div>
+                </div>
+                <div class="main header_notice_body">
+                    <div class="description2">
+                        <table class="notice_table">
+                            <tr>
+                                <th colspan="2">
+                                    <div class="title3">消息</div>
+                                </th>
+                            </tr>
+                            <tr>
+                                <td class="left_table">
+                                    <div class="description2">[2025-06-20]</div>
+                                </td>
+                                <td class="right_table">
+                                    <div class="description2">
+                                        <a href="javascript:void(0);" onclick="jumpToPage('./notifications/#release_4.6.6');">V4.6.6稳定版现已发布</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="left_table">
+                                    <div class="description2">[2024-12-08]</div>
+                                </td>
+                                <td class="right_table">
+                                    <div class="description2">
+                                        <a href="javascript:void(0);" onclick="jumpToPage('./notifications/#update_plan_202412');">更多的版本下载选项!</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="left_table">
+                                    <div class="description2">[2024-06-03]</div>
+                                </td>
+                                <td class="right_table">
+                                    <div class="description2">
+                                        <a href="javascript:void(0);" onclick="jumpToPage('./notifications/#feedback_rewards');">版本库反馈有奖活动上线!</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                        <div class="btn_group">
+                            <custom-button data="default|normal|small||false||" js="toMessage();" text="消息中心"></custom-button>
+                            <custom-button data="default|normal|small||false||" js="toUpdatelog();" text="开发日志"></custom-button>
+                        </div>
+                    </div>
+                </div>
+                <div class="main header_notice_body">
+                    <div class="description2">
+                        <p>请积极支持Minecraft正版!</p>
+                        <p>你可以通过以下方式购买正版:<br>
+                            <a href="https://play.google.com/store/apps/details?id=com.mojang.minecraftpe" target="_blank">Google Play</a> /
+                            <a href="https://apps.apple.com/app/minecraft/id479516143" target="_blank">App Store</a> /
+                            <a href="https://www.minecraft.net/zh-hans/store/minecraft-deluxe-collection-pc" target="_blank">PC 捆绑包</a></p>
+                        <p>不知道如何购买正版?<br>
+                            <a href="javascript:void(0);" onclick="jumpToPage('./guidance/how_to_buy.html');">正版购买指南</a>
+                        </p>
+                    </div>
+                </div>
+                <div class="main header_notice_body">
+                    <div class="title3">使用说明</div>
+                    <div class="description2">
+                        <p>仓库资源说明:</p>
+                        <p>本版本库的资源可分为两大部分, 站内资源和站外资源. 站内资源通常由开发者维护, 提供多渠道下载, 可以保证资源品质; 站外资源通常由第三方维护, 不能保证其资源品质, 请自行甄别(站外资源通常带有链接图标或跳转确认弹窗). 在使用过程中如果发现资源存在问题请及时与我们取得联系, 有想要添加的资源也可以向我们提出.</p>
+                        <p>文件命名规则: </p>
+                        <p>软件名 版本名 种类 架构 类型.apk/.apks<br>
+                            其中种类包括去音乐版(lite), 路径修改版(fix), 官方原版和去验证版; 架构包括universal(armv7, armv8, x86, x86_64), armv7(armeabi-v7a, 32位), armv8(arm64-v8a, 64位), x86(32位)和x86_64(64位); 类型包括release, beta和preview.</p>
+                        <p>关于网盘: </p>
+                        <div class="table_area">
+                            <div class="table-big">
+                                <table>
+                                    <tr>
+                                        <th colspan="7">标准版本分布情况</th>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td>原版<sup>[2]</sup></td>
+                                        <td>中文译名修正<sup>[3]</sup></td>
+                                        <td>去验证版</td>
+                                        <td>去音乐版<sup>[4]</sup></td>
+                                        <td>多架构版<sup>[3]</sup></td>
+                                        <td>路径修改版<sup>[4]</sup></td>
+                                    </tr>
+                                    <tr>
+                                        <td>默认网盘<sup>[1]</sup></td>
+                                        <td>有</td>
+                                        <td>有</td>
+                                        <td>有</td>
+                                        <td>有</td>
+                                        <td>有<sup>[6]</sup></td>
+                                        <td>无</td>
+                                    </tr>
+                                    <tr>
+                                        <td>蓝奏云盘</td>
+                                        <td>无</td>
+                                        <td>无</td>
+                                        <td>部分<sup>[5]</sup></td>
+                                        <td>无</td>
+                                        <td>无</td>
+                                        <td>无</td>
+                                    </tr>
+                                    <tr>
+                                        <td>123 云盘</td>
+                                        <td>有</td>
+                                        <td>有</td>
+                                        <td>有</td>
+                                        <td>有</td>
+                                        <td>有</td>
+                                        <td>无</td>
+                                    </tr>
+                                    <tr>
+                                        <td>天翼云盘</td>
+                                        <td>无</td>
+                                        <td>有</td>
+                                        <td>部分<sup>[2]</sup></td>
+                                        <td>无</td>
+                                        <td>无</td>
+                                        <td>无</td>
+                                    </tr>
+                                    <tr>
+                                        <td>百度云盘</td>
+                                        <td>有</td>
+                                        <td>有</td>
+                                        <td>有</td>
+                                        <td>有</td>
+                                        <td>有<sup>[6]</sup></td>
+                                        <td>无</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <p class="info_text">标准版本目前仅支持Android平台</p>
+                        <div class="info_area">
+                            <div>
+                                <p>
+                                    [1]本站使用的默认网盘服务位于大陆境外,连接可能会有较大波动<br>
+                                    [2]仅支持1.16及以上版本<br>
+                                    [3]仅支持1.20及以上正式版,默认去验证<br>
+                                    [4]仅支持1.20及以上开发版,默认去验证<br>
+                                    [5]仅支持1.14及以下版本<br>
+                                    [6]还包括原版安装包
+                                </p>
+                            </div>
+                        </div>
+                        <div class="table_area">
+                            <div class="table-big">
+                                <table>
+                                    <tr>
+                                        <th colspan="8">其他版本分布情况</th>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td>教育版<sup>[1]</sup></td>
+                                        <td>试玩版<sup>[1]</sup></td>
+                                        <td>演示版<sup>[1]</sup></td>
+                                        <td>地下城</td>
+                                        <td>传奇</td>
+                                        <td>故事模式<sup>[2]</sup></td>
+                                        <td>地球<sup>[1]</sup></td>
+                                    </tr>
+                                    <tr>
+                                        <td>默认网盘</td>
+                                        <td>有</td>
+                                        <td>有</td>
+                                        <td>有</td>
+                                        <td>无</td>
+                                        <td>无</td>
+                                        <td>有</td>
+                                        <td>有</td>
+                                    </tr>
+                                    <tr>
+                                        <td>蓝奏云盘</td>
+                                        <td>无</td>
+                                        <td>无</td>
+                                        <td>无</td>
+                                        <td>无</td>
+                                        <td>无</td>
+                                        <td>无</td>
+                                        <td>有</td>
+                                    </tr>
+                                    <tr>
+                                        <td>123 云盘</td>
+                                        <td>有</td>
+                                        <td>有</td>
+                                        <td>有</td>
+                                        <td>无</td>
+                                        <td>无</td>
+                                        <td>有</td>
+                                        <td>有</td>
+                                    </tr>
+                                    <tr>
+                                        <td>天翼云盘</td>
+                                        <td>无</td>
+                                        <td>无</td>
+                                        <td>无</td>
+                                        <td>无</td>
+                                        <td>无</td>
+                                        <td>无</td>
+                                        <td>无</td>
+                                    </tr>
+                                    <tr>
+                                        <td>百度云盘</td>
+                                        <td>有</td>
+                                        <td>有</td>
+                                        <td>有</td>
+                                        <td>无</td>
+                                        <td>无</td>
+                                        <td>有</td>
+                                        <td>有</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <p class="info_text">其他版本支持平台以标注为准</p>
+                        <div class="info_area">
+                            <div>
+                                <p style="margin-bottom: 0">
+                                    [1]仅支持Android平台<br>
+                                    [2]支持Android/iOS/Windows平台
+                                </p>
+                            </div>
+                        </div>
+                        <p>关于架构: </p>
+                        <div class="table_area">
+                            <div class="table">
+                                <table>
+                                    <tr>
+                                        <td>架构</td>
+                                        <td>适用情况<sup>[1]</sup></td>
+                                    </tr>
+                                    <tr>
+                                        <td>armv7</td>
+                                        <td>几乎所有手机,平板设备</td>
+                                    </tr>
+                                    <tr>
+                                        <td>armv8</td>
+                                        <td>大部分手机,平板设备</td>
+                                    </tr>
+                                    <tr>
+                                        <td>x86</td>
+                                        <td>模拟器,极少数平板</td>
+                                    </tr>
+                                    <tr>
+                                        <td>x86_64</td>
+                                        <td>64位模拟器</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <p>
+                            [1]以上内容根据近年设备架构规律总结, 仅供参考, 可能有部分不符. 你可以使用
+                            <a href="https://play.google.com/store/apps/details?id=flar2.devcheck" target="_blank">
+                                <img alt="link" class="link_img" src="./images/ExternalLink_white.png"/>DevCheck
+                            </a> 查询你的设备架构以选择合适的版本.
+                        </p>
+                        <p>关于Apks: </p>
+                        <p>本版本库部分安装包使用了
+                            <a href="https://developer.android.com/guide/app-bundle/" target="_blank">
+                                <img alt="link" class="link_img" src="./images/ExternalLink_white.png"/>Android App Bundle技术
+                            </a>.
+                            使用此技术的安装包后缀名为apks而不是apk. 你可以使用
+                            <a href="https://mt2.cn/" target="_blank">
+                                <img alt="link" class="link_img" src="./images/ExternalLink_white.png"/>MT管理器
+                            </a> 或
+                            <a href="https://github.com/Aefyr/SAI" target="_blank">
+                                <img alt="link" class="link_img" src="./images/ExternalLink_white.png"/>Split APKs Installer(SAI)
+                            </a> 来安装.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="block_spacing"></div>
+            <div class="block">
+                <div class="main choose_edition_title">选择版本</div>
+                <div class="main edition_block" id="bedrock_edition" onclick="playSound('click');jumpToPage('./download/bedrock/');">
+                    <div>
+                        <div class="title1">Bedrock Edition</div>
+                        <div class="description1">基岩版</div>
+                    </div>
+                </div>
+                <div class="main edition_block" id="pocket_edition" onclick="playSound('click');jumpToPage('./home/pocket_edition.html');">
+                    <div>
+                        <div class="title1">Pocket Edition</div>
+                        <div class="description1">携带版</div>
+                    </div>
+                </div>
+                <div class="main edition_block" id="education_edition" onclick="playSound('click');jumpToPage('./home/education_edition.html');">
+                    <div>
+                        <div class="title1">Education Edition</div>
+                        <div class="description1">教育版</div>
+                    </div>
+                </div>
+                <div class="main edition_block" id="trial" onclick="playSound('click');jumpToPage('./home/trial.html');">
+                    <div>
+                        <div class="title1">Minecraft Trial</div>
+                        <div class="description1">试玩版</div>
+                    </div>
+                </div>
+                <div class="main edition_block" id="demo" onclick="playSound('click');jumpToPage('./home/demo.html');">
+                    <div>
+                        <div class="title1">Minecraft Demo</div>
+                        <div class="description1">演示版</div>
+                    </div>
+                </div>
+                <div class="main edition_block" id="more_edition" onclick="playSound('click');jumpToPage('./home/more_edition.html');">
+                    <div>
+                        <div class="title1">更多版本</div>
+                        <div class="description1">这里可能会有你想要的</div>
+                    </div>
+                </div>
+            </div>
+            <div class="block_spacing"></div>
+            <div class="block" id="footer_notice">
+                <div class="main main-footer">
+                    <div class="footer_notice_title">版本库须知</div>
+                </div>
+                <div class="main footer_notice_body">
+                    <div class="title3">使用条款与免责声明</div>
+                    <div class="description2">
+                        <p>星月Minecraft版本库 (以下称作"本站") 提供的安装包资源仅供正版玩家学习 / 研究或欣赏, 不得传播 / 出售或用于其他任何商业或非商业用途.</p>
+                        <p>你需要对使用本站的行为负责, 在本站下载的安装包所造成的一切后果请自行承担. 请你在24小时内将下载的安装包删除.</p>
+                        <p>本站中的部分链接指向第三方运营的外部网站, 我们不能保证其稳定性和安全性. 在访问这些外部网站时, 你也需要遵循相关的使用条款.</p>
+                        <p>使用本站即代表你同意此使用条款及免责申明. 下载本站提供的安装包即代表你同意 <a href="https://www.minecraft.net/terms" target="_blank">Minecraft使用准则</a> .</p>
+                        <p>本站与 Mojang Studio / Microsoft / NetEase 不存在从属关系.</p>
+                    </div>
+                </div>
+                <div class="main footer_notice_body">
+                    <div class="title3">关于我们</div>
+                    <div class="description2">
+                        <p>版本库开发: <a href="https://github.com/Spectrollay" target="_blank">@Spectrollay</a></p>
+                        <p>版本库维护: <a href="https://github.com/Spectrollay" target="_blank">@Spectrollay</a></p>
+                        <p>默认网盘提供: <a href="https://pan.huang1111.cn/" target="_blank">@huang1111</a></p>
+                        <p>聊天群组:
+                            <a href="https://t.me/spectrollay_workshop" target="_blank">Telegram</a> /
+                            <a href="https://qm.qq.com/q/AqLmKLH9mM" target="_blank">QQ</a> /
+                            <a href="https://yhfx.jwznb.com/share?key=VyTE7W7sLwRl&ts=1684642802" target="_blank">云湖</a></p>
+                        <p>官方频道:
+                            <a href="https://t.me/spectrollay_minecraft_repository" target="_blank">Telegram</a> /
+                            <a href="https://pd.qq.com/s/h8a7gt2u4" target="_blank">QQ</a></p>
+                    </div>
+                </div>
+                <div class="main footer_notice_body">
+                    <div class="title3">捐赠支持</div>
+                    <div class="description2">
+                        <div id="donate_message">
+                            <div class="data_loading_area">
+                                <img alt="" class="data_loading_img" src="./images/Loading_white.gif"/>
+                                <div class="data_loading_text">区块加载中</div>
+                            </div>
+                        </div>
+                        <div class="btn_group">
+                            <custom-button data="default|normal|large||false||" js="jumpToPage('./about/donate.html');" text="打赏"></custom-button>
+                        </div>
+                    </div>
+                </div>
+                <div class="main footer_notice_body">
+                    <div class="title3">特别鸣谢</div>
+                    <div class="description2">
+                        <div id="acknowledgments">
+                            <div class="data_loading_area">
+                                <img alt="" class="data_loading_img" src="./images/Loading_white.gif"/>
+                                <div class="data_loading_text">区块加载中</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="main footer_notice_body">
+                    <div class="title3">友情链接</div>
+                    <div class="description2">
+                        <div class="wrap_flex" id="reciprocal_link_list">
+                            <div class="data_loading_area">
+                                <img alt="" class="data_loading_img" src="./images/Loading_white.gif"/>
+                                <div class="data_loading_text">区块加载中</div>
+                            </div>
+                        </div>
+                        <p><a href="https://wj.qq.com/s2/15430190/90c5/" target="_blank"><img alt="link" class="link_img" src="./images/ExternalLink_white.png"/>交换友链 (验证码: spec6)</a></p>
+                    </div>
+                </div>
+            </div>
+            <div id="page_info">
+                <div class="data_loading_area">
+                    <img alt="" class="data_loading_img" src="./images/Loading_white.gif"/>
+                    <div class="data_loading_text">区块加载中</div>
+                </div>
+            </div>
+        </main>
+    </scroll-container>
+    <custom-scrollbar class="primary_custom_scrollbar">
+        <custom-scrollbar-track></custom-scrollbar-track>
+        <custom-scrollbar-thumb></custom-scrollbar-thumb>
+    </custom-scrollbar>
+</scroll-view>
+
+<!--侧边栏-->
+<div class="old sidebar" id="sidebar">
+    <scroll-view>
+        <scroll-container class="old secondary_scroll_container">
+            <div class="sidebar_content scroll_container">
+                <div class="sidebar_list">
+                    <a class="sidebar_item" href="./index.html#header_notice">版本库信息</a>
+                    <a class="sidebar_item" href="./index.html#bedrock_edition">基岩版</a>
+                    <a class="sidebar_item" href="./index.html#pocket_edition">携带版</a>
+                    <a class="sidebar_item" href="./index.html#education_edition">教育版</a>
+                    <a class="sidebar_item" href="./index.html#trial">试玩版</a>
+                    <a class="sidebar_item" href="./index.html#demo">演示版</a>
+                    <a class="sidebar_item" href="./index.html#more_edition">更多版本</a>
+                    <a class="sidebar_item" href="./index.html#footer_notice">版本库须知</a>
+                </div>
+                <div class="sidebar_info">
+                    <div class="sidebar_detail_title" id="sidebar_bottom_title"></div>
+                    <div class="sidebar_detail" id="sidebar_bottom_detail1"></div>
+                    <div class="sidebar_detail">
+                        <custom-button data="sidebar|normal|||false||" js="clickedSidebarBottomBtn();" text="官方网站"></custom-button>
+                    </div>
+                </div>
+            </div>
+        </scroll-container>
+        <custom-scrollbar class="secondary_custom_scrollbar">
+            <custom-scrollbar-track></custom-scrollbar-track>
+            <custom-scrollbar-thumb></custom-scrollbar-thumb>
+        </custom-scrollbar>
+    </scroll-view>
+</div>
+
+<!-- 遮罩 -->
+<!-- 除了顶栏 -->
+<div class="overlay_main" id="overlay_main" onclick="clickedOverlay();"></div>
+
+<!-- Pop弹窗 -->
+<div class="pop_area" id="pop_area"></div>
+
+<!-- 提示弹窗 -->
+<div class="overlay" id="overlay_alert_modal"></div>
+<modal_area id="alert_modal" style="display: none;"></modal_area>
+
+</body>
+
+<script src="./javascript/loading.js"></script>
+<script src="./library/lunar.js"></script>
+<script src="./library/accessibility.js"></script>
+<script src="./library/lazyLoadImage.js"></script>
+<script src="./javascript/public_script.js?v=b253189f-nested-mc-v3-access"></script>
+<script src="./javascript/public_define.js?v=b253189f-nested-mc-v3-access"></script>
+<script src="./javascript/custom_elements.js?v=b253189f-nested-mc-v3-access"></script>
+<script src="./javascript/events.js"></script>
+<script src="./javascript/data_driven.js?v=b253189f-nested-mc-v3-access"></script>
+<script src="javascript/mcfc.js"></script>
+<script>
+    rootPath = '/gamelib/minecraft/spectrollay';
+    // 惰性加载
+    const lazyImage = new LazyLoadImage('img');
+    lazyImage.init();
+
+    // TODO 新主页测试跳转逻辑
+    if (localStorage.getItem(`(${rootPath}/)new_home_test`) === 'true') {
+        ifNavigating('direct', './index_new.html');
+    }
+
+    switchValues = JSON.parse(localStorage.getItem(`(${rootPath}/)switch_value`)) || {};
+    expNewUiState = switchValues['exp_new_ui'] || false; // 默认禁用
+    if (expNewUiState === 'on') {
+        document.querySelector('.responsive_design_test').style.display = 'block';
+    }
+
+    const repositoryAttribute = localStorage.getItem('minecraft_repository_attribute');
+    if (repositoryAttribute) {
+        if (repositoryAttribute.includes('test=true')) {
+            if (!rootPath.includes('_test')) {
+                ifNavigating('direct', window.location.origin + '/minecraft_repository' + '_test');
+            }
+        } else if (repositoryAttribute.includes('test=false')) {
+            if (rootPath.includes('_test')) {
+                localStorage.setItem('minecraft_repository_attribute', 'test=true');
+            }
+        }
+    } else {
+    }
+</script>
+
+</html>

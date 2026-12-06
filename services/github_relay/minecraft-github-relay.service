@@ -1,0 +1,25 @@
+[Unit]
+Description=Read-only GitHub transport for MC direct backup
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=build
+Group=build
+WorkingDirectory=/srv/mc/backend/github-relay
+ExecStart=/usr/bin/python3 /srv/mc/backend/github-relay/server.py
+Environment=MC_RELAY_PORT=18899
+Environment=MC_RELAY_TOKEN_FILE=/home/build/.config/gh/hosts.yml
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+MemoryMax=192M
+CPUQuota=50%
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

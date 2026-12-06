@@ -1,0 +1,64 @@
+name: Publish an exact verified cloud transaction
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: Successful complete cloud build run
+        required: true
+permissions:
+  contents: write
+  actions: read
+  checks: read
+concurrency:
+  group: complete-game-cloud-chain
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_RUN: ${{ inputs.source_run }}
+      SITE_BASE: /gamelib
+      CATALOG_LATEST_CAS: ${{ vars.CATALOG_LATEST_CAS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r cloud/requirements.txt
+      - name: Resolve exact successful producer
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          run=json.loads(subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/runs/'+os.environ['SOURCE_RUN']],text=True))
+          assert run['conclusion']=='success' and run['path']=='.github/workflows/full-cloud-chain.yml'
+          assert run['head_repository']['full_name']==os.environ['GITHUB_REPOSITORY']
+          Path('producer.json').write_text(json.dumps(run))
+          print('VERIFIED_PRODUCER',run['id'],run['head_sha'])
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run }}
+          name: complete-cloud-transaction-${{ inputs.source_run }}
+          path: build
+      - name: Validate archive, file manifest and producer-bound transaction
+        run: python cloud/restore_transaction.py --producer producer.json
+      # Restore validates all exact audit/file maps. Publishing an existing
+      # producer must not mutate it or manufacture new green audit receipts.
+      - name: Publish GitHub-owned sealed output and durable inputs
+        run: |
+          gh auth setup-git
+          python cloud/publish_branch.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: publication-readback-${{ github.run_id }}
+          path: |
+            build/publication-result.json
+            build/ready.json
+            build/publication-failure.json
+          if-no-files-found: warn
+          retention-days: 7

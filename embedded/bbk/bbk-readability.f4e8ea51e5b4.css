@@ -1,0 +1,12 @@
+/* Respect Varlet's selected palette rather than the OS theme. */
+html { color-scheme:var(--color-scheme,light); }
+.var-field-decorator__placeholder { color:light-dark(#625d68,#d0c8d5)!important; }
+.card-B .var-card__subtitle { color:light-dark(#b42318,#ffb4ab)!important; }
+.card-R .var-card__subtitle { color:light-dark(#246c2b,#9fe1a6)!important; }
+.repository-back a, .var-link--primary, .var-chip__plain, .themeAct-color {
+  color:light-dark(#264c8f,#b6c9ff)!important;
+}
+/* Retain each theme's official toolbar foreground; deepen light toolbar hues. */
+.var-app-bar {
+  background-color:light-dark(color-mix(in srgb,var(--app-bar-color) 85%,#000),var(--app-bar-color))!important;
+}

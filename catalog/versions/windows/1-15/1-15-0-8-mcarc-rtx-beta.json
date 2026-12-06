@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.15.0.8 [MCARC rtx-beta]",
+      "channel": "beta",
+      "route": "download/windows/1-15/1-15-0-8-mcarc-rtx-beta/index.html",
+      "publication_sha256": "73bf1f6ad08bb5b1af39157d9ccf83daba39f7c0904d2c7bea98ce327f3178ac",
+      "offers": [
+        {
+          "source_id": "mcarc_static",
+          "url": "https://0hqk5-my.sharepoint.com/:u:/g/personal/minecraftarchive_0hqk5_onmicrosoft_com/EXYYhDdf3tZNm36vkkfWm1MBKOXBCLHUU-zohO00n74GMg?download=1",
+          "count_key": "bc33274810966c87",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "OneDrive（minecraftarchive）"
+            ],
+            "label": "1.15.0.8 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://remycn-my.sharepoint.cn/:u:/g/personal/admin_cn_remyyyz_com/EbQ8Y-j7mmJGrsTdwDgyNj8BIR1kgmF0WJustUN9-jOF-w?download=1",
+          "count_key": "8df7d01e4b2d92c4",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "OneDrive 世纪互联"
+            ],
+            "label": "1.15.0.8 0"
+          }
+        }
+      ]
+    }
+  ]
+}

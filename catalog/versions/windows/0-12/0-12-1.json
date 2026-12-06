@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "0.12.1",
+      "channel": "release",
+      "route": "download/windows/0-12/0-12-1/index.html",
+      "publication_sha256": "b809ef16b24510633eb2a75799928e2ea49a216cc754e71288f2c12986fcce79",
+      "offers": [
+        {
+          "source_id": "mcdwei",
+          "url": "https://yun.139.com/shareweb/#/w/i/2yA8wbDNs5Nts",
+          "count_key": "f6f8f4b483a8b642",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "分享页"
+            ],
+            "label": "0.12.1 0"
+          }
+        },
+        {
+          "source_id": "mcdwei",
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yA8wbDNs5Nts",
+          "count_key": "11d80283be10b6db",
+          "presentation": {
+            "source_label": "MCDownload",
+            "ancestors": [
+              "MCDownload",
+              "本站解析页"
+            ],
+            "label": "0.12.1 0"
+          }
+        },
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/stable?v=0.12.1",
+          "count_key": "6502ba1f1494ae65",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "0.12.1 0"
+          }
+        },
+        {
+          "source_id": "nullatom",
+          "url": "https://res.nullatom.com/Minecraft/UWP/0.12.1.appx",
+          "count_key": "f9188a96781e7464",
+          "presentation": {
+            "source_label": "NullAtom",
+            "ancestors": [
+              "NullAtom"
+            ],
+            "label": "0.12.1 · 72.78 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

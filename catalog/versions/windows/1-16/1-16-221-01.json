@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.16.221.01",
+      "channel": "release",
+      "route": "download/windows/1-16/1-16-221-01/index.html",
+      "publication_sha256": "c904f757e47a669ba3092be6f72dddbfabbf07f51ec1d68c1c127eb023f25e66",
+      "offers": [
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/s/PeDUe",
+          "count_key": "86adbe38551a2dbd",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL"
+            ],
+            "label": "1.16.221 0"
+          }
+        },
+        {
+          "source_id": "xiaobu",
+          "url": "https://mcdl.xbu.hk/#/stable?v=1.16.221.01",
+          "count_key": "61fc1e43bce2da6e",
+          "presentation": {
+            "source_label": "小布",
+            "ancestors": [
+              "小布"
+            ],
+            "label": "1.16.221.01 0"
+          }
+        },
+        {
+          "source_id": "ganquan",
+          "url": "https://www.123912.com/s/ToF9-QR5w3",
+          "count_key": "60a2e69542e86500",
+          "presentation": {
+            "source_label": "甘泉",
+            "ancestors": [
+              "甘泉"
+            ],
+            "label": "1.16.221.01 · 395.56 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>安全验证 · Wolfe</title>
+<link rel="stylesheet" href="/fleet-fonts/fleet-lang-20261109h.css?v=20261109h">
+<style>
+:root {
+  color-scheme: light dark;
+  --page: #edf2f7;
+  --panel: #ffffff;
+  --ink: #172b45;
+  --muted: #53677f;
+  --line: #dbe4ef;
+  --accent: #2d5de0;
+  --accent-soft: #edf2ff;
+  --success: #167047;
+  --success-soft: #e8f5ef;
+  --error: #ac3d37;
+  --error-soft: #fff0ee;
+  --shadow: 0 20px 64px -28px rgba(25, 51, 88, .28), 0 3px 12px -6px rgba(25, 51, 88, .12);
+}
+* { box-sizing: border-box; }
+html { min-width: 280px; background: var(--page); scrollbar-color: var(--line) var(--page); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 40px 24px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--page);
+  font-family:"Alibaba Sans","Alibaba Sans TC","Alibaba Sans HK","Alibaba PuHuiTi 3",system-ui,sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { color: var(--panel); background: var(--accent); }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; border-radius: 5px; }
+[hidden] { display: none !important; }
+.shell { width: 100%; max-width: 420px; min-width: 0; }
+.checkpoint {
+  padding: 24px;
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+.brand { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 650; line-height: 24px; }
+.brand svg { width: 23px; height: 23px; color: var(--accent); flex: none; }
+.hero { margin-top: 24px; }
+.emblem {
+  width: 50px;
+  height: 55px;
+  margin-bottom: 16px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  position: relative;
+}
+.emblem svg { width: 50px; height: 55px; position: absolute; inset: 0; }
+.emblem .shield-fill { fill: var(--accent-soft); }
+.emblem .success-mark { opacity: 0; }
+h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.035em; line-height: 1.35; text-wrap: balance; }
+.destination { display: flex; align-items: flex-start; gap: 7px; margin: 13px 0 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+.destination svg { width: 15px; height: 15px; margin-top: 3px; flex: none; }
+.destination span { min-width: 0; overflow-wrap: anywhere; font-family:"Alibaba Sans","Alibaba Sans TC","Alibaba Sans HK","Alibaba PuHuiTi 3",system-ui,sans-serif; font-weight: 550; }
+.intro { margin: 15px 0 20px; color: var(--muted); line-height: 1.8; }
+.widget-frame { width:100%; min-width:0; min-height:65px; }
+#ts { display:block; width:100%; min-width:0; min-height:65px; }
+.status { display: flex; align-items: flex-start; gap: 10px; min-height: 48px; margin-top: 15px; }
+.status-mark { width: 16px; height: 16px; margin-top: 4px; position: relative; color: var(--muted); flex: none; }
+.status-mark svg { width: 16px; height: 16px; position: absolute; inset: 0; }
+.status-mark .state-check, .status-mark .state-error { display: none; }
+.status-copy { min-width: 0; }
+.status-title { margin: 0; font-size: 13px; line-height: 1.8; font-weight: 550; }
+.status-detail { margin: 2px 0 0; color: var(--muted); font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }
+.ts-fallback { width: 100%; min-height: 52px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); text-align: left; font-size: 14px; cursor: pointer; }
+.ts-fallback:disabled { cursor: wait; }
+.checkpoint[data-phase="enter"] { animation: tsPageEnter .22s ease-out both; }
+.checkpoint[data-phase="closing"] { animation: tsPageExit .16s ease-in both; pointer-events: none; }
+.footer { animation: tsPageEnter .22s ease-out both; }
+.shell:has(.checkpoint[data-phase="closing"]) .footer { animation: tsPageExit .16s ease-in both; }
+@keyframes tsPageEnter { from { opacity: 0; transform: translateY(10px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes tsPageExit { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(6px) scale(.99); } }
+.note { display: flex; align-items: flex-start; gap: 9px; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.8; }
+.note svg { width: 15px; height: 15px; margin-top: 3px; flex: none; }
+.note p { margin: 0; }
+.note strong { color: var(--ink); font-weight: 600; }
+.footer { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; column-gap: 7px; row-gap: 3px; margin-top: 21px; color: var(--muted); font-size: 11px; line-height: 1.8; text-align: center; }
+.footer svg { width: 16px; height: 16px; flex: none; }
+.footer a { font-weight: 550; text-decoration: none; }
+.noscript { margin: 20px 0 0; color: var(--error); font-size: 13px; }
+.checkpoint[data-state="interactive"] .status-mark,
+.checkpoint[data-state="verifying"] .status-mark { color: var(--accent); }
+/* Animate only while loading, solving or confirming, not while waiting for input. */
+.checkpoint[data-state="loading"] .state-wait,
+.checkpoint[data-state="ready"] .state-wait,
+.checkpoint[data-state="solving"] .state-wait,
+.checkpoint[data-state="verifying"] .state-wait { animation: turn 1.1s linear infinite; }
+.checkpoint[data-state="success"] .emblem { color: var(--success); }
+.checkpoint[data-state="success"] .shield-fill { fill: var(--success-soft); }
+.checkpoint[data-state="success"] .lock-mark { opacity: 0; }
+.checkpoint[data-state="success"] .success-mark { opacity: 1; }
+.checkpoint[data-state="success"] .status-mark, .checkpoint[data-state="success"] .status-title { color: var(--success); }
+.checkpoint[data-state="success"] .state-wait, .checkpoint[data-state="error"] .state-wait { display: none; }
+.checkpoint[data-state="success"] .state-check, .checkpoint[data-state="error"] .state-error { display: block; }
+.checkpoint[data-state="error"] .status-mark, .checkpoint[data-state="error"] .status-title { color: var(--error); }
+@keyframes turn { to { transform: rotate(360deg); } }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #101923;
+    --panel: #17222f;
+    --ink: #ecf2fa;
+    --muted: #b0bfd1;
+    --line: #304152;
+    --accent: #94b4ff;
+    --accent-soft: #23364e;
+    --success: #82d8b0;
+    --success-soft: #213c35;
+    --error: #ffb5ad;
+    --error-soft: #432c2d;
+    --shadow: 0 24px 72px -28px rgba(0, 0, 0, .6), 0 3px 12px -6px rgba(0, 0, 0, .3);
+  }
+}
+@media (max-width: 520px) {
+  body { padding: 28px 16px; }
+  .checkpoint { padding: 24px 16px; border-radius: 20px; }
+  .hero { margin-top: 24px; }
+  .emblem { margin-bottom: 18px; }
+}
+@media (max-width: 360px) {
+  body { padding: 20px 10px; }
+  .checkpoint { padding: 23px 14px 22px; border-radius: 18px; }
+  h1 { font-size: 24px; }
+  .brand { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+<link rel="stylesheet" href="/fleet-fonts/fleet-mono-jb-20261109a.css?v=20261109a"></head>
+<body>
+<div class="shell">
+<main class="checkpoint" id="checkpoint" data-state="loading" aria-labelledby="page-title">
+  <header class="brand">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 5 4.5 14L12 9l4.5 10L21 5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Wolfe</span>
+  </header>
+  <div class="hero">
+    <div class="emblem" aria-hidden="true">
+      <svg viewBox="0 0 62 68" fill="none"><path class="shield-fill" d="M31 3 56 13v19c0 16-13 25-25 32C19 57 6 48 6 32V13L31 3Z"/><path d="M31 3 56 13v19c0 16-13 25-25 32C19 57 6 48 6 32V13L31 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><g class="lock-mark" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="29" width="18" height="15" rx="3"/><path d="M26 29v-5a5 5 0 0 1 10 0v5m-5 6v3"/></g><path class="success-mark" d="m21 33 7 7 14-15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h1 id="page-title">验证后继续访问</h1>
+    <p class="destination"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.4"/><path d="M3 10h14M10 3c2 2 3 4.3 3 7s-1 5-3 7c-2-2-3-4.3-3-7s1-5 3-7Z" stroke="currentColor" stroke-width="1.3"/></svg><span>@@SITE@@</span></p>
+    <p class="intro">请完成下方安全验证，帮助我们阻挡自动化滥用。完成后将自动返回你要访问的页面。</p>
+  </div>
+  <div class="widget-frame" aria-label="Turnstile 安全验证">
+    <div id="ts" data-nonce="@@NONCE@@" data-sitekey="@@SITEKEY@@" data-action="@@ACTION@@"></div>
+    <button class="ts-fallback" id="ts-fallback" type="button" hidden aria-label="重试安全验证">重试安全验证</button>
+  </div>
+  <div class="status" id="status" role="status" aria-live="polite" aria-atomic="true">
+    <span class="status-mark" aria-hidden="true">
+      <svg class="state-wait" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.7" opacity=".22"/><path d="M10 3a7 7 0 0 1 7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <svg class="state-check" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.4" stroke="currentColor" stroke-width="1.4"/><path d="m6.5 10 2.3 2.3 4.7-4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="state-error" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.4" stroke="currentColor" stroke-width="1.4"/><path d="M10 5.8v4.7m0 3.2v.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </span>
+    <div class="status-copy"><p class="status-title" id="status-title">正在加载验证组件</p><p class="status-detail" id="status-detail">请稍候，通常只需片刻。</p></div>
+  </div>
+  <noscript><p class="noscript">此验证需要 JavaScript。请在浏览器中启用 JavaScript，然后刷新页面。</p></noscript>
+  <div class="note"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3.2" y="4.5" width="13.6" height="12" rx="2.2" stroke="currentColor" stroke-width="1.3"/><path d="M6.5 2.5v4m7-4v4M3.5 8.5h13m-10 4 2 2 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><p>验证后，当前浏览器 <strong>@@TTL_TEXT@@内无需重复验证</strong>。<br>清除 Cookie、更换浏览器或更换网络后需重新验证。</p></div>
+</main>
+<footer class="footer"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m10 2.6 6 2.5v4.5c0 4-3.3 6.5-6 8-2.7-1.5-6-4-6-8V5.1l6-2.5Z" stroke="currentColor" stroke-width="1.2"/><path d="m7.3 9.8 1.8 1.8 3.7-3.9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>由</span><a href="https://www.cloudflare.com/products/turnstile/" target="_blank" rel="noopener noreferrer" lang="en">Cloudflare Turnstile</a><span>提供安全验证</span></footer>
+</div>
+<script data-cfasync="false">
+var RET = @@RETURN_JSON@@;
+var shell=document.getElementById('checkpoint'),widget=document.getElementById('ts'),fallback=document.getElementById('ts-fallback');
+var NONCE=widget.getAttribute('data-nonce'),SITEKEY=widget.getAttribute('data-sitekey'),ACTION=widget.getAttribute('data-action');
+var busy=false,alive=true,serial=0,widgetId=null,loader=null,loadCancel=null,controllers=new Set(),timers=new Set(),renewTimes=[];
+function later(fn,ms){var id=setTimeout(function(){timers.delete(id);fn();},ms);timers.add(id);return id;}
+function clearTimer(id){clearTimeout(id);timers.delete(id);}
+function clearTimers(){Array.from(timers).forEach(clearTimer);}
+function removeWidget(){if(widgetId!==null){try{window.turnstile.remove(widgetId);}catch(e){}widgetId=null;}}
+function setState(state,title,detail){
+ shell.dataset.state=state;shell.setAttribute('aria-busy',['loading','ready','solving','verifying'].indexOf(state)>=0?'true':'false');
+ document.getElementById('status-title').textContent=title;document.getElementById('status-detail').textContent=detail;
+ fallback.hidden=state!=='error';fallback.disabled=busy;widget.hidden=state==='error';
+}
+function theme(){var roots=[document.documentElement,document.body];for(var i=0;i<3;i++)for(var j=0;j<roots.length;j++){var v=roots[j].getAttribute(['data-ore-theme','data-md-color-scheme','data-theme'][i]);if(v!==null)return v==='dark'||v==='slate'?'dark':'light';}return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+function autoRenewAllowed(){
+ var now=Date.now(),stored=[];try{stored=JSON.parse(sessionStorage.getItem('ts_renew')||'[]');}catch(e){}
+ if(!Array.isArray(stored))stored=[];renewTimes=stored.concat(renewTimes).filter(function(t,i,a){return typeof t==='number'&&now-t<300000&&a.indexOf(t)===i;});
+ if(renewTimes.some(function(t){return now-t<20000;})||renewTimes.length>=3)return false;
+ renewTimes.push(now);try{sessionStorage.setItem('ts_renew',JSON.stringify(renewTimes));}catch(e){}return true;
+}
+function reloadSession(immediate){
+ if(!alive||!autoRenewAllowed())return false;
+ setState('error','网络波动，正在重新验证','正在获取新的验证会话，请稍候。');
+ if(immediate)location.reload();else later(function(){if(alive)location.reload();},700);return true;
+}
+function fail(code,renew){
+ if(!alive||shell.dataset.state==='success')return;
+ serial++;busy=false;clearTimers();setState('error','暂时无法完成验证','请检查网络或浏览器，再在上方重试。');
+ // Configuration/domain/unsupported-browser errors cannot be fixed by reload.
+ var permanent=/^(?:100|105|1101|1102|1105|400)/.test(String(code||''));
+ if(renew&&!permanent)reloadSession(false);
+}
+function loadTurnstile(){
+ if(window.turnstile&&window.turnstile.render)return Promise.resolve();if(loader)return loader;
+ loader=new Promise(function(resolve,reject){
+  var script=document.createElement('script'),done=false,timer;
+  script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;script.dataset.cfasync='false';
+  function finish(error){if(done)return;done=true;clearTimer(timer);script.onload=script.onerror=null;loadCancel=null;if(error){loader=null;script.remove();reject(error);}else resolve();}
+  loadCancel=function(){finish(Error('cancelled'));};timer=later(function(){finish(Error('component_timeout'));},18000);
+  script.onload=function(){finish(window.turnstile&&window.turnstile.render?null:Error('component_load_failed'));};script.onerror=function(){finish(Error('component_load_failed'));};document.head.appendChild(script);
+ });return loader;
+}
+async function renderWidget(){
+ var id=++serial;await loadTurnstile();if(!alive||id!==serial)return;
+ removeWidget();widget.hidden=false;fallback.hidden=true;busy=false;
+ setState('ready','正在进行安全验证','通常会自动完成；如有提示，请按组件指引操作。');
+ var opts={sitekey:SITEKEY,action:ACTION,cData:NONCE,size:widget.clientWidth>=300?'flexible':'compact',theme:theme(),execution:'render',appearance:'always',retry:'never','refresh-expired':'never','refresh-timeout':'never',
+  callback:function(token){if(alive&&id===serial)return tsOk(token,id);},
+  'error-callback':function(code){if(alive&&id===serial)fail(code,true);return true;},
+  'expired-callback':function(){if(alive&&id===serial)fail('expired',true);},
+  'timeout-callback':function(){if(alive&&id===serial)fail('timeout',true);},
+  'before-interactive-callback':function(){if(alive&&id===serial&&!busy)setState('interactive','请完成上方验证','按验证组件的提示操作即可继续。');},
+  'after-interactive-callback':function(){if(alive&&id===serial&&!busy)setState('solving','正在进行安全验证','请稍候，验证完成后将自动继续。');}
+ };
+ widgetId=window.turnstile.render(widget,opts);
+}
+function gateSignals() {
+  var s = {wd: navigator.webdriver === true,
+    hc: navigator.hardwareConcurrency || 0,
+    dm: navigator.deviceMemory || 0,
+    lang: (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).join(','),
+    tz: '', tzo: 0, sw: 0, sh: 0, dpr: 0, tch: navigator.maxTouchPoints || 0,
+    ua: navigator.userAgent || '', cv: '', dwell: 0, pl: 0, pdf: false};
+  try { s.tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  try { s.tzo = new Date().getTimezoneOffset(); } catch (e) {}
+  try {
+    s.sw = Math.round(screen.width); s.sh = Math.round(screen.height);
+    s.dpr = Math.round((window.devicePixelRatio || 1) * 100) / 100;
+  } catch (e) {}
+  try { s.pl = (navigator.plugins || []).length; } catch (e) {}
+  try { s.pdf = navigator.pdfViewerEnabled === true; } catch (e) {}
+  try { s.dwell = Math.round(performance.now()); } catch (e) { s.dwell = 0; }
+  try {
+    var c = document.createElement('canvas'); c.width = 200; c.height = 40;
+    var x = c.getContext('2d');
+    x.textBaseline = 'top'; x.font = '16px sans-serif';
+    x.fillStyle = '#f60'; x.fillRect(0, 0, 100, 20);
+    x.fillStyle = '#069'; x.fillText('wolfeovo-gate 验证', 2, 14);
+    x.strokeStyle = '#333'; x.beginPath(); x.arc(60, 30, 12, 0, Math.PI * 1.5); x.stroke();
+    var d = c.toDataURL(), h = 0;
+    for (var i = 0; i < d.length; i++) { h = (h * 31 + d.charCodeAt(i)) >>> 0; }
+    s.cv = h.toString(16);
+  } catch (e) { s.cv = ''; }
+  return s;
+}
+async function tsOk(token,id){
+ if(!alive||id!==serial||busy||shell.dataset.state==='success'||typeof token!=='string'||!token)return;
+ busy=true;setState('verifying','正在确认验证结果','请稍候，确认完成后将自动继续。');
+ var controller=new AbortController();controllers.add(controller);var timer=later(function(){controller.abort();},15000);
+ try{
+  var response=await fetch('verify',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:token,return:RET,nonce:NONCE,sig:gateSignals()}),signal:controller.signal});
+  if(!alive||id!==serial)return;
+  if(response.status===403){var reason='';try{reason=(await response.json()).error||'';}catch(e){}if(!alive||id!==serial)return;if(reason.indexOf('nonce')===0){fail(reason,false);reloadSession(true);return;}fail(reason||'verification_rejected',false);return;}
+  if(!response.ok&&!response.redirected){fail('verification_rejected',response.status>=500);return;}
+  setState('success','验证通过，即将跳转','正在返回你要访问的页面。');await exitCheckpoint();if(alive&&id===serial)location.href=RET||'/';
+ }catch(error){if(alive&&id===serial)fail('verify_network',true);}
+ finally{controllers.delete(controller);clearTimer(timer);if(id===serial)busy=false;}
+}
+function exitCheckpoint(){
+ shell.dataset.phase='closing';if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return Promise.resolve();
+ return new Promise(function(resolve){var timer;function finish(){clearTimer(timer);shell.removeEventListener('animationend',ended);resolve();}function ended(e){if(e.target===shell&&e.animationName==='tsPageExit')finish();}shell.addEventListener('animationend',ended);timer=later(finish,1000);});
+}
+async function retryVerification(){
+ if(!alive||busy||shell.dataset.state!=='error')return;serial++;busy=true;clearTimers();
+ setState('loading','正在重新准备验证','正在获取新的单次验证，请稍候。');
+ var id=serial,controller=new AbortController();controllers.add(controller);var timer=later(function(){controller.abort();},15000);
+ try{
+  var response=await fetch(location.href,{credentials:'same-origin',cache:'no-store',redirect:'error',signal:controller.signal});
+  if(!response.ok)throw Error('checkpoint_unavailable');
+  var text=await response.text();if(!alive||id!==serial)return;
+  var fresh=new DOMParser().parseFromString(text,'text/html').getElementById('ts');
+  var nonce=fresh&&fresh.getAttribute('data-nonce');
+  if(!/^[a-f0-9]{12}$/.test(nonce||'')||nonce===NONCE||fresh.getAttribute('data-sitekey')!==SITEKEY||fresh.getAttribute('data-action')!==ACTION)throw Error('invalid_checkpoint');
+  NONCE=nonce;widget.setAttribute('data-nonce',nonce);await renderWidget();
+ }catch(error){if(alive&&id===serial)fail('retry_failed',false);}
+ finally{controllers.delete(controller);clearTimer(timer);}
+}
+fallback.addEventListener('click',function(){return retryVerification();});
+window.addEventListener('pagehide',function(){alive=false;serial++;busy=false;if(loadCancel)loadCancel();controllers.forEach(function(c){c.abort();});controllers.clear();clearTimers();removeWidget();});
+shell.dataset.phase='enter';setState('loading','正在加载验证组件','请稍候，通常只需片刻。');
+renderWidget().catch(function(){if(alive)fail('component_load_failed',false);});
+</script>
+</body>
+</html>

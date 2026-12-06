@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "c0.0.21a-2008",
+      "channel": "old",
+      "route": "download/java/legacy/c0-0-21a-2008/index.html",
+      "publication_sha256": "d6f83c8463311b2d70f27df02fb55d5a9426626efbf27e3d2b2e52d584d8e344",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-classic/c0.0.21a-2008.jar",
+          "count_key": "e3b64c39ef66c9ff",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "c0.0.21a-2008 · 130.52 KB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "android",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.18.30.1 [MCARC education]",
+      "channel": "beta",
+      "route": "download/android/1-18/1-18-30-1-mcarc-education/index.html",
+      "publication_sha256": "2300cf539ec9b674e06a350a40b119863cfd6f3cba00c88895951baef4589fcf",
+      "offers": [
+        {
+          "source_id": "mcarc_static",
+          "url": "https://0hqk5-my.sharepoint.com/:u:/g/personal/minecraftarchive_0hqk5_onmicrosoft_com/EU_kWhGqn91BrUHACucp6bIBvxfSROIsrnwVa_dxgrd3Mg?download=1",
+          "count_key": "3c47ea9c7a50e436",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "ARMv8"
+            ],
+            "label": "1.18.30.1 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://0hqk5-my.sharepoint.com/:u:/g/personal/minecraftarchive_0hqk5_onmicrosoft_com/EasoeupKZA9ErP00WbuJv98BvY1IThtvdYANOfi26QVMmQ?download=1",
+          "count_key": "8a19608494f32dab",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "ARMv7"
+            ],
+            "label": "1.18.30.1 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://0hqk5-my.sharepoint.com/:u:/g/personal/minecraftarchive_0hqk5_onmicrosoft_com/ETuk8dAgZEpEgV2B_UuZ7OEBYBBfJBjBmag6xkS_zMrJsQ?download=1",
+          "count_key": "b197dd2ca0e8a88a",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "x86"
+            ],
+            "label": "1.18.30.1 0"
+          }
+        },
+        {
+          "source_id": "mcarc_static",
+          "url": "https://0hqk5-my.sharepoint.com/:u:/g/personal/minecraftarchive_0hqk5_onmicrosoft_com/EWYW0MTw3mpMu-PtxLSX6DYBIVd_mQu4PNUjLQG1elYixw?download=1",
+          "count_key": "3c8bbf9bd1937a96",
+          "presentation": {
+            "source_label": "MCARC 旧版归档",
+            "ancestors": [
+              "MCARC 旧版归档",
+              "x86_64"
+            ],
+            "label": "1.18.30.1 0"
+          }
+        }
+      ]
+    }
+  ]
+}

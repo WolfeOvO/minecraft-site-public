@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "12w34b",
+      "channel": "snapshot",
+      "route": "download/java/snapshots-2012/12w34b/index.html",
+      "publication_sha256": "7f972e7ac5cc39d0b6ccb31091c5e4c895c7dada241542e300c9c0913c49380c",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-release/1.4/pre/12w34b.jar",
+          "count_key": "450d457f6bdc3f63",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "12w34b · 4.47 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

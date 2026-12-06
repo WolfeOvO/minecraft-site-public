@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "windows",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "1.20.23.0",
+      "channel": "beta",
+      "route": "download/windows/1-20/1-20-23-0/index.html",
+      "publication_sha256": "1261dd7e8528dd82515c014e875798ed11ed12c89dca969d827e3dd967102a3d",
+      "offers": [
+        {
+          "source_id": "mcdl",
+          "url": "https://cloud.nyan.run/s/XeGIO",
+          "count_key": "600fc9090dc4252b",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "猫盘"
+            ],
+            "label": "1.20.0.23 0"
+          }
+        },
+        {
+          "source_id": "mcdl",
+          "url": "https://www.123pan.com/s/N6mrVv-AlF23.html",
+          "count_key": "594dfb3f70035b7b",
+          "presentation": {
+            "source_label": "MineBBS MCDL",
+            "ancestors": [
+              "MineBBS MCDL",
+              "123 云盘"
+            ],
+            "label": "1.20.0.23 0"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "12w08a",
+      "channel": "snapshot",
+      "route": "download/java/snapshots-2012/12w08a/index.html",
+      "publication_sha256": "61c55211ed49b9f039134d44b326c69c276480b432c420bbf252845d3a04d973",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-release/1.2/pre/12w08a.jar",
+          "count_key": "e8195821ec6316f9",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "12w08a · 3.8 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

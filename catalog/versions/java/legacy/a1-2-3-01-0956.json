@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "a1.2.3_01-0956",
+      "channel": "old",
+      "route": "download/java/legacy/a1-2-3-01-0956/index.html",
+      "publication_sha256": "cb40c5e093c022fa22b9c8612f32172b42b0676fad1408e8c16ee5076100277d",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.2.3_01-0956.jar",
+          "count_key": "d1a74cadd549882d",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "a1.2.3_01-0956 · 1.05 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

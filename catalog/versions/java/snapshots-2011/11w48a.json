@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "version-download-sources",
+  "platform": "java",
+  "publication_commit": "b98817ae33c2569cc06bfb24708d2ba3420338fb",
+  "versions": [
+    {
+      "v": "11w48a",
+      "channel": "snapshot",
+      "route": "download/java/snapshots-2011/11w48a/index.html",
+      "publication_sha256": "10a5545f9eeba02a715eef2c5e688ee20449e7e9c54f4cbaa61277c3160c02e7",
+      "offers": [
+        {
+          "source_id": "omniarchive",
+          "url": "https://vault.omniarchive.uk/archive/java/client-release/1.1/pre/11w48a.jar",
+          "count_key": "1be6853f5b922cf9",
+          "presentation": {
+            "source_label": "Omniarchive 历史保存库",
+            "ancestors": [
+              "Omniarchive 历史保存库"
+            ],
+            "label": "11w48a · 2.14 MB 0"
+          }
+        }
+      ]
+    }
+  ]
+}

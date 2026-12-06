@@ -1,0 +1,81 @@
+name: Refresh embedded Minecraft repositories
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+  checks: read
+concurrency:
+  group: complete-game-cloud-chain
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.event_name != 'schedule' || vars.CATALOG_MAINTENANCE != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SITE_BASE: /gamelib
+      PYTHONUNBUFFERED: '1'
+      CATALOG_LATEST_CAS: ${{ vars.CATALOG_LATEST_CAS }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.2'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10.20.0'
+      - name: Source and transactional refresh contracts
+        run: |
+          python -m pip install -r cloud/requirements.txt
+          python -m unittest discover -s tests -q
+      - name: Probe immutable upstream revisions without a full build
+        id: probe
+        run: python cloud/refresh_embedded.py --probe
+      - name: Restore immutable latest GitHub source and publication
+        if: steps.probe.outputs.changed == 'true'
+        run: python cloud/restore_latest.py
+
+      - name: Refresh exact upstream revisions in private candidates
+        id: embedded
+        if: steps.probe.outputs.changed == 'true'
+        run: python cloud/refresh_embedded.py
+      - name: Pin the restored publication base before candidate audits
+        if: steps.embedded.outputs.changed == 'true'
+        run: |
+          python - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          ready=json.loads(Path('build/ready.json').read_text())
+          base=json.loads(subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/git/ref/heads/pages-release'],text=True))['object']['sha']
+          if base!=ready['publication_commit']:raise ValueError('Publication moved during embedded refresh')
+          with Path(os.environ['GITHUB_ENV']).open('a') as stream:stream.write('BASE_PUBLICATION='+base+'\n')
+          PY
+      - name: Audit refreshed candidate against the unchanged catalog
+        if: steps.embedded.outputs.changed == 'true'
+        run: |
+          python cloud/audit_catalog.py --catalog build/restored-catalog --embedded-reference build/embedded-reference.json
+          python cloud/seal_catalog.py --catalog build/restored-catalog --base "$BASE_PUBLICATION"
+      - name: Publish verified exact output without host installer
+        if: steps.embedded.outputs.changed == 'true'
+        env:
+          # Refresh reseals the restored bytes as this run's new transaction.
+          # Publish-existing deliberately retains its original producer instead.
+          PRODUCER_COMMIT: ${{ github.sha }}
+          PRODUCER_RUN: ${{ github.run_id }}
+        run: |
+          gh auth setup-git
+          python cloud/publish_branch.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: embedded-refresh-${{ github.run_id }}
+          path: build/embedded-refresh.json
+          if-no-files-found: warn
+          retention-days: 7

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "source_commit": "492b9b80211f2364b771ca3feb9406692313177b",
+  "publication_commit": "eb32aa24c9f9683cf25c7ca5e8356889c0a19be1",
+  "producer_run": "45377765425",
+  "release": "public-state-45377765425",
+  "source_state_sha256": "287df971803a933f1c9d586b78517d43351e93194cc17b59705605e8ba6764a3",
+  "publication_archive_sha256": "db781b264a2ce611b7255d1cf6e672d8e830cff911595f41eec8d77076a44fca",
+  "publication_manifest_sha256": "3391f04efd978e6f603a8d37ea616cf980013ed37734aff8d6951c74506708fd",
+  "scope": "Frozen public metadata and historical publication evidence; never production credentials or private count database",
+  "migration_ready": false,
+  "notes": [
+    "This lock freezes migration evidence, not a new generator dependency on old HTML.",
+    "Historical data imports and source-only reproducibility remain subject to A1-A16.",
+    "Historical observation provenance remains bound to b98817ae; current source and serving base retain tag/Wiki/CSS repairs, xiaobu source dimensions and iOS records. No old HTML is used by generation."
+  ]
+}
