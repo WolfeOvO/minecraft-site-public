@@ -75,9 +75,11 @@ PATH_HINT = re.compile(r"/(?:data|home|root|opt)/")
 HOST_CODENAME_RE = re.compile(r"(?<![A-Za-z0-9])MC\d{2}(?![A-Za-z0-9])")
 # 只暴露“本机 8xxx/9xxx 内部端口”这一形态，不写死具体端口号。
 LOOPBACK_PORT_RE = re.compile(r"\b127\.0\.0\.1:(?:8\d{3}|9\d{3})\b")
+# 常见应用自身的监听端口（Node/Flask/FastAPI/Gradio 等），属公开的应用配置而非主机身份。
+ALLOWED_LOOPBACK_PORTS = {3000, 4000, 5000, 7860, 8000, 8080}
 
 CAPACITY_RULES = [
-    (re.compile(r"(?<!不)(?<!性)(?:可用|剩余|空闲|free space|available)[^\n]{0,30}?\d+(?:[.,]\d+)?\s*"
+    (re.compile(r"(?<!不)(?<!性)(?:可用|剩余|空闲|free space|available)[^\n。！？；]{0,30}?\d+(?:[.,]\d+)?\s*"
                 r"(?:bytes?|MB|MiB|GB|GiB|TB|TiB)", re.IGNORECASE),
      "磁盘可用/剩余容量"),
     (re.compile(r"\d+(?:[.,]\d+)?\s*(?:GB|GiB|TB|TiB)\s*(?:可用|剩余|空闲|free|available)",
@@ -284,6 +286,9 @@ class Scanner:
 
         if "127.0.0.1:" in line:
             for match in LOOPBACK_PORT_RE.finditer(line):
+                port = int(match.group(0).rsplit(":", 1)[1])
+                if port in ALLOWED_LOOPBACK_PORTS:
+                    continue
                 add("infra.internal_port", "high", "本机内部服务端口", match.group(0))
 
         if not bulk and _CAPACITY_HINT.search(line):

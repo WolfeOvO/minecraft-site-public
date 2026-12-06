@@ -8,10 +8,12 @@
 set -eu
 
 repo_root=$(git rev-parse --show-toplevel)
-hook="$repo_root/.git/hooks/pre-push"
+# 兼容普通 clone 与 git worktree：worktree 的 .git 是文件，钩子目录要用 --git-path 取。
+hooks_dir=$(git rev-parse --git-path hooks)
+hook="$hooks_dir/pre-push"
 deny="${PUBLIC_DENY_FILE:-$HOME/.config/public-repo-denylist.txt}"
 
-mkdir -p "$repo_root/.git/hooks"
+mkdir -p "$hooks_dir"
 cat > "$hook" <<'HOOK'
 #!/bin/sh
 # 推送前扫描本次提交改动的文件；发现隐私/服务器信息即中止推送。
